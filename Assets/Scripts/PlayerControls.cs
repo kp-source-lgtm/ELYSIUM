@@ -1,0 +1,203 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(PlayerInput))]
+public class PlayerController : MonoBehaviour
+{
+    [Header("Movement")]
+    [SerializeField] private float moveSpeed = 7f;
+    [SerializeField] private float rotationSpeed = 18f;
+    [SerializeField] private float gravity = -20f;
+
+    [Header("Dash")]
+    [SerializeField] private float dashDistance = 5f;
+    [SerializeField] private float dashDuration = 0.18f;
+    [SerializeField] private float dashCooldown = 0.65f;
+
+    [Header("References")]
+    [SerializeField] private Camera mainCamera;
+
+    private CharacterController characterController;
+    private PlayerInput playerInput;
+
+    private InputAction moveAction;
+    private InputAction aimAction;
+    private InputAction dodgeAction;
+
+    private Vector3 movementDirection;
+    private Vector3 lastMovementDirection = Vector3.forward;
+    private Vector3 dashDirection;
+
+    private float verticalVelocity;
+    private float dashTimeRemaining;
+    private float nextDashTime;
+
+    private bool isDashing;
+
+    public bool IsDashing => isDashing;
+
+    private LayerMask DashExcludedLayers;
+    private int enemyLayerMask;
+
+    private void Awake()
+    {
+        characterController = GetComponent<CharacterController>();
+        playerInput = GetComponent<PlayerInput>();
+
+        moveAction = playerInput.actions.FindAction("Move",throwIfNotFound: true);
+
+        aimAction = playerInput.actions.FindAction("Aim",throwIfNotFound: true);
+
+        dodgeAction = playerInput.actions.FindAction("Dodge",throwIfNotFound: true);
+
+        if (mainCamera == null)
+            mainCamera = Camera.main;
+
+        enemyLayerMask = LayerMask.GetMask("Enemy");
+    }
+
+    private void Update()
+    {
+        ReadMovementInput();
+
+        if (dodgeAction.WasPressedThisFrame())
+            TryStartDash();
+
+        if (isDashing)
+        {
+            UpdateDash();
+        }
+        else
+        {
+            UpdateNormalMovement();
+        }
+        FacePointer();
+    }
+
+    private void ReadMovementInput()
+    {
+        Vector2 input = moveAction.ReadValue<Vector2>();
+
+        movementDirection = new Vector3(input.x, 0f,input. y);
+
+        movementDirection = Vector3.ClampMagnitude(movementDirection, 1f);
+
+        if (movementDirection.sqrMagnitude > 0.01f)
+            lastMovementDirection = movementDirection.normalized;
+    }
+
+    private void UpdateNormalMovement()
+    {
+        UpdateGravity();
+
+        Vector3 velocity = movementDirection * moveSpeed + Vector3.up * verticalVelocity;
+
+        characterController.Move(velocity * Time.deltaTime);
+    }
+
+    private void TryStartDash()
+    {
+        if (isDashing || Time.time < nextDashTime)
+            return;
+
+        if (movementDirection.sqrMagnitude > 0.01f)
+        {
+            dashDirection = movementDirection.normalized;
+        }
+        else
+        {
+            dashDirection = transform.forward;
+            dashDirection.y = 0f;
+            dashDirection.Normalize();
+        }
+
+        DashExcludedLayers = characterController.excludeLayers;
+        characterController.excludeLayers = DashExcludedLayers.value | enemyLayerMask;
+        isDashing = true;
+        dashTimeRemaining = dashDuration;
+        nextDashTime = Time.time + dashCooldown;
+
+        verticalVelocity = -2f;
+
+    }
+
+    private void UpdateDash()
+    {
+        UpdateGravity();
+
+        float safeDuration = Mathf.Max(dashDuration, 0.01f);
+        float dashSpeed = dashDistance / safeDuration;
+
+        Vector3 velocity = dashDirection * dashSpeed + Vector3.up * verticalVelocity;
+
+        characterController.Move(velocity * Time.deltaTime);
+
+        dashTimeRemaining -= Time.deltaTime;
+
+        if (dashTimeRemaining <= 0f)
+            FinishDash();
+    }
+
+    private void FinishDash()
+    {
+        if (!isDashing)
+            return;
+
+        characterController.excludeLayers = DashExcludedLayers;
+        isDashing = false;
+        dashTimeRemaining = 0f;
+    }
+    
+    private void OnDisable()
+    {
+        FinishDash();
+    }
+
+    private void UpdateGravity()
+    {
+        if (characterController.isGrounded && verticalVelocity < 0f)
+        {
+            verticalVelocity = -2f;
+        }
+
+        verticalVelocity += gravity * Time.deltaTime;
+    }
+
+    private void FacePointer()
+    {
+        if (mainCamera == null)
+            return;
+
+        Vector2 pointerPosition = aimAction.ReadValue<Vector2>();
+
+        Ray pointerRay = mainCamera.ScreenPointToRay(pointerPosition);
+
+        Plane groundPlane = new Plane(Vector3.up, transform.position);
+
+        if (!groundPlane.Raycast(
+                pointerRay,
+                out float distance))
+        {
+            return;
+        }
+
+        Vector3 targetPosition = pointerRay.GetPoint(distance);
+
+        Vector3 lookDirection = targetPosition - transform.position;
+
+        lookDirection.y = 0f;
+
+        if (lookDirection.sqrMagnitude < 0.01f)
+            return;
+
+        Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
+
+        float smoothing =
+            1f - Mathf.Exp(
+                -rotationSpeed * Time.deltaTime
+            );
+
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, smoothing);
+    }
+}

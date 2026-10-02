@@ -1,0 +1,117 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(PlayerInput))]
+public class PlayerHack : MonoBehaviour
+{
+    [Header("References")]
+    [SerializeField] private Camera mainCamera;
+
+    private PlayerInput playerInput;
+    private InputAction hackAction;
+
+    private bool isSelecting;
+    private HackableEnemy hoveredEnemy;
+
+    private void Awake()
+    {
+        playerInput = GetComponent<PlayerInput>();
+
+        // get the Hack action from PlayerControls
+        hackAction = playerInput.actions.FindAction(
+            "Hack",
+            throwIfNotFound: true
+        );
+
+        if (mainCamera == null)
+            mainCamera = Camera.main;
+    }
+
+    private void Update()
+    {
+        // Q enters or leaves hack selection mode
+        if (hackAction.WasPressedThisFrame())
+        {
+
+            if (isSelecting)
+                ExitSelectionMode();
+            else
+                EnterSelectionMode();
+        }
+
+        if (!isSelecting)
+            return;
+
+        CheckHoveredEnemy();
+
+        // left click confirms the selected enemy
+        if (Mouse.current.leftButton.wasPressedThisFrame &&
+            hoveredEnemy != null)
+        {
+            hoveredEnemy.Hack();
+            ExitSelectionMode();
+        }
+    }
+
+    private void EnterSelectionMode()
+    {
+        isSelecting = true;
+
+        // show outline on every hackable enemy
+        HackableEnemy[] enemies = FindObjectsByType<HackableEnemy>(FindObjectsSortMode.None);
+
+        Debug.Log("Hackable enemies found: " + enemies.Length);
+
+        foreach (HackableEnemy enemy in enemies)
+        {
+            enemy.SetSelectable(true);
+        }
+    }
+
+    private void CheckHoveredEnemy()
+    {
+        // remove hover effect from previous enemy
+        if (hoveredEnemy != null)
+            hoveredEnemy.SetHovered(false);
+
+        hoveredEnemy = null;
+
+        Vector2 mousePosition = Mouse.current.position.ReadValue();
+
+        Ray ray = mainCamera.ScreenPointToRay(mousePosition);
+
+        if (Physics.Raycast(ray, out RaycastHit hit))
+        {
+            HackableEnemy enemy =
+                hit.collider.GetComponentInParent<HackableEnemy>();
+
+            if (enemy != null)
+            {
+                hoveredEnemy = enemy;
+                hoveredEnemy.SetHovered(true);
+            }
+        }
+    }
+
+    private void ExitSelectionMode()
+    {
+        isSelecting = false;
+
+        if (hoveredEnemy != null)
+        {
+            hoveredEnemy.SetHovered(false);
+            hoveredEnemy = null;
+        }
+
+        // remove outlines from all enemies
+        HackableEnemy[] enemies =
+            FindObjectsByType<HackableEnemy>(
+                FindObjectsSortMode.None
+            );
+
+        foreach (HackableEnemy enemy in enemies)
+        {
+            enemy.SetSelectable(false);
+        }
+    }
+}

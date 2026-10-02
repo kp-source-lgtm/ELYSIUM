@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4102857192048573921
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4102857192048573922}
+  - component: {fileID: 4102857192048573925}
+  m_Layer: 0
+  m_Name: SuperLaser
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4102857192048573922
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4102857192048573921}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4102857192048573925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4102857192048573921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e1b4c90a8d2473f9c5e0a1b2d3f7486, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SuperLaser
+  maxRange: 28
+  beamDuration: 0.1
+  snapDuration: 0.15
+  beamWidth: 1
+  beamColor: {r: 1, g: 0.82, b: 0.2, a: 1}
+  chargeDuration: 0.5
+  damage: 100
+  hitRadius: 0.35
+  hitLayers:
+    serializedVersion: 2
+    m_Bits: 385
+  beamMaterialTemplate: {fileID: 2100000, guid: 4f7c2a91b8e64d3a9c1e5b70d2f84a16, type: 2}
