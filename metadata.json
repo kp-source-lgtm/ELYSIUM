@@ -1,0 +1,25 @@
+{
+  "teamName": "Late Bloomers",
+  "teamMembers": [
+    {
+      "name": "Aadi Jain",
+      "github": "SirKatoks",
+      "email": "aadij@student.unimelb.edu.au"
+    },
+    {
+      "name": "Kayson Wang",
+      "github": "KayosMelb",
+      "email": "kaysonw@student.unimelb.edu.au"
+    },
+    {
+      "name": "Felix Huang",
+      "github": "ruivun",
+      "email": "felix.huang88@student.unimelb.edu.au"
+    },
+    {
+      "name": "Jack Kooaroon",
+      "github": "kp-source-lgtm",
+      "email": "pkooaroon@student.unimelb.edu.au"
+    }
+  ]
+}
