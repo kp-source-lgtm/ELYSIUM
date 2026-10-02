@@ -1,0 +1,90 @@
+using System;
+using UnityEngine;
+
+public class Health : MonoBehaviour
+{
+    [SerializeField] private int HealingOnDeath = 0;
+    [SerializeField] private int maximumHealth = 100;
+
+    private int currentHealth;
+    private bool isDead;
+    
+    public int CurrentHealth => currentHealth;
+    public int MaximumHealth => maximumHealth;
+    public bool IsDead => isDead;
+    public float NormalizedHealth =>
+        maximumHealth > 0
+            ? (float)currentHealth / maximumHealth
+            : 0f;
+
+    public event Action<int, int> HealthChanged;
+
+    private PlayerController playerController;
+
+    private void Awake()
+    {
+        currentHealth = maximumHealth;
+        playerController = GetComponentInParent<PlayerController>();
+        NotifyHealthChanged();
+    }
+
+    public void TakeDamage(int damage)
+    {
+        if (playerController != null && playerController.IsDashing)
+            return;
+            
+        if (isDead || damage <= 0)
+            return;
+
+        currentHealth = Mathf.Max(currentHealth - damage, 0);
+        NotifyHealthChanged();
+
+        Debug.Log(
+            $"{gameObject.name} took {damage} damage. " +
+            $"Remaining health: {currentHealth}"
+        );
+
+        if (currentHealth == 0)
+            Die();
+    }
+
+    private void NotifyHealthChanged()
+    {
+        HealthChanged?.Invoke(currentHealth, maximumHealth);
+    }
+
+
+    public void Heal(int amount)
+    {
+        if (isDead || currentHealth <= 0 || amount <= 0)
+            return;
+
+        currentHealth = Mathf.Min(currentHealth + amount, maximumHealth);
+        NotifyHealthChanged();
+    }
+
+    private void Die()
+    {
+        if (isDead)
+            return;
+
+        isDead = true;
+
+        if (HealingOnDeath > 0)
+        {
+            PlayerController player = FindFirstObjectByType<PlayerController>();
+
+            if (player != null)
+            {
+                Health playerHealth = player.GetComponent<Health>();
+
+                if (playerHealth != null)
+                    playerHealth.Heal(HealingOnDeath);
+            }
+        }
+
+        Debug.Log($"{gameObject.name} died. RIP.");
+
+        Destroy(gameObject);
+    }
+}
