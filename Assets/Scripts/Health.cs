@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
+    [SerializeField] private PlayerKillTracker playerKillTracker;
     [SerializeField] private int HealingOnDeath = 0;
     [SerializeField] private int maximumHealth = 100;
 
@@ -84,6 +85,11 @@ public class Health : MonoBehaviour
         }
 
         Debug.Log($"{gameObject.name} died. RIP.");
+
+        if (gameObject.name != "Player")
+        {
+            playerKillTracker.addKill();
+        }
 
         Destroy(gameObject);
     }
