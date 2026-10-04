@@ -1,17 +1,17 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
+// Lives on the MenuManager object in the StartScreen scene.
+// Each public method is hooked up to a button's On Click () list in the Inspector.
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private string gameSceneName = "StartScene";
+    [SerializeField] private string discordUrl = "https://discord.gg/nd8M4VHPn";
 
-    // Hooked up to the Start button's OnClick.
-    public void StartGame()
+    public void PlayGame()
     {
-        SceneManager.LoadScene(gameSceneName);
+        SceneFader.FadeToScene(gameSceneName);
     }
 
-    // Hooked up to the Quit button's OnClick.
     public void QuitGame()
     {
 #if UNITY_EDITOR
@@ -19,5 +19,10 @@ public class MainMenu : MonoBehaviour
 #else
         Application.Quit();
 #endif
+    }
+
+    public void OpenDiscord()
+    {
+        Application.OpenURL(discordUrl);
     }
 }
