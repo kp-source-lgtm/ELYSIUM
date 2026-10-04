@@ -1,12 +1,14 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Serialization;
 
 public class HackableEnemy : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Renderer bodyRenderer;
-    [SerializeField] private RangedEnemy rangedEnemy;
+    [FormerlySerializedAs("rangedEnemy")]
+    [SerializeField] private EnemyBase enemy;
     [SerializeField] private NavMeshAgent agent;
 
     [Header("Hack Settings")]
@@ -21,8 +23,8 @@ public class HackableEnemy : MonoBehaviour
         if (bodyRenderer == null)
             bodyRenderer = GetComponentInChildren<Renderer>();
 
-        if (rangedEnemy == null)
-            rangedEnemy = GetComponent<RangedEnemy>();
+        if (enemy == null)
+            enemy = GetComponent<EnemyBase>();
 
         if (agent == null)
             agent = GetComponent<NavMeshAgent>();
@@ -63,8 +65,8 @@ public class HackableEnemy : MonoBehaviour
         SetShaderValue("_HackAmount", 1f);
 
         // stop enemy behaviour while hacked
-        if (rangedEnemy != null)
-            rangedEnemy.enabled = false;
+        if (enemy != null)
+            enemy.enabled = false;
 
         if (agent != null && agent.isOnNavMesh)
             agent.isStopped = true;
@@ -77,8 +79,8 @@ public class HackableEnemy : MonoBehaviour
         if (agent != null && agent.isOnNavMesh)
             agent.isStopped = false;
 
-        if (rangedEnemy != null)
-            rangedEnemy.enabled = true;
+        if (enemy != null)
+            enemy.enabled = true;
 
         isHacked = false;
     }
