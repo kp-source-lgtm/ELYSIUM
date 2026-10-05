@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Serialization;
+using System.Collections;
 
 [RequireComponent(typeof(NavMeshAgent), typeof(Health))]
 public abstract class EnemyBase : MonoBehaviour
@@ -9,7 +10,8 @@ public abstract class EnemyBase : MonoBehaviour
     {
         Chasing,
         Charging,
-        Cooldown
+        Cooldown,
+        Inactive
     }
 
     [Header("Target")]
@@ -33,8 +35,16 @@ public abstract class EnemyBase : MonoBehaviour
     [SerializeField] protected EnemyAttackGlare attackGlare;
     protected const float GlareDuration = 0.5f;
 
+    [Header("Active Area")]
+    [SerializeField] private int activeArea = 1;
+    [SerializeField] private float activeAfterSeconds = 2;
+    private bool isStartingActive = false;
+    private PlayerKillTracker playerKillTracker;
+    private Renderer bodyRenderer;
+    private MaterialPropertyBlock propertyBlock;
+
     protected NavMeshAgent agent;
-    protected EnemyState currentState = EnemyState.Chasing;
+    protected EnemyState currentState = EnemyState.Inactive;
     protected float stateTimer;
 
     private float nextRepathTime;
@@ -46,6 +56,9 @@ public abstract class EnemyBase : MonoBehaviour
     protected virtual void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        if (bodyRenderer == null)
+            bodyRenderer = GetComponentInChildren<Renderer>();
+        propertyBlock = new MaterialPropertyBlock();
     }
 
     protected virtual void Start()
@@ -54,7 +67,10 @@ public abstract class EnemyBase : MonoBehaviour
         {
             PlayerController foundPlayer = FindFirstObjectByType<PlayerController>();
             if (foundPlayer != null)
+            {
                 player = foundPlayer.transform;
+                playerKillTracker = foundPlayer.GetComponent<PlayerKillTracker>();
+            }
         }
     }
 
@@ -82,7 +98,35 @@ public abstract class EnemyBase : MonoBehaviour
             case EnemyState.Cooldown:
                 UpdateCooldown(hasLineOfSight, distanceToPlayer);
                 break;
+            case EnemyState.Inactive:
+                // i could make this its own UpdateActive() method to make it neater
+                // this is a quick messy implementation until i have time to tidy it
+                if ((playerKillTracker.getCurrArea() >= activeArea) && (!isStartingActive))
+                {
+                    StartCoroutine(WaitRoutine());
+                }
+                break;
         }
+    }
+
+    private IEnumerator WaitRoutine()
+    {
+        isStartingActive = true;
+        SetShaderValue("_HackAmount", 1f);
+        yield return new WaitForSeconds(activeAfterSeconds);
+        SetShaderValue("_HackAmount", 0f);
+        currentState = EnemyState.Chasing;
+        isStartingActive = false;
+    }
+
+    // stole this from HackableEnemy, thanks aadi
+    private void SetShaderValue(string propertyName, float value)
+    {
+        if (bodyRenderer == null)
+            return;
+        bodyRenderer.GetPropertyBlock(propertyBlock);
+        propertyBlock.SetFloat(propertyName, value);
+        bodyRenderer.SetPropertyBlock(propertyBlock);
     }
 
     protected abstract void PerformAttack();
