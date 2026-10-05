@@ -72,7 +72,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a3207a51beab61d428b222629aaaacbc, type: 2}
+  - {fileID: 2100000, guid: a02cb4e1c44a54a23ab287aebbc878a1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -131,6 +131,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a205350117e0c44484d28e0270ee4e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
+  playerKillTracker: {fileID: 0}
   HealingOnDeath: 20
   maximumHealth: 100
 --- !u!195 &5078089016781965376

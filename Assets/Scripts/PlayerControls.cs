@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -34,8 +35,12 @@ public class PlayerController : MonoBehaviour
     private float nextDashTime;
 
     private bool isDashing;
+    private float stunEndTime;
 
     public bool IsDashing => isDashing;
+    public bool IsStunned => Time.time < stunEndTime;
+
+    public event Action Stunned;
 
     private LayerMask DashExcludedLayers;
     private int enemyLayerMask;
@@ -59,6 +64,13 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (IsStunned)
+        {
+            movementDirection = Vector3.zero;
+            UpdateNormalMovement();
+            return;
+        }
+
         ReadMovementInput();
 
         if (dodgeAction.WasPressedThisFrame())
@@ -137,6 +149,17 @@ public class PlayerController : MonoBehaviour
 
         if (dashTimeRemaining <= 0f)
             FinishDash();
+    }
+
+    public void Stun(float duration)
+    {
+        if (duration <= 0f)
+            return;
+
+        stunEndTime = Mathf.Max(stunEndTime, Time.time + duration);
+        movementDirection = Vector3.zero;
+        FinishDash();
+        Stunned?.Invoke();
     }
 
     private void FinishDash()

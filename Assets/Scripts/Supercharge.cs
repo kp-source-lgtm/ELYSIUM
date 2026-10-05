@@ -17,6 +17,7 @@ public class Supercharge : MonoBehaviour
     private PlayerInput playerInput;
     private InputAction superchargeAction;
     private Health ownerHealth;
+    private PlayerController playerController;
     private float currentCharge;
 
     public float CurrentCharge => currentCharge;
@@ -36,6 +37,7 @@ public class Supercharge : MonoBehaviour
             superchargeAction = playerInput.actions.FindAction("Supercharge");
 
         ownerHealth = GetComponent<Health>();
+        playerController = GetComponent<PlayerController>();
 
         if (muzzle == null)
             CreateMuzzle();
@@ -54,6 +56,9 @@ public class Supercharge : MonoBehaviour
             currentCharge = Mathf.Min(currentCharge + Time.deltaTime, chargeDuration);
             NotifyChargeChanged();
         }
+
+        if (playerController != null && playerController.IsStunned)
+            return;
 
         if (WasSuperPressed())
             TryFire();

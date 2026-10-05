@@ -9,6 +9,7 @@ public class PlayerHack : MonoBehaviour
 
     private PlayerInput playerInput;
     private InputAction hackAction;
+    private PlayerController playerController;
 
     private bool isSelecting;
     private HackableEnemy hoveredEnemy;
@@ -16,6 +17,7 @@ public class PlayerHack : MonoBehaviour
     private void Awake()
     {
         playerInput = GetComponent<PlayerInput>();
+        playerController = GetComponent<PlayerController>();
 
         // get the Hack action from PlayerControls
         hackAction = playerInput.actions.FindAction(
@@ -27,8 +29,29 @@ public class PlayerHack : MonoBehaviour
             mainCamera = Camera.main;
     }
 
+    private void OnEnable()
+    {
+        if (playerController != null)
+            playerController.Stunned += HandleStunned;
+    }
+
+    private void OnDisable()
+    {
+        if (playerController != null)
+            playerController.Stunned -= HandleStunned;
+    }
+
+    private void HandleStunned()
+    {
+        if (isSelecting)
+            ExitSelectionMode();
+    }
+
     private void Update()
     {
+        if (playerController != null && playerController.IsStunned)
+            return;
+
         // Q enters or leaves hack selection mode
         if (hackAction.WasPressedThisFrame())
         {
