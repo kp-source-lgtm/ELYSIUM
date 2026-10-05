@@ -24,6 +24,8 @@ public class PlayerCombat : MonoBehaviour
 
     private PlayerInput playerInput;
     private InputAction attackAction;
+    private PlayerController playerController;
+    private Coroutine attackRoutine;
 
     private float nextAttackTime;
     private bool isAttacking;
@@ -31,13 +33,31 @@ public class PlayerCombat : MonoBehaviour
     private void Awake()
     {
         playerInput = GetComponent<PlayerInput>();
+        playerController = GetComponent<PlayerController>();
 
         attackAction = playerInput.actions.FindAction("Attack", throwIfNotFound: true
         );
     }
 
+    private void OnEnable()
+    {
+        if (playerController != null)
+            playerController.Stunned += CancelAttack;
+    }
+
+    private void OnDisable()
+    {
+        if (playerController != null)
+            playerController.Stunned -= CancelAttack;
+
+        CancelAttack();
+    }
+
     private void Update()
     {
+        if (playerController != null && playerController.IsStunned)
+            return;
+
         if (attackAction.WasPressedThisFrame())
             TryAttack();
     }
@@ -48,7 +68,7 @@ public class PlayerCombat : MonoBehaviour
             return;
 
         nextAttackTime = Time.time + attackCooldown;
-        StartCoroutine(AttackSequence());
+        attackRoutine = StartCoroutine(AttackSequence());
     }
 
     private IEnumerator AttackSequence()
@@ -79,10 +99,28 @@ public class PlayerCombat : MonoBehaviour
 
         weaponPivot.localRotation = Quaternion.identity;
         isAttacking = false;
+        attackRoutine = null;
+    }
+
+    private void CancelAttack()
+    {
+        if (attackRoutine != null)
+        {
+            StopCoroutine(attackRoutine);
+            attackRoutine = null;
+        }
+
+        if (weaponPivot != null)
+            weaponPivot.localRotation = Quaternion.identity;
+
+        isAttacking = false;
     }
 
     private void ApplyAttackDamage()
     {
+        if (playerController != null && playerController.IsStunned)
+            return;
+
         Collider[] hitColliders = Physics.OverlapSphere(attackPoint.position, attackRadius, enemyLayers, QueryTriggerInteraction.Collide
         );
 

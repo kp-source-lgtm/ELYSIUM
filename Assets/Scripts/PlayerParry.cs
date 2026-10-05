@@ -8,6 +8,7 @@ public class PlayerParry : MonoBehaviour
     [SerializeField] private Renderer[] bodyRenderers;
 
     private InputAction parryAction;
+    private PlayerController playerController;
     private MaterialPropertyBlock[] originalBlocks;
     private float parryEndTime;
 
@@ -23,6 +24,7 @@ public class PlayerParry : MonoBehaviour
         PlayerInput playerInput = GetComponent<PlayerInput>();
 
         parryAction = playerInput.actions.FindAction("Parry", throwIfNotFound: true);
+        playerController = GetComponent<PlayerController>();
 
         if (bodyRenderers == null)
             bodyRenderers = new Renderer[0];
@@ -33,10 +35,19 @@ public class PlayerParry : MonoBehaviour
             originalBlocks[i] = new MaterialPropertyBlock();
     }
 
+    private void OnEnable()
+    {
+        if (playerController != null)
+            playerController.Stunned += EndParry;
+    }
+
     private void Update()
     {
         if (IsParrying && Time.time >= parryEndTime)
             EndParry();
+
+        if (playerController != null && playerController.IsStunned)
+            return;
 
         if (!IsParrying && Time.time >= nextParryTime && parryAction.WasPressedThisFrame())
             BeginParry();
@@ -92,6 +103,9 @@ public class PlayerParry : MonoBehaviour
 
     private void OnDisable()
     {
+        if (playerController != null)
+            playerController.Stunned -= EndParry;
+
         EndParry();
     }
 
