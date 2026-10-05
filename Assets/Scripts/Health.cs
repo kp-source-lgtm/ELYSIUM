@@ -3,13 +3,13 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
-    [SerializeField] private PlayerKillTracker playerKillTracker;
     [SerializeField] private int HealingOnDeath = 0;
     [SerializeField] private int maximumHealth = 100;
 
     private int currentHealth;
     private bool isDead;
-    
+    private PlayerKillTracker playerKillTracker;
+
     public int CurrentHealth => currentHealth;
     public int MaximumHealth => maximumHealth;
     public bool IsDead => isDead;
@@ -22,10 +22,16 @@ public class Health : MonoBehaviour
 
     private PlayerController playerController;
 
+    void Start()
+    {
+        PlayerController playerController = FindFirstObjectByType<PlayerController>();
+        playerKillTracker = playerController.GetComponent<PlayerKillTracker>();
+    }
+
     private void Awake()
     {
         currentHealth = maximumHealth;
-        playerController = GetComponentInParent<PlayerController>();
+        //playerController = GetComponentInParent<PlayerController>();
         NotifyHealthChanged();
     }
 

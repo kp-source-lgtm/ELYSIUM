@@ -623,6 +623,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ControllerEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 4206563921370279856, guid: 3efbb10f2f15a0ce01fe10071f08ea78, type: 3}
+      propertyPath: activeAfterSeconds
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5078089016781965376, guid: 3efbb10f2f15a0ce01fe10071f08ea78, type: 3}
       propertyPath: m_Radius
       value: 2
@@ -1033,6 +1037,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 4206563921370279856, guid: 36b37cf7130448a41819f948e676d67f, type: 3}
+      propertyPath: activeArea
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4206563921370279856, guid: 36b37cf7130448a41819f948e676d67f, type: 3}
+      propertyPath: activeAfterSeconds
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5876396657102392354, guid: 36b37cf7130448a41819f948e676d67f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1284,6 +1296,14 @@ PrefabInstance:
     - target: {fileID: 3158844051838964877, guid: 36b37cf7130448a41819f948e676d67f, type: 3}
       propertyPath: m_Name
       value: Enemy (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4206563921370279856, guid: 36b37cf7130448a41819f948e676d67f, type: 3}
+      propertyPath: activeArea
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4206563921370279856, guid: 36b37cf7130448a41819f948e676d67f, type: 3}
+      propertyPath: activeAfterSeconds
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4206563921370279856, guid: 36b37cf7130448a41819f948e676d67f, type: 3}
       propertyPath: lineOfSightLayers.m_Bits
@@ -1777,6 +1797,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MeleeEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 4206563921370279856, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
+      propertyPath: activeAfterSeconds
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7495011790724968509, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       propertyPath: playerKillTracker
       value: 
@@ -1958,6 +1982,14 @@ PrefabInstance:
     - target: {fileID: 3158844051838964877, guid: 36b37cf7130448a41819f948e676d67f, type: 3}
       propertyPath: m_Name
       value: Enemy (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4206563921370279856, guid: 36b37cf7130448a41819f948e676d67f, type: 3}
+      propertyPath: activeArea
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4206563921370279856, guid: 36b37cf7130448a41819f948e676d67f, type: 3}
+      propertyPath: activeAfterSeconds
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 5876396657102392354, guid: 36b37cf7130448a41819f948e676d67f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -2334,6 +2366,10 @@ PrefabInstance:
     - target: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       propertyPath: m_Name
       value: MeleeEnemy (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4206563921370279856, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
+      propertyPath: activeAfterSeconds
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 7495011790724968509, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       propertyPath: playerKillTracker
@@ -5737,6 +5773,10 @@ PrefabInstance:
       value: Enemy (2)
       objectReference: {fileID: 0}
     - target: {fileID: 4206563921370279856, guid: 36b37cf7130448a41819f948e676d67f, type: 3}
+      propertyPath: activeAfterSeconds
+      value: 2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4206563921370279856, guid: 36b37cf7130448a41819f948e676d67f, type: 3}
       propertyPath: lineOfSightLayers.m_Bits
       value: 256
       objectReference: {fileID: 0}
@@ -6195,7 +6235,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a205350117e0c44484d28e0270ee4e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  playerKillTracker: {fileID: 0}
   HealingOnDeath: 0
   maximumHealth: 100
 --- !u!114 &1734838188
