@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7495011790724968509}
   - component: {fileID: 5078089016781965376}
   - component: {fileID: 4206563921370279856}
+  - component: {fileID: 3256157373032952800}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
@@ -72,7 +73,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a3207a51beab61d428b222629aaaacbc, type: 2}
+  - {fileID: 2100000, guid: a02cb4e1c44a54a23ab287aebbc878a1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -172,13 +173,31 @@ MonoBehaviour:
   lineOfSightLayers:
     serializedVersion: 2
     m_Bits: 256
-  projectilePrefab: {fileID: 2356482055509853759, guid: 2a685a043578d574997e8b62930cd9dc, type: 3}
-  muzzle: {fileID: 4835190485251598748}
   chargeDuration: 0.9
-  shotCooldown: 1.25
+  attackCooldown: 1.25
   repathInterval: 0.15
   rotationSpeed: 12
   attackGlare: {fileID: 3465345159435596957}
+  activeArea: 1
+  activeAfterSeconds: 2
+  projectilePrefab: {fileID: 2356482055509853759, guid: 2a685a043578d574997e8b62930cd9dc, type: 3}
+  muzzle: {fileID: 4835190485251598748}
+--- !u!114 &3256157373032952800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3158844051838964877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c295cc42495654037ac4c73a3ee0ff2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HackableEnemy
+  bodyRenderer: {fileID: 0}
+  enemy: {fileID: 0}
+  agent: {fileID: 0}
+  hackDuration: 3
 --- !u!1 &7151413251957956697
 GameObject:
   m_ObjectHideFlags: 0

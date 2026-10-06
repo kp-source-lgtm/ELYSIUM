@@ -1799,7 +1799,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4206563921370279856, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       propertyPath: activeAfterSeconds
-      value: 0.5
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7495011790724968509, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       propertyPath: playerKillTracker
