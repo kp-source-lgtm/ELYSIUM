@@ -18,7 +18,8 @@ public class PlayerController : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private Camera mainCamera;
-
+    
+    [SerializeField] private Animator animator;
     private CharacterController characterController;
     private PlayerInput playerInput;
 
@@ -44,6 +45,8 @@ public class PlayerController : MonoBehaviour
 
     private LayerMask DashExcludedLayers;
     private int enemyLayerMask;
+
+    
 
     private void Awake()
     {
@@ -127,6 +130,7 @@ public class PlayerController : MonoBehaviour
         DashExcludedLayers = characterController.excludeLayers;
         characterController.excludeLayers = DashExcludedLayers.value | enemyLayerMask;
         isDashing = true;
+        animator.SetTrigger("Dash");
         dashTimeRemaining = dashDuration;
         nextDashTime = Time.time + dashCooldown;
 

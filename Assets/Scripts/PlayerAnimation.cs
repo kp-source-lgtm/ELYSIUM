@@ -1,0 +1,23 @@
+using UnityEngine;
+
+public class PlayerAnimation : MonoBehaviour
+{
+    [SerializeField] private Animator animator;
+
+    private CharacterController characterController;
+
+    private void Awake()
+    {
+        characterController = GetComponent<CharacterController>();
+    }
+
+    private void Update()
+    {
+        Vector3 velocity = characterController.velocity;
+        velocity.y = 0f;
+
+        bool isMoving = velocity.sqrMagnitude > 0.01f;
+
+        animator.SetBool("IsMoving", isMoving);
+    }
+}
