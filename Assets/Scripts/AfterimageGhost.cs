@@ -10,19 +10,21 @@ public class AfterimageGhost : MonoBehaviour
 
     private float elapsedTime;
 
+    public void SetLifetime(float newLifetime)
+    {
+        lifetime = newLifetime;
+    }
+
     private void Awake()
     {
-        ghostRenderers =  GetComponentsInChildren<Renderer>();
+        ghostRenderers = GetComponentsInChildren<Renderer>();
 
         ghostMaterials = new Material[ghostRenderers.Length];
-
         startingColors = new Color[ghostRenderers.Length];
 
         for (int i = 0; i < ghostRenderers.Length; i++)
         {
-
             ghostMaterials[i] = ghostRenderers[i].material;
-
             startingColors[i] = ghostMaterials[i].color;
         }
     }
@@ -31,15 +33,12 @@ public class AfterimageGhost : MonoBehaviour
     {
         elapsedTime += Time.deltaTime;
 
-        float progress = Mathf.Clamp01(
-            elapsedTime / lifetime
-        );
+        float progress = Mathf.Clamp01(elapsedTime / lifetime);
 
         for (int i = 0; i < ghostMaterials.Length; i++)
         {
             Color fadedColor = startingColors[i];
-            fadedColor.a = Mathf.Lerp(startingColors[i].a, 0f, progress
-            );
+            fadedColor.a = Mathf.Lerp(startingColors[i].a, 0f, progress);
 
             ghostMaterials[i].color = fadedColor;
         }

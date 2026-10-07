@@ -21,6 +21,7 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private Transform weaponPivot;
     [SerializeField] private Transform attackPoint;
     [SerializeField] private LayerMask enemyLayers;
+    [SerializeField] private Animator animator;
 
     private PlayerInput playerInput;
     private InputAction attackAction;
@@ -74,6 +75,8 @@ public class PlayerCombat : MonoBehaviour
     private IEnumerator AttackSequence()
     {
         isAttacking = true;
+
+        animator.SetTrigger("Attack");
 
         float elapsed = 0f;
         bool damageApplied = false;
