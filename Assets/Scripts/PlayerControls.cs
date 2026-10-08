@@ -36,9 +36,11 @@ public class PlayerController : MonoBehaviour
 
     private bool isDashing;
     private float stunEndTime;
+    private float movementLockEndTime;
 
     public bool IsDashing => isDashing;
     public bool IsStunned => Time.time < stunEndTime;
+    public bool IsMovementLocked => Time.time < movementLockEndTime;
 
     public event Action Stunned;
 
@@ -82,6 +84,9 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
+            if (IsMovementLocked)
+                movementDirection = Vector3.zero;
+
             UpdateNormalMovement();
         }
         FacePointer();
@@ -162,6 +167,14 @@ public class PlayerController : MonoBehaviour
         Stunned?.Invoke();
     }
 
+    public void LockMovement(float duration)
+    {
+        if (duration <= 0f)
+            return;
+
+        movementLockEndTime = Mathf.Max(movementLockEndTime, Time.time + duration);
+    }
+
     private void FinishDash()
     {
         if (!isDashing)
@@ -223,4 +236,4 @@ public class PlayerController : MonoBehaviour
 
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, smoothing);
     }
-}
+}

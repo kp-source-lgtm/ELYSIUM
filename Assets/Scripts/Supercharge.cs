@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class Supercharge : MonoBehaviour
 {
     [Header("Charge")]
-    [SerializeField] private float chargeDuration = 4f;
+    [SerializeField] private float damageToCharge = 400f;
 
     [Header("Cannon")]
     [SerializeField] private GameObject laserPrefab;
@@ -21,11 +21,11 @@ public class Supercharge : MonoBehaviour
     private float currentCharge;
 
     public float CurrentCharge => currentCharge;
-    public float ChargeDuration => chargeDuration;
-    public bool IsFullyCharged => currentCharge >= chargeDuration;
+    public float MaximumCharge => damageToCharge;
+    public bool IsFullyCharged => currentCharge >= damageToCharge;
     public float NormalizedCharge =>
-        chargeDuration > 0f
-            ? Mathf.Clamp01(currentCharge / chargeDuration)
+        damageToCharge > 0f
+            ? Mathf.Clamp01(currentCharge / damageToCharge)
             : 0f;
 
     public event Action<float, float> ChargeChanged;
@@ -51,17 +51,20 @@ public class Supercharge : MonoBehaviour
 
     private void Update()
     {
-        if (!IsFullyCharged)
-        {
-            currentCharge = Mathf.Min(currentCharge + Time.deltaTime, chargeDuration);
-            NotifyChargeChanged();
-        }
-
         if (playerController != null && playerController.IsStunned)
             return;
 
         if (WasSuperPressed())
             TryFire();
+    }
+
+    public void AddCharge(float amount)
+    {
+        if (amount <= 0f || IsFullyCharged)
+            return;
+
+        currentCharge = Mathf.Min(currentCharge + amount, damageToCharge);
+        NotifyChargeChanged();
     }
 
     private bool WasSuperPressed()
@@ -83,22 +86,25 @@ public class Supercharge : MonoBehaviour
         NotifyChargeChanged();
     }
 
-    private void FireLaser()
+    public void GetAim(out Vector3 origin, out Vector3 direction)
     {
-        Vector3 fireDirection = transform.forward;
-        fireDirection.y = 0f;
+        direction = transform.forward;
+        direction.y = 0f;
 
-        if (fireDirection.sqrMagnitude < 0.01f)
-            fireDirection = Vector3.forward;
+        if (direction.sqrMagnitude < 0.01f)
+            direction = Vector3.forward;
         else
-            fireDirection.Normalize();
+            direction.Normalize();
 
-        Vector3 origin = muzzle != null
+        origin = muzzle != null
             ? muzzle.position
             : transform.position
                 + Vector3.up * muzzleHeight
-                + fireDirection * muzzleForwardOffset;
+                + direction * muzzleForwardOffset;
+    }
 
+    private void FireLaser()
+    {
         GameObject laserObject = laserPrefab != null
             ? Instantiate(laserPrefab)
             : new GameObject("SuperLaser");
@@ -107,7 +113,10 @@ public class Supercharge : MonoBehaviour
         if (laser == null)
             laser = laserObject.AddComponent<SuperLaser>();
 
-        laser.Initialize(origin, fireDirection, ownerHealth);
+        laser.Initialize(this, ownerHealth);
+
+        if (playerController != null)
+            playerController.LockMovement(laser.ChargeDuration);
     }
 
     private void CreateMuzzle()
@@ -124,6 +133,6 @@ public class Supercharge : MonoBehaviour
 
     private void NotifyChargeChanged()
     {
-        ChargeChanged?.Invoke(currentCharge, chargeDuration);
+        ChargeChanged?.Invoke(currentCharge, damageToCharge);
     }
 }

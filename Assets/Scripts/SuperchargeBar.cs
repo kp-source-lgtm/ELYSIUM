@@ -33,7 +33,7 @@ public class SuperchargeBar : MonoBehaviour
             return;
 
         supercharge.ChargeChanged += HandleChargeChanged;
-        HandleChargeChanged(supercharge.CurrentCharge, supercharge.ChargeDuration);
+        HandleChargeChanged(supercharge.CurrentCharge, supercharge.MaximumCharge);
     }
 
     private void OnDisable()

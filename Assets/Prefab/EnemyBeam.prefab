@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc164d9fd116448dbf4f3d2053be20ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyLaser
+  fireDelay: 0.1
   maxRange: 28
   beamDuration: 0.1
   fadeDuration: 0.15
