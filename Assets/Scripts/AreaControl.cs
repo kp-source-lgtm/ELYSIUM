@@ -8,7 +8,7 @@ public class AreaControl : MonoBehaviour
 
     [Header("Variables")]
     [SerializeField] private int unlockAfterArea = 1;
-    [SerializeField] private float scaleRate = -0.02f;
+    [SerializeField] private float scaleRate = 0.9f;
     [SerializeField] private float rotationRate = 2.0f;
     [SerializeField] private int targetRotation = 90;
 
@@ -19,12 +19,12 @@ public class AreaControl : MonoBehaviour
     {
         if (playerKillTracker.getCurrArea() > unlockAfterArea)
         {
-            transform.localScale += Vector3.one * scaleRate;
+            transform.localScale = transform.localScale * scaleRate;
             Quaternion target = Quaternion.Euler(0, targetRotation, 0);
             transform.rotation = Quaternion.Slerp(transform.rotation, target, Time.deltaTime * rotationRate);
         }
         
-        if (transform.localScale.x <= 0.4) {
+        if (transform.localScale.x <= 0.1) {
             Destroy(gameObject);
             openedArea++;
         }
