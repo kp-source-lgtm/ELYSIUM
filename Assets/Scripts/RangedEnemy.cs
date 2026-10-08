@@ -20,6 +20,13 @@ public class RangedEnemy : EnemyBase
         else
             direction.Normalize();
 
+        EnemyLaser beam = projectilePrefab.GetComponent<EnemyLaser>();
+        if (beam != null)
+        {
+            Instantiate(beam).Initialize(muzzle.position, direction, GetComponent<Health>());
+            return;
+        }
+
         GameObject projectileObject = Instantiate(
             projectilePrefab,
             muzzle.position,
