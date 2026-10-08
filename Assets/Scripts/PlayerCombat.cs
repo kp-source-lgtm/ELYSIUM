@@ -31,6 +31,7 @@ public class PlayerCombat : MonoBehaviour
     private PlayerInput playerInput;
     private InputAction attackAction;
     private PlayerController playerController;
+    private Supercharge supercharge;
     private Coroutine attackRoutine;
 
     private float nextAttackTime;
@@ -44,6 +45,7 @@ public class PlayerCombat : MonoBehaviour
     {
         playerInput = GetComponent<PlayerInput>();
         playerController = GetComponent<PlayerController>();
+        supercharge = GetComponent<Supercharge>();
 
         attackAction = playerInput.actions.FindAction("Attack", throwIfNotFound: true
         );
@@ -170,7 +172,7 @@ public class PlayerCombat : MonoBehaviour
                 continue;
 
             if (dashHitEnemies.Add(enemyHealth))
-                enemyHealth.TakeDamage(dashAttackDamage);
+                DealDamage(enemyHealth, dashAttackDamage);
         }
     }
 
@@ -193,8 +195,20 @@ public class PlayerCombat : MonoBehaviour
                 continue;
 
             if (damagedEnemies.Add(enemyHealth))
-                enemyHealth.TakeDamage(attackDamage);
+                DealDamage(enemyHealth, attackDamage);
         }
+    }
+
+    private void DealDamage(Health enemyHealth, int damage)
+    {
+        if (enemyHealth.IsDead)
+            return;
+
+        int dealt = Mathf.Min(damage, enemyHealth.CurrentHealth);
+        enemyHealth.TakeDamage(damage);
+
+        if (supercharge != null)
+            supercharge.AddCharge(dealt);
     }
 
     private void OnDrawGizmosSelected()
@@ -210,4 +224,4 @@ public class PlayerCombat : MonoBehaviour
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(attackPoint.position, attackRadius);
     }
-}
+}

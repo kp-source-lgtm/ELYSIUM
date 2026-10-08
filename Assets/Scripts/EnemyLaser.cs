@@ -4,6 +4,7 @@ using UnityEngine;
 public class EnemyLaser : MonoBehaviour
 {
     [Header("Beam")]
+    [SerializeField] private float fireDelay = 0.35f;
     [SerializeField] private float maxRange = 28f;
     [SerializeField] private float beamDuration = 0.1f;
     [SerializeField] private float fadeDuration = 0.15f;
@@ -18,9 +19,18 @@ public class EnemyLaser : MonoBehaviour
     private LineRenderer lineRenderer;
     private Material material;
 
+    public float FireDelay => fireDelay;
+
     public void Initialize(Vector3 origin, Vector3 direction, Health ignoredHealth)
     {
-        Vector3 hitPoint = Fire(origin, direction.normalized, ignoredHealth, out PlayerParry parry);
+        StartCoroutine(FireAfterDelay(origin, direction.normalized, ignoredHealth));
+    }
+
+    private IEnumerator FireAfterDelay(Vector3 origin, Vector3 direction, Health ignoredHealth)
+    {
+        yield return new WaitForSeconds(fireDelay);
+
+        Vector3 hitPoint = Fire(origin, direction, ignoredHealth, out PlayerParry parry);
 
         if (parry == null)
         {
@@ -36,7 +46,7 @@ public class EnemyLaser : MonoBehaviour
             DrawBeam(origin, hitPoint, endPoint);
         }
 
-        StartCoroutine(FadeAndDestroy());
+        yield return FadeAndDestroy();
     }
 
     private Vector3 Fire(Vector3 origin, Vector3 direction, Health ignoredHealth, out PlayerParry parry)
