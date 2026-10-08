@@ -17,6 +17,12 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private float swingStartAngle = -65f;
     [SerializeField] private float swingEndAngle = 65f;
 
+    [Header("Dash Attack")]
+    [SerializeField] private int dashAttackDamage = 30;
+    [SerializeField] private Vector3 dashHitboxSize = new Vector3(2f, 1.5f, 2f);
+    [SerializeField] private Vector3 dashHitboxOffset = Vector3.zero;
+    [SerializeField] private float dashAttackWindow = 1f;
+
     [Header("References")]
     [SerializeField] private Transform weaponPivot;
     [SerializeField] private Transform attackPoint;
@@ -29,6 +35,10 @@ public class PlayerCombat : MonoBehaviour
 
     private float nextAttackTime;
     private bool isAttacking;
+
+    private readonly HashSet<Health> dashHitEnemies = new HashSet<Health>();
+    private float lastAttackPressTime = float.NegativeInfinity;
+    private bool isDashAttacking;
 
     private void Awake()
     {
@@ -58,8 +68,24 @@ public class PlayerCombat : MonoBehaviour
         if (playerController != null && playerController.IsStunned)
             return;
 
+        bool isDashing = playerController != null && playerController.IsDashing;
+
         if (attackAction.WasPressedThisFrame())
+        {
+            lastAttackPressTime = Time.time;
             TryAttack();
+        }
+
+        if (isDashing && Time.time - lastAttackPressTime <= dashAttackWindow)
+            StartDashAttack();
+
+        if (isDashAttacking)
+        {
+            if (isDashing)
+                ApplyDashAttackDamage();
+            else
+                isDashAttacking = false;
+        }
     }
 
     private void TryAttack()
@@ -114,6 +140,38 @@ public class PlayerCombat : MonoBehaviour
             weaponPivot.localRotation = Quaternion.identity;
 
         isAttacking = false;
+        isDashAttacking = false;
+    }
+
+    private void StartDashAttack()
+    {
+        if (isDashAttacking)
+            return;
+
+        isDashAttacking = true;
+        lastAttackPressTime = float.NegativeInfinity;
+        dashHitEnemies.Clear();
+        ApplyDashAttackDamage();
+    }
+
+    private void ApplyDashAttackDamage()
+    {
+        Vector3 center = transform.position + transform.rotation * dashHitboxOffset;
+
+        Physics.SyncTransforms();
+
+        Collider[] hitColliders = Physics.OverlapBox(center, dashHitboxSize * 0.5f, transform.rotation, enemyLayers, QueryTriggerInteraction.Collide);
+
+        foreach (Collider hitCollider in hitColliders)
+        {
+            Health enemyHealth = hitCollider.GetComponentInParent<Health>();
+
+            if (enemyHealth == null)
+                continue;
+
+            if (dashHitEnemies.Add(enemyHealth))
+                enemyHealth.TakeDamage(dashAttackDamage);
+        }
     }
 
     private void ApplyAttackDamage()
@@ -141,6 +199,11 @@ public class PlayerCombat : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
+        Gizmos.color = Color.yellow;
+        Gizmos.matrix = Matrix4x4.TRS(transform.position, transform.rotation, Vector3.one);
+        Gizmos.DrawWireCube(dashHitboxOffset, dashHitboxSize);
+        Gizmos.matrix = Matrix4x4.identity;
+
         if (attackPoint == null)
             return;
 

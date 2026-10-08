@@ -14,6 +14,7 @@ public class DeathScreen : MonoBehaviour
 {
     private const float FadeTime = 0.4f;
     private const float PauseBeforeLog = 0.1f;
+    private const float RetryButtonDelay = 1f;
     private const float GlitchChance = 0.05f;
     private const float GlitchTime = 0.03f;
     private const int MinCharactersPerFrame = 4;
@@ -115,12 +116,13 @@ public class DeathScreen : MonoBehaviour
         }
         group.alpha = 1f;
 
+        StartCoroutine(ShowRetryButton());
+
         yield return new WaitForSecondsRealtime(PauseBeforeLog);
 
         foreach (string line in LoadLog())
             yield return TypeLine(line);
 
-        retryButton.SetActive(true);
         rebootShown = true;
 
         while (true)
@@ -135,6 +137,12 @@ public class DeathScreen : MonoBehaviour
 
             yield return new WaitForSecondsRealtime(PauseBeforeRetype);
         }
+    }
+
+    private IEnumerator ShowRetryButton()
+    {
+        yield return new WaitForSecondsRealtime(RetryButtonDelay);
+        retryButton.SetActive(true);
     }
 
     private IEnumerator TypeReboot(string text, float delay)
@@ -237,7 +245,7 @@ public class DeathScreen : MonoBehaviour
 
     private void Update()
     {
-        if (!rebootShown || restarting)
+        if (!retryButton.activeSelf || restarting)
             return;
 
         if (Keyboard.current != null &&
