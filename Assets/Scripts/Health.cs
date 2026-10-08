@@ -92,6 +92,13 @@ public class Health : MonoBehaviour
 
         Debug.Log($"{gameObject.name} died. RIP.");
 
+        if (GetComponent<PlayerController>() != null)
+        {
+            gameObject.SetActive(false);
+            DeathScreen.Show();
+            return;
+        }
+
         if (gameObject.name != "Player")
         {
             playerKillTracker.addKill();
