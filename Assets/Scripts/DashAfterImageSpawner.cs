@@ -4,21 +4,14 @@ using UnityEngine;
 public class DashAfterimageSpawner : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField]
-    private PlayerController playerController;
-
-    [SerializeField]
-    private GameObject afterimagePrefab;
-
-    [SerializeField]
-    private Transform visualSource;
+    [SerializeField] private PlayerController playerController;
+    [SerializeField] private SkinnedMeshRenderer skinnedMeshRenderer;
+    [SerializeField] private Material afterimageMaterial;
 
     [Header("Afterimage Settings")]
-    [SerializeField]
-    private int afterimageCount = 3;
-
-    [SerializeField]
-    private float spawnInterval = 0.06f;
+    [SerializeField] private int afterimageCount = 3;
+    [SerializeField] private float spawnInterval = 0.06f;
+    [SerializeField] private float lifetime = 0.3f;
 
     private bool wasDashing;
     private int spawnedDuringCurrentDash;
@@ -27,12 +20,7 @@ public class DashAfterimageSpawner : MonoBehaviour
     private void Awake()
     {
         if (playerController == null)
-        {
             playerController = GetComponent<PlayerController>();
-        }
-
-        if (visualSource == null)
-            visualSource = transform;
     }
 
     private void Update()
@@ -70,17 +58,34 @@ public class DashAfterimageSpawner : MonoBehaviour
 
     private void SpawnAfterimage()
     {
-        if (afterimagePrefab == null)
-        {
-            Debug.LogWarning(
-                "No afterimage prefab has been assigned.",
-                this
-            );
-
+        if (skinnedMeshRenderer == null)
             return;
+
+        Mesh bakedMesh = new Mesh();
+        skinnedMeshRenderer.BakeMesh(bakedMesh);
+
+        GameObject ghost = new GameObject("DashAfterimage");
+
+        ghost.transform.position = skinnedMeshRenderer.transform.position;
+        ghost.transform.rotation = skinnedMeshRenderer.transform.rotation;
+        ghost.transform.localScale = skinnedMeshRenderer.transform.lossyScale;
+
+        MeshFilter meshFilter = ghost.AddComponent<MeshFilter>();
+        meshFilter.sharedMesh = bakedMesh;
+
+        MeshRenderer meshRenderer = ghost.AddComponent<MeshRenderer>();
+
+        if (afterimageMaterial != null)
+        {
+            Material ghostMaterial = new Material(afterimageMaterial);
+            meshRenderer.material = ghostMaterial;
+        }
+        else
+        {
+            meshRenderer.material = new Material(skinnedMeshRenderer.material);
         }
 
-        Instantiate(afterimagePrefab, visualSource.position, visualSource.rotation
-        );
+        AfterimageGhost ghostScript = ghost.AddComponent<AfterimageGhost>();
+        ghostScript.SetLifetime(lifetime);
     }
 }
