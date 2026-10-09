@@ -42,6 +42,7 @@ public abstract class EnemyBase : MonoBehaviour
     private PlayerKillTracker playerKillTracker;
     private Renderer bodyRenderer;
     private MaterialPropertyBlock propertyBlock;
+    private Vector3 origPosition;
 
     protected NavMeshAgent agent;
     protected EnemyState currentState = EnemyState.Inactive;
@@ -72,6 +73,8 @@ public abstract class EnemyBase : MonoBehaviour
                 playerKillTracker = foundPlayer.GetComponent<PlayerKillTracker>();
             }
         }
+        origPosition = transform.position;
+        transform.position = new Vector3(100.0f, -100.0f, 100.0f);
     }
 
     protected virtual void Update()
@@ -112,6 +115,7 @@ public abstract class EnemyBase : MonoBehaviour
     private IEnumerator WaitRoutine()
     {
         isStartingActive = true;
+        transform.position = origPosition;
         SetShaderValue("_HackAmount", 1f);
         yield return new WaitForSeconds(activeAfterSeconds);
         SetShaderValue("_HackAmount", 0f);
