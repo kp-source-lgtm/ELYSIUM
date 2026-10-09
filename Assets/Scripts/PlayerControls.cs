@@ -43,6 +43,7 @@ public class PlayerController : MonoBehaviour
     private bool isDashing;
     private float stunEndTime;
     private float movementLockEndTime;
+    private float aimEndTime;
 
     public bool IsDashing => isDashing;
     public bool IsStunned => Time.time < stunEndTime;
@@ -97,7 +98,10 @@ public class PlayerController : MonoBehaviour
 
             UpdateNormalMovement();
         }
-        FacePointer();
+        if (Time.time < aimEndTime && TryGetAimDirection(out Vector3 aimDirection))
+            RotateTowards(aimDirection);
+        else
+            RotateTowards(lastMovementDirection);
     }
 
     private void ReadMovementInput()
@@ -179,6 +183,14 @@ public class PlayerController : MonoBehaviour
         Stunned?.Invoke();
     }
 
+    public void FaceAim(float duration)
+    {
+        aimEndTime = Mathf.Max(aimEndTime, Time.time + duration);
+
+        if (TryGetAimDirection(out Vector3 aimDirection))
+            transform.rotation = Quaternion.LookRotation(aimDirection);
+    }
+
     public void LockMovement(float duration)
     {
         if (duration <= 0f)
@@ -212,39 +224,33 @@ public class PlayerController : MonoBehaviour
         verticalVelocity += gravity * Time.deltaTime;
     }
 
-    private void FacePointer()
+    private bool TryGetAimDirection(out Vector3 direction)
     {
+        direction = Vector3.zero;
+
         if (mainCamera == null)
-            return;
+            return false;
 
-        Vector2 pointerPosition = aimAction.ReadValue<Vector2>();
-
-        Ray pointerRay = mainCamera.ScreenPointToRay(pointerPosition);
-
+        Ray pointerRay = mainCamera.ScreenPointToRay(aimAction.ReadValue<Vector2>());
         Plane groundPlane = new Plane(Vector3.up, transform.position);
 
-        if (!groundPlane.Raycast(
-                pointerRay,
-                out float distance))
-        {
-            return;
-        }
+        if (!groundPlane.Raycast(pointerRay, out float distance))
+            return false;
 
-        Vector3 targetPosition = pointerRay.GetPoint(distance);
+        direction = pointerRay.GetPoint(distance) - transform.position;
+        direction.y = 0f;
 
-        Vector3 lookDirection = targetPosition - transform.position;
+        if (direction.sqrMagnitude < 0.01f)
+            return false;
 
-        lookDirection.y = 0f;
+        direction.Normalize();
+        return true;
+    }
 
-        if (lookDirection.sqrMagnitude < 0.01f)
-            return;
-
-        Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
-
-        float smoothing =
-            1f - Mathf.Exp(
-                -rotationSpeed * Time.deltaTime
-            );
+    private void RotateTowards(Vector3 direction)
+    {
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
+        float smoothing = 1f - Mathf.Exp(-rotationSpeed * Time.deltaTime);
 
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, smoothing);
     }
