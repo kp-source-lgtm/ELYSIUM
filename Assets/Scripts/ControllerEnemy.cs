@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class ControllerEnemy : EnemyBase
 {
+    private const float ImpactEffectNativeRadius = 3.5f;
+
     [Header("Channel")]
     [SerializeField] private float aoeRadius = 2.5f;
     [SerializeField] private float stunDuration = 3f;
@@ -13,6 +15,11 @@ public class ControllerEnemy : EnemyBase
     [Header("Marker")]
     [SerializeField] private Material markerMaterial;
     [SerializeField] private Color markerColor = new Color(1f, 0.85f, 0.1f, 0.3f);
+
+    [Header("Impact Effect")]
+    [SerializeField] private GameObject impactEffect;
+    [SerializeField] private float impactEffectSize = 1f;
+    [SerializeField] private float impactEffectLifetime = 2f;
 
     private Health ownHealth;
     private PlayerController playerController;
@@ -99,6 +106,7 @@ public class ControllerEnemy : EnemyBase
             return;
 
         isChanneling = false;
+        SpawnImpactEffect();
         PerformAttack();
         ClearMarker();
         BeginRecovery();
@@ -125,6 +133,17 @@ public class ControllerEnemy : EnemyBase
             return;
 
         playerController.Stun(stunDuration);
+    }
+
+    private void SpawnImpactEffect()
+    {
+        if (impactEffect == null)
+            return;
+
+        GameObject effect = Instantiate(impactEffect, aoeCenter, Quaternion.identity);
+        effect.transform.localScale = impactEffect.transform.localScale * (aoeRadius / ImpactEffectNativeRadius * impactEffectSize);
+
+        Destroy(effect, impactEffectLifetime);
     }
 
     private void BeginRecovery()

@@ -141,7 +141,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 3158844051838964877}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.5
+  m_Radius: 1
   m_Speed: 3.5
   m_Acceleration: 20
   avoidancePriority: 50
@@ -185,9 +185,12 @@ MonoBehaviour:
     m_Bits: 256
   groundProbeHeight: 0.1
   groundProbeDistance: 1
-  verticalTolerance: 0.5
+  verticalTolerance: 0.6
   markerMaterial: {fileID: 2100000, guid: f97d3e3029cf741d5a0f9a283ac2ef9e, type: 2}
   markerColor: {r: 1, g: 0.85, b: 0.1, a: 0.3}
+  impactEffect: {fileID: 584207449403360073, guid: b1ae5055f08b8284d9e996465d1d37e3, type: 3}
+  impactEffectSize: 0.5
+  impactEffectLifetime: 2
 --- !u!114 &1486897233008243682
 MonoBehaviour:
   m_ObjectHideFlags: 0
