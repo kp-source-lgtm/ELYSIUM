@@ -37,6 +37,7 @@ public abstract class EnemyBase : MonoBehaviour
 
     [Header("Active Area")]
     [SerializeField] private int activeArea = 1;
+    [SerializeField] private int activeWave = 1;
     [SerializeField] private float activeAfterSeconds = 2;
     private bool isStartingActive = false;
     private PlayerKillTracker playerKillTracker;
@@ -104,7 +105,7 @@ public abstract class EnemyBase : MonoBehaviour
             case EnemyState.Inactive:
                 // i could make this its own UpdateActive() method to make it neater
                 // this is a quick messy implementation until i have time to tidy it
-                if ((playerKillTracker.getCurrArea() >= activeArea) && (!isStartingActive))
+                if ((playerKillTracker.getCurrArea() >= activeArea) && (playerKillTracker.getCurrWave() >= activeWave) && (!isStartingActive))
                 {
                     StartCoroutine(WaitRoutine());
                 }
