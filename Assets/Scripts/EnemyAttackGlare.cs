@@ -11,6 +11,8 @@ public class EnemyAttackGlare : MonoBehaviour
     private MeshRenderer glareRenderer;
     private MaterialPropertyBlock properties;
     private Camera viewCamera;
+    private Transform anchor;
+    private Vector3 anchorOffset;
 
     private void Awake()
     {
@@ -18,7 +20,31 @@ public class EnemyAttackGlare : MonoBehaviour
         properties = new MaterialPropertyBlock();
         glareRenderer.localBounds = new Bounds(Vector3.zero, Vector3.one * 2f);
         Hide();
+        DetachFromAnchor();
         FaceCamera();
+    }
+
+    private void DetachFromAnchor()
+    {
+        anchor = transform.parent;
+        if (anchor == null)
+            return;
+
+        anchorOffset = transform.localPosition;
+        Vector3 worldScale = transform.lossyScale;
+        transform.SetParent(null, true);
+        transform.localScale = new Vector3(Mathf.Abs(worldScale.x), Mathf.Abs(worldScale.y), 1f);
+    }
+
+    private void FollowAnchor()
+    {
+        if (anchor == null)
+            return;
+
+        transform.position = anchor.TransformPoint(anchorOffset);
+
+        if (!anchor.gameObject.activeInHierarchy)
+            Hide();
     }
 
     public void SetProgress(float progress)
@@ -43,6 +69,13 @@ public class EnemyAttackGlare : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (anchor == null && transform.parent == null && anchorOffset != Vector3.zero)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        FollowAnchor();
         FaceCamera();
     }
 
