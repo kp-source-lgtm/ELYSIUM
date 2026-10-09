@@ -10,7 +10,7 @@ public class EnemyAttackGlare : MonoBehaviour
 
     private MeshRenderer glareRenderer;
     private MaterialPropertyBlock properties;
-    private Quaternion fixedRotation;
+    private Camera viewCamera;
 
     private void Awake()
     {
@@ -18,9 +18,7 @@ public class EnemyAttackGlare : MonoBehaviour
         properties = new MaterialPropertyBlock();
         glareRenderer.localBounds = new Bounds(Vector3.zero, Vector3.one * 2f);
         Hide();
-        Camera mainCamera = Camera.main;
-        fixedRotation = mainCamera != null ? mainCamera.transform.rotation : transform.rotation;
-        transform.rotation = fixedRotation;
+        FaceCamera();
     }
 
     public void SetProgress(float progress)
@@ -45,7 +43,16 @@ public class EnemyAttackGlare : MonoBehaviour
 
     private void LateUpdate()
     {
-        transform.rotation = fixedRotation;
+        FaceCamera();
+    }
+
+    private void FaceCamera()
+    {
+        if (viewCamera == null)
+            viewCamera = Camera.main;
+
+        if (viewCamera != null)
+            transform.rotation = viewCamera.transform.rotation;
     }
 
     private void OnDisable()
