@@ -134,15 +134,14 @@ Participants will be asked to:
 
 1. Clear sub-area 2.
 2. Defeat the final wave of enemies.
-3. Replay the level and try to beat your previous time.
+3. Replay the level and try to beat previous time.
 
 #### Data Collection - Observer Notes
 
 - Positive and negative comments, and where they happened: Observer notes, checked against the recorded audio.
 - Visible reactions (laughing, leaning in, sighing, losing focus): Observer notes.
 - Which mechanics the player uses and enjoys (slash, dash, parry, hack, ranged): Observer notes and recording.
-- Deaths per sub-area and on the boss, and what killed them: Tally on the observation sheet (compared with Technique 2).
-- Completion time on the first and second runs: Timer.
+- Completion time: Timer.
 - Whether they keep playing after the tasks are done: Observer note (yes/no).
 
 #### Data Analysis
@@ -154,7 +153,7 @@ Each comment is coded as positive, negative, or other, and tagged with a game el
 | Participant | Time Taken | Positive comments | Negative comments | Other comments | Kept playing? | Observations |
 | --- | --- | --- | --- | --- | --- | --- |
 | Casual Player 1 | 401s | "Dashing through enemies feels so good" (combat)<br>"These aftereffects are cool" (combat) | "Long walk to the next area" (level) | None | Yes | Player enjoyed dashing towards enemies to use basic attack on them.<br>Player only used basic attack, without using super or parry.<br>Died often at first but became much better at the game in time. |
-| Seasoned Player 1 | 233s | "Wow, parrying that laser is satisfying" (combat) | "Every enemy fights the same way" (combat)<br>"These enemies die so easily" (combat) | "I think I can do better on a second run" | Yes | Player progressed to second area smoothly when fog faded away.<br>Player laughed when they parried two attacks at once. |
+| Seasoned Player 1 | 233s | "Wow, parrying that laser is satisfying" (combat) | "Every enemy fights the same way" (combat)<br>"These enemies die so easily" (combat) | "I think I can do better on another run" | Yes | Player progressed to second area smoothly when fog faded away.<br>Player laughed when they parried two attacks at once. |
 | Casual Player 2 | 937s | "Slow-mo hack is cool" (hacking) | "Not sure where to go after clearing the room" (level) | None | No | Player struggled to complete the first area. |
 
 <b>Sample analysis:</b> 2 of 3 participants were negative about the level, both about getting between areas. We should look into shortening the walk between areas and make the path forward clearer when the trees part. Only the seasoned player commented on combat difficulty, but the casual players still had fun, so we can look into ways to better cater to the experienced audience while maintaining what made the game fun for casual players.
