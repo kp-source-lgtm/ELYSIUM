@@ -19,32 +19,218 @@ placeholder for it [here](README.md).
 
 ## Evaluation Plan
 
-## Responsibilities
+Our evaluation plan consists of four evaluation techniques, each with a different focus. The plan is split into two sections. First, information that pertains to all evaluation techniques will be covered, such as participant recruitment. Second, each evaluation technique will be explained individually in its entirety.
+
+### Participants
+
+We will recruit participants by casting a wide net and asking as many people as possible to try our game. These participants will be split evenly across each evaluation method.
+
+Each participant will be sorted into three categories according to their weekly hours spent playing video games:
+
+- A casual player: Less than 6hours per week playing games
+  - An individual that plays video games infrequently or not at all
+- An average player: 6 to 10 hours per week playing games
+  - An individual that plays games frequently
+- A seasoned player: More than 10 hours per week playing games
+  - An individual that plays video games frequently and often
+
+This will allow us to gauge the difficulty/user experience of our game across a wide cohort.
+
+Our preferred target audience is a casual player or a seasoned player. We will incorporate their feedback to enhance user experience across all cohorts.
+
+### Evaluation
+
+#### Overview of Evaluation Techniques
+
+- Evaluation Technique 1: Querying - Questionaire
+  - Focus: Music
+  - Key Question: Is the music immersive?
+- Evaluation Technique 2: Querying - Interview
+  - Focus: Difficulty
+  - Key Question: Is the difficulty acceptable?
+- Evaluation Technique 3: Observational - Think Aloud
+  - Focus: Experience
+  - Key Question: Is the game fun?
+- Evaluation Technique 4: Observational - Cooperative Evaluation
+  - Focus: Controls
+  - Key Question: Are the controls intuitive? 
+
+#### Evaluation Technique 1: Querying - Questionaire
+
+<i><sup>Is the music immersive?</sup></i>
+
+Music is an important part of the game, so we want feedback on it. Music is hard to comment on while playing and most players will not notice it unless asked to. Therefore, a querying technique is the most suitable. A short written questionnaire at the end is quick to fill out, asks every participant the exact same questions, and gives numbers we can compare across groups.
+
+Participants will be asked to focus on the music while playing, and fill out a Google Form at the end of the session (about 5 minutes).
+
+##### Data Collection - Form
+
+<i>Each question is answered on a scale: 1 = Strongly Disagree, 5 = Strongly Agree</i>
+
+- Music
+  1. The music matched the pace and intensity of the combat.
+  2. The music made me feel more engaged in the fight.
+  3. The music fit the setting of the game (an overgrown, post-war world of machines).
+  4. The music became repetitive or annoying over time. (reverse-scored)
+- Sound effects
+  1. The sound effects made attacks and parries feel satisfying.
+  2. I could tell from sound alone when I hit an enemy or got hit.
+  3. The music and sound effects were well balanced (neither drowned the other out).
+- Overall immersion
+  1. I felt absorbed in the game while playing.
+  2. The audio made me feel like I was "dancing with death".
+
+##### Data Analysis
+
+The responses will be exported from Google Forms and moved to Excel. We will then calculate the average for each statement. If the score is 4 or above, there is no change needed. If it is between 3 and 4, then we need to make small tweaks. If it is below 3, then we need to do some larger changes such as a different soundtrack or reworked sound effects.
+
+#### Evaluation Technique 2: Querying - Interview
+
+<i><sup>Is the difficulty acceptable?</sup></i>
+
+According to our GDD, the game should be easy enough for casual players to pick up while still being challenging for more experienced gamers. Naturally, it's hard for a player to answer if a game is difficult during the game, since they are focused on surviving. It's also too limiting to use a questionnaire, as it would miss some nuance about a player's experience with difficulty. Therefore, we will use an interview process so that the player can accurately explain their perception of difficulty in the way they like.
+
+Participants will answer the interview questions after playing (around 6 minutes). The answers are summarised by the interviewer and audio-recorded.
+
+##### Data Collection - Interview Questions
+
+- Closed questions (to compare)
+  1. On a scale of 1 to 5, how difficult was the game? (1 = far too easy, 3 = about right, 5 = far too hard)
+  2. Did any part feel unfair? (Yes / No)
+  3. Would you replay the level to beat your time? (Yes / Maybe / No)
+- Open questions
+  1. Which part of the game was hardest, and why?
+  2. (While watching a clip of a death) What was going through your mind here?
+  3. Did you feel you were getting better as you played? What changed?
+  4. What would make you want to play again?
+  5. If you could change one thing about the difficulty, what would it be?
+
+##### Data analysis
+
+- Difficulty rating: We calculate the average for each group. Target: Casual players average between 2.5 and 3.5. Above 3.5 means the game is too hard for our main audience, and below 2.5 means it's too easy.
+- Replay intent: the share of seasoned players answering "Yes". Target: at least half.
+- Open answers: grouped into themes (for example "boss too long" or "didn't see the attack coming"). A theme mentioned by 3 or more participants goes on the "to be changed" list.
+- Logged deaths (from Technique 1) are compared with the answers. If a sub-area has many deaths but players call it "fair", we keep it. If it has many deaths and players call it "unfair", we change it.
+
+<b>Sample data:</b>
+
+| Participant | Rating | Unfair? | Replay? | Deaths | Key themes |
+| --- | --- | --- | --- | --- | --- |
+| Casual Player 1 | 3 | No | Maybe | Area 1: 0<br>Area 2: 3 | The ranged enemies' bullet was hard to dodge |
+| Seasoned Player 1 | 2 | No | Yes | Area 1: 0<br>Area 2: 1 | Too easy until area 2 |
+| Casual Player 2 | 5 | Yes | No | Area 1: 2<br>Area 2: 7 | "I didn't know the bullet was coming" |
+
+<b>Sample summary:</b> Casual average is 4.0 (above target). Both casual players brought up the ranged enemies' bullet, and one called it unfair. In this case, we should try a clearer audio and visual warning before the laser fires.
+
+#### Evaluation Technique 3: Observational - Think Aloud
+
+<i><sup>Is the game fun?</sup></i>
+
+A player's experience with the game is what decides whether the game is fun, so naturally, it’s important to test. Fun happens in the moment and it’s hard to retrospectively give feedback on what is good. For example, players may subconsciously think “that dash was great” or “I feel immersed”, and it’s easier to get that data in the moment rather than afterwards. There’s also no real need to interrupt or probe the player if they are giving their raw train of thought, therefore “Think Aloud” was a natural fit for measuring this metric, allowing us to gauge a player's thoughts and reactions to the game as they happen.
+
+Participants will be asked to:
+
+1. Clear sub-area 2.
+2. Defeat the final wave of enemies.
+3. Replay the level and try to beat your previous time.
+
+
+##### Data Collection - Observer Notes
+
+- Positive and negative comments, and where they happened: Observer notes, checked against the recorded audio.
+- Visible reactions (laughing, leaning in, sighing, losing focus): Observer notes.
+- Which mechanics the player uses and enjoys (slash, dash, parry, hack, ranged): Observer notes and recording.
+- Deaths per sub-area and on the boss, and what killed them: Tally on the observation sheet (compared with Technique 2).
+- Completion time on the first and second runs: Timer.
+- Whether they keep playing after the tasks are done: Observer note (yes/no).
+
+##### Data Analysis
+
+Each comment is coded as positive, negative, or other, and tagged with a game element (combat, hacking, movement, level, boss). For each element, we count positive and negative comments across all participants, split by group. Any game element with more than 3 negative comments will be reviewed. We also track how many keep playing even after the task is done. Additionally, we use the comments themselves to determine the direction to take for any adjustments.
+
+<b>Sample data:</b>
+
+| Participant | Positive | Negative | Other | Kept playing? |
+| --- | --- | --- | --- | --- |
+| Casual Player 1 | "Dashing through enemies feels so good" (combat)<br>"These aftereffects are cool" (combat) | "Long walk to the next area" (level) | None | Yes |
+| Seasoned Player 1 | "Wow, parrying that laser is satisfying" (combat) | "Every enemy fights the same way" (combat)<br>"These enemies die so easily" (combat) | "I think I can do better on a second run" | Yes |
+| Casual Player 2 | "Slow-mo hack is cool" (hacking) | "Not sure where to go after clearing the room" (level) | None | No |
+
+<b>Sample analysis:</b> 2 of 3 participants were negative about the level, both about getting between areas. We should look into shortening the walk between areas and make the path forward clearer when the trees part. Only the seasoned player commented on combat difficulty, but the casual players still had fun, so we can look into ways to better cater to the experienced audience while maintaining what made the game fun for casual players.
+
+#### Evaluation Technique 4: Observational - Cooperative Evaluation
+
+<i><sup>Are the controls intuitive?</sup></i>
+
+Our game has a lot of inputs and many different mechanics. We chose standard controls (WASD, left click, right click, space, shift, Q), but we wanted to see if these controls would be intuitive when combined together. The reason we chose a cooperative technique is because a user that cannot fully utilise the controls will struggle to progress and will not experience the game in the intended way. Therefore, it is ideal if the player can ask the observer questions. The risk here is over-helping, so we want to ensure the observer gives adequate time for the player to figure out the controls first, and not handhold.
+
+In area 1, with no instructions given beforehand, participants will be asked to:
+
+- Move around the area.
+- Defeat an enemy with a melee attack.
+- Dash through an enemy attack.
+- Parry an incoming attack.
+- Hack an enemy.
+- Fire the ranged weapon.
+- Proceed to area 2.
+
+##### Data Collection - Observer Notes
+
+- Whether each task was done without help: Observer notes (Yes / With help / Not done).
+- Time until each control is first used: Timestamps from the recording.
+- Wrong inputs: Observer notes.
+- What help was given and why: Observer notes.
+- Frequency of each control use after area 1: Observer notes.
+- Participant's comments on the controls: Observer notes and audio.
+
+##### Data analysis
+
+For each control, we will calculate the unaided success rate, which is the share of participants who used it with no help, and the median time until first use. Our target is for each control to be used without help by at least 70% of participants. Any control below 70% gets a fix, such as an on-screen prompt, a tutorial hint, a rebind, or clearer visual or audio feedback.
+
+Additionally, we will look at the frequency of each control use after area 1 to gauge whether participants found the controls easy to remember in the midst of combat, as well as whether they felt encouraged to use all the tools at their disposal.
+
+<b>Sample analysis:</b>
+
+| Move | Unaided use | First use (median) | Common issues | Possible changes |
+| --- | --- | --- | --- | --- |
+| WASD | 10/10 | 2s | None | None |
+| Attack (Left click) | 10/10 | 5s | None | None |
+| Parry (Right click) | 6/10 | 45s | Unsure when to parry<br>"I keep parrying too early"<br>"How did I not parry that?" | More feedback on enemy attacks<br>Tutorial |
+| Dash (Space) | 8/10 | 40s | Didn't notice they were invulnerable while dashing | Parry effect while dashing<br>Tutorial |
+| Hack (Q) | 4/10 | 89s | Didn't know the ability existed | UI prompt<br>Tutorial |
+| Laser (LShift) | 5/10 | 110s | Didn't understand the charge meter | Clearer visuals |
+
+- Since hack, parry, and laser miss the 7/10 target, we need to make them clearer. This could be done through a tutorial or clearer visuals.
+- Participants that did figure out how to hack, parry, and use the laser, were adept at using them beyond area 1. We don't need to make any changes to the attacks or controls themselves.
+
+### Responsibilities
 
 To make sure the evaluation runs smoothly, each team member will have specific responsibilities. Everyone will also take part in collecting feedback and deciding what changes should be made to the game.
 
-## Individual Responsibilities
+#### Individual Responsibilities
 
-## Kayson and Felix
+- Kayson and Felix
   1. Evaluation and Data Collection
   2. Create the Google Form with questions about the gameplay experience.
   3. Conduct playtesting sessions and observe how participants play the game.
   4. Record observations about controls, difficulty, combat, and progression.
-## Aadi
+- Aadi
   1. Participant Recruitment and Data Analysis
   2. Recruit participants for both evaluation techniques.
   3. Organise the feedback and observations using Excel.
   4. Analyse the results to identify common problems and areas for improvement.
-## Jack
+- Jack
   1. Feedback Review and Game Improvements
   2. Review the feedback and observations collected during playtesting.
   3. Identify bugs, gameplay issues, and areas that need improvement.
   4. Help implement changes based on the evaluation results.
 
-## Team Collaboration
+#### Team Collaboration
 
-All team members will help recruit participants and carry out the evaluation. We aim to have at least 5 participants for each technique, giving us a minimum of 10 participants in total.
+All team members will help recruit participants and carry out the evaluation. We aim to have at least 5 participants for each technique, giving us a minimum of 20 participants in total.
+
 Once testing is complete, we will go through the results together and decide which changes are worth making. Our main focus will be on fixing bugs, improving controls, balancing gameplay, and making the game feel more polished.
+
 We will divide the remaining work fairly based on what needs to be improved and each member's responsibilities. We will also use GitHub issues and commits to track our progress and make sure everyone contributes to the evaluation and final improvements.
 
 ## Evaluation Report
