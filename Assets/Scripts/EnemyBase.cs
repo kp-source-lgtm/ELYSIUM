@@ -39,9 +39,10 @@ public abstract class EnemyBase : MonoBehaviour
     [SerializeField] private int activeArea = 1;
     [SerializeField] private int activeWave = 1;
     [SerializeField] private float activeAfterSeconds = 2;
+    [SerializeField] private Renderer bodyRenderer;
     private bool isStartingActive = false;
     private PlayerKillTracker playerKillTracker;
-    private Renderer bodyRenderer;
+    //private Renderer bodyRenderer;
     private MaterialPropertyBlock propertyBlock;
     private Vector3 origPosition;
 

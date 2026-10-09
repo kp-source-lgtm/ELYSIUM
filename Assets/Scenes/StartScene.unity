@@ -4667,6 +4667,10 @@ PrefabInstance:
       value: MeleeEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 4206563921370279856, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
+      propertyPath: bodyRenderer
+      value: 
+      objectReference: {fileID: 1217598962}
+    - target: {fileID: 4206563921370279856, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       propertyPath: activeAfterSeconds
       value: 2
       objectReference: {fileID: 0}
@@ -4991,6 +4995,10 @@ PrefabInstance:
       propertyPath: activeWave
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 4206563921370279856, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
+      propertyPath: bodyRenderer
+      value: 
+      objectReference: {fileID: 418940687}
     - target: {fileID: 4206563921370279856, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       propertyPath: activeAfterSeconds
       value: 1
@@ -6378,6 +6386,10 @@ PrefabInstance:
       propertyPath: activeArea
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 4206563921370279856, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
+      propertyPath: bodyRenderer
+      value: 
+      objectReference: {fileID: 933351671}
     - target: {fileID: 4206563921370279856, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       propertyPath: activeAfterSeconds
       value: 1
@@ -10749,6 +10761,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4206563921370279856, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
+      propertyPath: bodyRenderer
+      value: 
+      objectReference: {fileID: 306776354}
+    - target: {fileID: 4206563921370279856, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       propertyPath: activeAfterSeconds
       value: 2
       objectReference: {fileID: 0}
@@ -12666,6 +12682,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MeleeEnemy (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 4206563921370279856, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
+      propertyPath: bodyRenderer
+      value: 
+      objectReference: {fileID: 406775243}
     - target: {fileID: 4206563921370279856, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       propertyPath: activeAfterSeconds
       value: 2
@@ -18025,6 +18045,10 @@ PrefabInstance:
       propertyPath: activeWave
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 4206563921370279856, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
+      propertyPath: bodyRenderer
+      value: 
+      objectReference: {fileID: 276809953}
     - target: {fileID: 4206563921370279856, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       propertyPath: activeAfterSeconds
       value: 1.5
