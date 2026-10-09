@@ -21,6 +21,8 @@ placeholder for it [here](README.md).
 
 Our evaluation plan consists of four evaluation techniques, each with a different focus. The plan is split into two sections. First, information that pertains to all evaluation techniques will be covered, such as participant recruitment. Second, each evaluation technique will be explained individually in its entirety.
 
+---
+
 ### Participants
 
 We will recruit participants by casting a wide net and asking as many people as possible to try our game. These participants will be split evenly across each evaluation method.
@@ -38,24 +40,28 @@ This will allow us to gauge the difficulty/user experience of our game across a 
 
 Our preferred target audience is a casual player or a seasoned player. We will incorporate their feedback to enhance user experience across all cohorts.
 
+---
+
 ### Evaluation
 
 #### Overview of Evaluation Techniques
 
-- Evaluation Technique 1: Querying - Questionaire
+- [Evaluation Technique 1: Querying - Questionaire](#evaluation-technique-1-querying---questionaire)
   - Focus: Music
   - Key Question: Is the music immersive?
-- Evaluation Technique 2: Querying - Interview
+- [Evaluation Technique 2: Querying - Interview](#evaluation-technique-2-querying---interview)
   - Focus: Difficulty
   - Key Question: Is the difficulty acceptable?
-- Evaluation Technique 3: Observational - Think Aloud
+- [Evaluation Technique 3: Observational - Think Aloud](#evaluation-technique-3-observational---think-aloud)
   - Focus: Experience
   - Key Question: Is the game fun?
-- Evaluation Technique 4: Observational - Cooperative Evaluation
+- [Evaluation Technique 4: Observational - Cooperative Evaluation](#evaluation-technique-4-observational---cooperative-evaluation)
   - Focus: Controls
   - Key Question: Are the controls intuitive? 
 
-#### Evaluation Technique 1: Querying - Questionaire
+---
+
+### Evaluation Technique 1: Querying - Questionaire
 
 <i><sup>Is the music immersive?</sup></i>
 
@@ -63,7 +69,7 @@ Music is an important part of the game, so we want feedback on it. Music is hard
 
 Participants will be asked to focus on the music while playing, and fill out a Google Form at the end of the session (about 5 minutes).
 
-##### Data Collection - Form
+#### Data Collection - Form
 
 <i>Each question is answered on a scale: 1 = Strongly Disagree, 5 = Strongly Agree</i>
 
@@ -80,11 +86,11 @@ Participants will be asked to focus on the music while playing, and fill out a G
   1. I felt absorbed in the game while playing.
   2. The audio made me feel like I was "dancing with death".
 
-##### Data Analysis
+#### Data Analysis
 
 The responses will be exported from Google Forms and moved to Excel. We will then calculate the average for each statement. If the score is 4 or above, there is no change needed. If it is between 3 and 4, then we need to make small tweaks. If it is below 3, then we need to do some larger changes such as a different soundtrack or reworked sound effects.
 
-#### Evaluation Technique 2: Querying - Interview
+### Evaluation Technique 2: Querying - Interview
 
 <i><sup>Is the difficulty acceptable?</sup></i>
 
@@ -92,7 +98,7 @@ According to our GDD, the game should be easy enough for casual players to pick 
 
 Participants will answer the interview questions after playing (around 6 minutes). The answers are summarised by the interviewer and audio-recorded.
 
-##### Data Collection - Interview Questions
+#### Data Collection - Interview Questions
 
 - Closed questions (to compare)
   1. On a scale of 1 to 5, how difficult was the game? (1 = far too easy, 3 = about right, 5 = far too hard)
@@ -105,7 +111,7 @@ Participants will answer the interview questions after playing (around 6 minutes
   4. What would make you want to play again?
   5. If you could change one thing about the difficulty, what would it be?
 
-##### Data analysis
+#### Data analysis
 
 - Difficulty rating: We calculate the average for each group. Target: Casual players average between 2.5 and 3.5. Above 3.5 means the game is too hard for our main audience, and below 2.5 means it's too easy.
 - Replay intent: the share of seasoned players answering "Yes". Target: at least half.
@@ -122,7 +128,7 @@ Participants will answer the interview questions after playing (around 6 minutes
 
 <b>Sample summary:</b> Casual average is 4.0 (above target). Both casual players brought up the ranged enemies' bullet, and one called it unfair. In this case, we should try a clearer audio and visual warning before the laser fires.
 
-#### Evaluation Technique 3: Observational - Think Aloud
+### Evaluation Technique 3: Observational - Think Aloud
 
 <i><sup>Is the game fun?</sup></i>
 
@@ -134,8 +140,7 @@ Participants will be asked to:
 2. Defeat the final wave of enemies.
 3. Replay the level and try to beat your previous time.
 
-
-##### Data Collection - Observer Notes
+#### Data Collection - Observer Notes
 
 - Positive and negative comments, and where they happened: Observer notes, checked against the recorded audio.
 - Visible reactions (laughing, leaning in, sighing, losing focus): Observer notes.
@@ -144,7 +149,7 @@ Participants will be asked to:
 - Completion time on the first and second runs: Timer.
 - Whether they keep playing after the tasks are done: Observer note (yes/no).
 
-##### Data Analysis
+#### Data Analysis
 
 Each comment is coded as positive, negative, or other, and tagged with a game element (combat, hacking, movement, level, boss). For each element, we count positive and negative comments across all participants, split by group. Any game element with more than 3 negative comments will be reviewed. We also track how many keep playing even after the task is done. Additionally, we use the comments themselves to determine the direction to take for any adjustments.
 
@@ -158,7 +163,7 @@ Each comment is coded as positive, negative, or other, and tagged with a game el
 
 <b>Sample analysis:</b> 2 of 3 participants were negative about the level, both about getting between areas. We should look into shortening the walk between areas and make the path forward clearer when the trees part. Only the seasoned player commented on combat difficulty, but the casual players still had fun, so we can look into ways to better cater to the experienced audience while maintaining what made the game fun for casual players.
 
-#### Evaluation Technique 4: Observational - Cooperative Evaluation
+### Evaluation Technique 4: Observational - Cooperative Evaluation
 
 <i><sup>Are the controls intuitive?</sup></i>
 
@@ -174,7 +179,7 @@ In area 1, with no instructions given beforehand, participants will be asked to:
 - Fire the ranged weapon.
 - Proceed to area 2.
 
-##### Data Collection - Observer Notes
+#### Data Collection - Observer Notes
 
 - Whether each task was done without help: Observer notes (Yes / With help / Not done).
 - Time until each control is first used: Timestamps from the recording.
@@ -183,7 +188,7 @@ In area 1, with no instructions given beforehand, participants will be asked to:
 - Frequency of each control use after area 1: Observer notes.
 - Participant's comments on the controls: Observer notes and audio.
 
-##### Data analysis
+#### Data analysis
 
 For each control, we will calculate the unaided success rate, which is the share of participants who used it with no help, and the median time until first use. Our target is for each control to be used without help by at least 70% of participants. Any control below 70% gets a fix, such as an on-screen prompt, a tutorial hint, a rebind, or clearer visual or audio feedback.
 
@@ -202,6 +207,8 @@ Additionally, we will look at the frequency of each control use after area 1 to 
 
 - Since hack, parry, and laser miss the 7/10 target, we need to make them clearer. This could be done through a tutorial or clearer visuals.
 - Participants that did figure out how to hack, parry, and use the laser, were adept at using them beyond area 1. We don't need to make any changes to the attacks or controls themselves.
+
+---
 
 ### Responsibilities
 
