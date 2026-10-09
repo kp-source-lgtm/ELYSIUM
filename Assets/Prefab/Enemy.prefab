@@ -162,6 +162,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   HealingOnDeath: 20
   maximumHealth: 100
+  deathSound: {fileID: 8300000, guid: 38689dab6bef4ba2b95dcb201136b29c, type: 3}
+  deathSoundVolume: 1
 --- !u!195 &5078089016781965376
 NavMeshAgent:
   m_ObjectHideFlags: 0

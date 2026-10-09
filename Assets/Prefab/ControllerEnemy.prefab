@@ -160,6 +160,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   HealingOnDeath: 20
   maximumHealth: 100
+  deathSound: {fileID: 8300000, guid: 901b899f39874a7e8376441982adfeb9, type: 3}
+  deathSoundVolume: 1
 --- !u!195 &5078089016781965376
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -219,6 +221,8 @@ MonoBehaviour:
   impactEffect: {fileID: 584207449403360073, guid: b1ae5055f08b8284d9e996465d1d37e3, type: 3}
   impactEffectSize: 0.5
   impactEffectLifetime: 2
+  attackSound: {fileID: 8300000, guid: cec2ea4e7ca54f7eabfc77062a0c59d6, type: 3}
+  attackSoundVolume: 1
 --- !u!114 &1486897233008243682
 MonoBehaviour:
   m_ObjectHideFlags: 0

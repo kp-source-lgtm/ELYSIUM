@@ -50,6 +50,8 @@ MonoBehaviour:
   fadeDuration: 0.15
   beamWidth: 1
   beamMaterial: {fileID: 2100000, guid: 557c66891e6deb04db4861b9ba6b40ad, type: 2}
+  laserSound: {fileID: 8300000, guid: 09a02a8556a34931aaf5b403a78a0151, type: 3}
+  laserSoundVolume: 2
   damage: 35
   hitRadius: 0.35
   hitLayers:

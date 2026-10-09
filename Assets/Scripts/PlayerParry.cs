@@ -27,6 +27,12 @@ public class PlayerParry : MonoBehaviour
     [SerializeField] private float parryEffectScale2 = 1f;
     [SerializeField] private float parryEffectLifetime = 1.2f;
 
+    [Header("Parry Sound")]
+    [SerializeField] private AudioClip parrySound;
+    [SerializeField] private float parrySoundVolume = 1f;
+    [SerializeField] private AudioClip parryHitSound;
+    [SerializeField] private float parryHitSoundVolume = 1f;
+
     [Header("Parry Camera")]
     [SerializeField] private float parryZoomAmount = 0.12f;
     [SerializeField] private float parryZoomDuration = 0.125f;
@@ -36,6 +42,7 @@ public class PlayerParry : MonoBehaviour
 
     private float nextParryTime;
     private FixedCameraFollow cameraFollow;
+    private AudioSource audioSource;
     private bool parrySucceeded;
 
     private void Awake()
@@ -45,6 +52,8 @@ public class PlayerParry : MonoBehaviour
         parryAction = playerInput.actions.FindAction("Parry", throwIfNotFound: true);
         playerController = GetComponent<PlayerController>();
         cameraFollow = FindFirstObjectByType<FixedCameraFollow>();
+        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
 
         if (bodyRenderers == null)
             bodyRenderers = new Renderer[0];
@@ -79,6 +88,7 @@ public class PlayerParry : MonoBehaviour
         IsParrying = true;
         parryEndTime = Time.time + parryDuration;
         animator.SetTrigger("Parry");
+        PlaySound(parrySound, parrySoundVolume);
 
         Color orange = new Color(1f, 0.45f, 0f, 1f);
 
@@ -122,6 +132,7 @@ public class PlayerParry : MonoBehaviour
             return;
 
         parrySucceeded = true;
+        PlaySound(parryHitSound, parryHitSoundVolume);
         SpawnParryEffect(parryEffectPrefab, parryEffectScale, hitPoint);
         SpawnParryEffect(parryEffectPrefab2, parryEffectScale2, hitPoint);
 
@@ -129,6 +140,12 @@ public class PlayerParry : MonoBehaviour
             cameraFollow.PunchZoom(parryZoomAmount, parryZoomDuration);
 
         DamageFeedback.FlashVignette(parryVignetteColor, parryVignetteAlpha, parryVignetteDuration);
+    }
+
+    private void PlaySound(AudioClip clip, float volume)
+    {
+        if (clip != null)
+            audioSource.PlayOneShot(clip, volume);
     }
 
     private void SpawnParryEffect(GameObject prefab, float scale, Vector3 hitPoint)
