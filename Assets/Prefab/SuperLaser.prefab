@@ -47,11 +47,11 @@ MonoBehaviour:
   maxRange: 28
   beamDuration: 0.1
   snapDuration: 0.15
-  beamWidth: 1
+  beamWidth: 3
   beamColor: {r: 1, g: 0.82, b: 0.2, a: 1}
   chargeDuration: 0.5
   damage: 100
-  hitRadius: 0.35
+  hitRadius: 1.05
   hitLayers:
     serializedVersion: 2
     m_Bits: 385

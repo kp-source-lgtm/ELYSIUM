@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class RangedEnemy : EnemyBase
@@ -20,6 +21,15 @@ public class RangedEnemy : EnemyBase
         else
             direction.Normalize();
 
+        EnemyLaser beam = projectilePrefab.GetComponent<EnemyLaser>();
+        if (beam != null)
+        {
+            EnemyLaser laser = Instantiate(beam);
+            laser.Initialize(muzzle.position, direction, GetComponent<Health>());
+            StartCoroutine(HoldGlare(laser.FireDelay));
+            return;
+        }
+
         GameObject projectileObject = Instantiate(
             projectilePrefab,
             muzzle.position,
@@ -39,6 +49,16 @@ public class RangedEnemy : EnemyBase
                 projectileObject
             );
         }
+    }
+
+    private IEnumerator HoldGlare(float duration)
+    {
+        if (attackGlare == null)
+            yield break;
+
+        attackGlare.SetProgress(1f);
+        yield return new WaitForSeconds(duration);
+        HideAttackGlare();
     }
 
     protected override void OnDrawGizmosSelected()

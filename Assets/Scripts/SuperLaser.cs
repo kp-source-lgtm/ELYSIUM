@@ -8,7 +8,7 @@ public class SuperLaser : MonoBehaviour
     [SerializeField] private float maxRange = 28f;
     [SerializeField] private float beamDuration = 0.1f;
     [SerializeField] private float snapDuration = 0.1f;
-    [SerializeField] private float beamWidth = 0.35f;
+    [SerializeField] private float beamWidth = 1.05f;
     [SerializeField] private Color beamColor = new Color(1f, 0.82f, 0.2f, 1f);
 
     [Header("Charge")]
@@ -16,7 +16,7 @@ public class SuperLaser : MonoBehaviour
 
     [Header("Damage")]
     [SerializeField] private int damage = 100;
-    [SerializeField] private float hitRadius = 0.35f;
+    [SerializeField] private float hitRadius = 1.05f;
     [SerializeField] private LayerMask hitLayers;
 
     [Header("Shader")]
@@ -24,6 +24,12 @@ public class SuperLaser : MonoBehaviour
 
     private LineRenderer lineRenderer;
     private Material beamMaterial;
+    private Supercharge source;
+    private Vector3 beamOrigin;
+    private Vector3 beamDirection = Vector3.forward;
+
+    public float ChargeDuration => chargeDuration;
+    public float TotalDuration => chargeDuration + beamDuration + snapDuration;
 
     private void Awake()
     {
@@ -31,28 +37,19 @@ public class SuperLaser : MonoBehaviour
             hitLayers = LayerMask.GetMask("Default", "Enemy", "Environment");
     }
 
-    public void Initialize(Vector3 origin, Vector3 direction, Health ignoredHealth)
+    public void Initialize(Supercharge source, Health ignoredHealth)
     {
-        if (direction.sqrMagnitude < 0.01f)
-            direction = Vector3.forward;
-        else
-            direction.Normalize();
-
-        Vector3 endPoint = origin + direction * maxRange;
-        ApplyHits(origin, direction, ignoredHealth, ref endPoint, false);
-        BuildBeam(origin, endPoint);
-        StartCoroutine(ChargeThenFire(origin, direction, endPoint, ignoredHealth));
+        this.source = source;
+        BuildBeam();
+        StartCoroutine(ChargeThenFire(ignoredHealth));
     }
 
-    private IEnumerator ChargeThenFire(
-        Vector3 origin,
-        Vector3 direction,
-        Vector3 endPoint,
-        Health ignoredHealth)
+    private IEnumerator ChargeThenFire(Health ignoredHealth)
     {
         float elapsed = 0f;
         while (elapsed < chargeDuration)
         {
+            AimBeam(ignoredHealth);
             elapsed += Time.deltaTime;
             float charge = chargeDuration > 0f
                 ? Mathf.Clamp01(elapsed / chargeDuration)
@@ -64,6 +61,8 @@ public class SuperLaser : MonoBehaviour
             yield return null;
         }
 
+        AimBeam(ignoredHealth);
+
         if (beamMaterial != null)
         {
             if (beamMaterial.HasProperty("_Charge"))
@@ -72,10 +71,20 @@ public class SuperLaser : MonoBehaviour
                 beamMaterial.SetFloat("_BeamReveal", 1f);
         }
 
-        Vector3 damageEnd = endPoint;
-        ApplyHits(origin, direction, ignoredHealth, ref damageEnd, true);
+        Vector3 damageEnd = beamOrigin + beamDirection * maxRange;
+        ApplyHits(beamOrigin, beamDirection, ignoredHealth, ref damageEnd, true);
 
         yield return FadeAndDestroy();
+    }
+
+    private void AimBeam(Health ignoredHealth)
+    {
+        if (source != null)
+            source.GetAim(out beamOrigin, out beamDirection);
+
+        Vector3 endPoint = beamOrigin + beamDirection * maxRange;
+        ApplyHits(beamOrigin, beamDirection, ignoredHealth, ref endPoint, false);
+        SetBeamPositions(beamOrigin, endPoint);
     }
 
     private void ApplyHits(
@@ -140,20 +149,12 @@ public class SuperLaser : MonoBehaviour
         return true;
     }
 
-    private void BuildBeam(Vector3 origin, Vector3 endPoint)
+    private void BuildBeam()
     {
         lineRenderer = gameObject.AddComponent<LineRenderer>();
-        lineRenderer.positionCount = 2;
         lineRenderer.useWorldSpace = true;
-
-        int segments = 24;
-        lineRenderer.positionCount = segments + 1;
+        lineRenderer.positionCount = 25;
         lineRenderer.textureMode = LineTextureMode.Stretch;
-        for (int i = 0; i <= segments; i++)
-        {
-            float t = i / (float)segments;
-            lineRenderer.SetPosition(i, Vector3.Lerp(origin, endPoint, t));
-        }
 
         lineRenderer.startWidth = beamWidth;
         lineRenderer.endWidth = beamWidth * 0.55f;
@@ -172,22 +173,35 @@ public class SuperLaser : MonoBehaviour
             if (beamMaterial.HasProperty("_Charge"))
                 beamMaterial.SetFloat("_Charge", 0f);
 
-            // useWorldSpace writes world positions into the mesh and this object is never
-            // moved off the origin, so the shader's object space matches these coordinates
-            Vector3 beamAxis = endPoint - origin;
-            beamAxis = beamAxis.sqrMagnitude > 0.0001f
-                ? beamAxis.normalized
-                : Vector3.forward;
-
-            if (beamMaterial.HasProperty("_BeamOrigin"))
-                beamMaterial.SetVector("_BeamOrigin", origin);
-            if (beamMaterial.HasProperty("_BeamAxis"))
-                beamMaterial.SetVector("_BeamAxis", beamAxis);
-
             lineRenderer.material = beamMaterial;
         }
         lineRenderer.startColor = beamColor;
         lineRenderer.endColor = beamColor;
+    }
+
+    private void SetBeamPositions(Vector3 origin, Vector3 endPoint)
+    {
+        int segments = lineRenderer.positionCount - 1;
+        for (int i = 0; i <= segments; i++)
+        {
+            float t = i / (float)segments;
+            lineRenderer.SetPosition(i, Vector3.Lerp(origin, endPoint, t));
+        }
+
+        if (beamMaterial == null)
+            return;
+
+        // useWorldSpace writes world positions into the mesh and this object is never
+        // moved off the origin, so the shader's object space matches these coordinates
+        Vector3 beamAxis = endPoint - origin;
+        beamAxis = beamAxis.sqrMagnitude > 0.0001f
+            ? beamAxis.normalized
+            : Vector3.forward;
+
+        if (beamMaterial.HasProperty("_BeamOrigin"))
+            beamMaterial.SetVector("_BeamOrigin", origin);
+        if (beamMaterial.HasProperty("_BeamAxis"))
+            beamMaterial.SetVector("_BeamAxis", beamAxis);
     }
 
     private IEnumerator FadeAndDestroy()

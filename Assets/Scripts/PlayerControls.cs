@@ -37,9 +37,11 @@ public class PlayerController : MonoBehaviour
 
     private bool isDashing;
     private float stunEndTime;
+    private float movementLockEndTime;
 
     public bool IsDashing => isDashing;
     public bool IsStunned => Time.time < stunEndTime;
+    public bool IsMovementLocked => Time.time < movementLockEndTime;
 
     public event Action Stunned;
 
@@ -83,6 +85,9 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
+            if (IsMovementLocked)
+                movementDirection = Vector3.zero;
+
             UpdateNormalMovement();
         }
         FacePointer();
@@ -129,7 +134,6 @@ public class PlayerController : MonoBehaviour
         characterController.excludeLayers = DashExcludedLayers.value | enemyLayerMask;
         isDashing = true;
         animator.SetTrigger("Dash");
-
         dashTimeRemaining = dashDuration;
         nextDashTime = Time.time + dashCooldown;
 
@@ -163,6 +167,14 @@ public class PlayerController : MonoBehaviour
         movementDirection = Vector3.zero;
         FinishDash();
         Stunned?.Invoke();
+    }
+
+    public void LockMovement(float duration)
+    {
+        if (duration <= 0f)
+            return;
+
+        movementLockEndTime = Mathf.Max(movementLockEndTime, Time.time + duration);
     }
 
     private void FinishDash()

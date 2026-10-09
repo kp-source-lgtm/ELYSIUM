@@ -130,7 +130,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a205350117e0c44484d28e0270ee4e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  playerKillTracker: {fileID: 0}
   HealingOnDeath: 20
   maximumHealth: 100
 --- !u!195 &5078089016781965376
@@ -177,7 +176,9 @@ MonoBehaviour:
   repathInterval: 0.15
   rotationSpeed: 12
   attackGlare: {fileID: 0}
-  aoeRadius: 2.5
+  activeArea: 1
+  activeAfterSeconds: 2
+  aoeRadius: 5
   stunDuration: 3
   groundLayers:
     serializedVersion: 2
