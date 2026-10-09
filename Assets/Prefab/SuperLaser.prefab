@@ -47,7 +47,8 @@ MonoBehaviour:
   maxRange: 28
   beamDuration: 0.1
   snapDuration: 0.15
-  beamWidth: 3
+  beamWidth: 6
+  capBackReach: 1.15
   beamColor: {r: 1, g: 0.82, b: 0.2, a: 1}
   chargeDuration: 1.5
   laserSound: {fileID: 8300000, guid: 829f9436447243fb9af34323ab60129c, type: 3}
@@ -56,7 +57,8 @@ MonoBehaviour:
   fireShakeDuration: 0.3
   fireShakeStrength: 0.7
   damage: 100
-  hitRadius: 1.05
+  killForce: 25
+  hitRadius: 2.1
   hitLayers:
     serializedVersion: 2
     m_Bits: 385

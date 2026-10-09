@@ -9,6 +9,7 @@ public class SuperLaser : MonoBehaviour
     [SerializeField] private float beamDuration = 0.1f;
     [SerializeField] private float snapDuration = 0.1f;
     [SerializeField] private float beamWidth = 1.05f;
+    [SerializeField] private float capBackReach = 0.8f;
     [SerializeField] private Color beamColor = new Color(1f, 0.82f, 0.2f, 1f);
 
     [Header("Charge")]
@@ -125,7 +126,12 @@ public class SuperLaser : MonoBehaviour
 
         Vector3 endPoint = beamOrigin + beamDirection * maxRange;
         ApplyHits(beamOrigin, beamDirection, ignoredHealth, ref endPoint, false);
-        SetBeamPositions(beamOrigin, endPoint);
+
+        float visualOffset = Mathf.Min(
+            Mathf.Max(beamWidth * 0.5f - capBackReach, 0f),
+            Vector3.Distance(beamOrigin, endPoint)
+        );
+        SetBeamPositions(beamOrigin + beamDirection * visualOffset, endPoint);
     }
 
     private void ApplyHits(
