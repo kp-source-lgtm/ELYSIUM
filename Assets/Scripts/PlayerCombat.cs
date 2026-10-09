@@ -10,12 +10,18 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private int attackDamage = 25;
     [SerializeField] private float attackRadius = 1.15f;
     [SerializeField] private float attackDuration = 0.25f;
-    [SerializeField] private float damageMoment = 1.3f;
+    [SerializeField] private float damageMoment = 0.12f;
     [SerializeField] private float attackCooldown = 0.45f;
 
     [Header("Sword Swing")]
     [SerializeField] private float swingStartAngle = -65f;
     [SerializeField] private float swingEndAngle = 65f;
+
+    [Header("Dash Attack")]
+    [SerializeField] private int dashAttackDamage = 30;
+    [SerializeField] private Vector3 dashHitboxSize = new Vector3(2f, 1.5f, 2f);
+    [SerializeField] private Vector3 dashHitboxOffset = Vector3.zero;
+    [SerializeField] private float dashAttackWindow = 1f;
 
     [Header("References")]
     [SerializeField] private Transform weaponPivot;
@@ -23,19 +29,24 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private LayerMask enemyLayers;
     [SerializeField] private Animator animator;
 
-
     private PlayerInput playerInput;
     private InputAction attackAction;
     private PlayerController playerController;
+    private Supercharge supercharge;
     private Coroutine attackRoutine;
 
     private float nextAttackTime;
     private bool isAttacking;
 
+    private readonly HashSet<Health> dashHitEnemies = new HashSet<Health>();
+    private float lastAttackPressTime = float.NegativeInfinity;
+    private bool isDashAttacking;
+
     private void Awake()
     {
         playerInput = GetComponent<PlayerInput>();
         playerController = GetComponent<PlayerController>();
+        supercharge = GetComponent<Supercharge>();
 
         attackAction = playerInput.actions.FindAction("Attack", throwIfNotFound: true
         );
@@ -60,8 +71,24 @@ public class PlayerCombat : MonoBehaviour
         if (playerController != null && playerController.IsStunned)
             return;
 
+        bool isDashing = playerController != null && playerController.IsDashing;
+
         if (attackAction.WasPressedThisFrame())
+        {
+            lastAttackPressTime = Time.time;
             TryAttack();
+        }
+
+        if (isDashing && Time.time - lastAttackPressTime <= dashAttackWindow)
+            StartDashAttack();
+
+        if (isDashAttacking)
+        {
+            if (isDashing)
+                ApplyDashAttackDamage();
+            else
+                isDashAttacking = false;
+        }
     }
 
     private void TryAttack()
@@ -76,6 +103,7 @@ public class PlayerCombat : MonoBehaviour
     private IEnumerator AttackSequence()
     {
         isAttacking = true;
+
         animator.SetTrigger("Attack");
 
         float elapsed = 0f;
@@ -117,6 +145,38 @@ public class PlayerCombat : MonoBehaviour
             weaponPivot.localRotation = Quaternion.identity;
 
         isAttacking = false;
+        isDashAttacking = false;
+    }
+
+    private void StartDashAttack()
+    {
+        if (isDashAttacking)
+            return;
+
+        isDashAttacking = true;
+        lastAttackPressTime = float.NegativeInfinity;
+        dashHitEnemies.Clear();
+        ApplyDashAttackDamage();
+    }
+
+    private void ApplyDashAttackDamage()
+    {
+        Vector3 center = transform.position + transform.rotation * dashHitboxOffset;
+
+        Physics.SyncTransforms();
+
+        Collider[] hitColliders = Physics.OverlapBox(center, dashHitboxSize * 0.5f, transform.rotation, enemyLayers, QueryTriggerInteraction.Collide);
+
+        foreach (Collider hitCollider in hitColliders)
+        {
+            Health enemyHealth = hitCollider.GetComponentInParent<Health>();
+
+            if (enemyHealth == null)
+                continue;
+
+            if (dashHitEnemies.Add(enemyHealth))
+                DealDamage(enemyHealth, dashAttackDamage);
+        }
     }
 
     private void ApplyAttackDamage()
@@ -138,12 +198,29 @@ public class PlayerCombat : MonoBehaviour
                 continue;
 
             if (damagedEnemies.Add(enemyHealth))
-                enemyHealth.TakeDamage(attackDamage);
+                DealDamage(enemyHealth, attackDamage);
         }
+    }
+
+    private void DealDamage(Health enemyHealth, int damage)
+    {
+        if (enemyHealth.IsDead)
+            return;
+
+        int dealt = Mathf.Min(damage, enemyHealth.CurrentHealth);
+        enemyHealth.TakeDamage(damage);
+
+        if (supercharge != null)
+            supercharge.AddCharge(dealt);
     }
 
     private void OnDrawGizmosSelected()
     {
+        Gizmos.color = Color.yellow;
+        Gizmos.matrix = Matrix4x4.TRS(transform.position, transform.rotation, Vector3.one);
+        Gizmos.DrawWireCube(dashHitboxOffset, dashHitboxSize);
+        Gizmos.matrix = Matrix4x4.identity;
+
         if (attackPoint == null)
             return;
 

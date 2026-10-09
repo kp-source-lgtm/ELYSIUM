@@ -180,7 +180,7 @@ MonoBehaviour:
   attackGlare: {fileID: 3465345159435596957}
   activeArea: 1
   activeAfterSeconds: 2
-  projectilePrefab: {fileID: 2356482055509853759, guid: 2a685a043578d574997e8b62930cd9dc, type: 3}
+  projectilePrefab: {fileID: 7316402958817364101, guid: e8424751f4e644b1807d2c3c04216522, type: 3}
   muzzle: {fileID: 4835190485251598748}
 --- !u!114 &3256157373032952800
 MonoBehaviour:

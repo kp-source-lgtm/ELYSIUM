@@ -21,6 +21,17 @@ public class FixedCameraFollow : MonoBehaviour
     private bool snapToTargetOnStart = true;
 
     private Vector3 movementVelocity;
+    private Vector3 followPosition;
+    private float shakeDuration;
+    private float shakeTimeLeft;
+    private float shakeStrength;
+
+    public void Shake(float duration, float strength)
+    {
+        shakeDuration = duration;
+        shakeTimeLeft = duration;
+        shakeStrength = strength;
+    }
 
     private void Start()
     {
@@ -28,6 +39,8 @@ public class FixedCameraFollow : MonoBehaviour
 
         if (target != null && snapToTargetOnStart)
             transform.position = target.position + offset;
+
+        followPosition = transform.position;
     }
 
     private void LateUpdate()
@@ -37,9 +50,21 @@ public class FixedCameraFollow : MonoBehaviour
 
         Vector3 desiredPosition = target.position + offset;
 
-        transform.position = Vector3.SmoothDamp(transform.position, desiredPosition, ref movementVelocity, followSmoothTime
+        followPosition = Vector3.SmoothDamp(followPosition, desiredPosition, ref movementVelocity, followSmoothTime
         );
 
         transform.rotation = Quaternion.Euler(fixedRotation);
+        transform.position = followPosition + ShakeOffset();
+    }
+
+    private Vector3 ShakeOffset()
+    {
+        if (shakeTimeLeft <= 0f)
+            return Vector3.zero;
+
+        shakeTimeLeft -= Time.deltaTime;
+        float strength = shakeStrength * Mathf.Clamp01(shakeTimeLeft / shakeDuration);
+        Vector2 offset = Random.insideUnitCircle * strength;
+        return transform.right * offset.x + transform.up * offset.y;
     }
 }
