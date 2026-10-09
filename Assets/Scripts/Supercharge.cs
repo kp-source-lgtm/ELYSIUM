@@ -116,7 +116,7 @@ public class Supercharge : MonoBehaviour
         laser.Initialize(this, ownerHealth);
 
         if (playerController != null)
-            playerController.LockMovement(laser.ChargeDuration);
+            playerController.LockMovement(laser.TotalDuration);
     }
 
     private void CreateMuzzle()

@@ -29,6 +29,7 @@ public class SuperLaser : MonoBehaviour
     private Vector3 beamDirection = Vector3.forward;
 
     public float ChargeDuration => chargeDuration;
+    public float TotalDuration => chargeDuration + beamDuration + snapDuration;
 
     private void Awake()
     {
