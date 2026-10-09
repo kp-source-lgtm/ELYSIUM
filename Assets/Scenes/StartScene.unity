@@ -15411,6 +15411,8 @@ MonoBehaviour:
   dashDistance: 5
   dashDuration: 0.18
   dashCooldown: 0.3
+  dashSound: {fileID: 8300000, guid: e080e24024874689bf5d35e3427004f4, type: 3}
+  dashSoundVolume: 1
   mainCamera: {fileID: 330585545}
   animator: {fileID: 477121261}
 --- !u!114 &1734838185
@@ -15438,6 +15440,8 @@ MonoBehaviour:
   dashAttackWindow: 1
   meleeKillForce: 8
   dashKillForce: 45
+  attackSound: {fileID: 8300000, guid: eb1b600056be44dd91fd82120529b2d0, type: 3}
+  attackSoundVolume: 1
   weaponPivot: {fileID: 20845150}
   attackPoint: {fileID: 1801751976}
   enemyLayers:
@@ -15477,6 +15481,8 @@ MonoBehaviour:
   HealingOnDeath: 0
   maximumHealth: 100
   corpseLifetime: 3
+  deathSound: {fileID: 0}
+  deathSoundVolume: 1
 --- !u!114 &1734838188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15500,6 +15506,10 @@ MonoBehaviour:
   parryEffectPrefab2: {fileID: 2944396702758532163, guid: e190bf97c041e58448af6b043116cba0, type: 3}
   parryEffectScale2: 1
   parryEffectLifetime: 1.2
+  parrySound: {fileID: 8300000, guid: 75f78fe1bb3f4124b8cb6ec91adb4ebd, type: 3}
+  parrySoundVolume: 2
+  parryHitSound: {fileID: 8300000, guid: 2d026d19224626b49bd35920b3cb7f03, type: 3}
+  parryHitSoundVolume: 3
   parryZoomAmount: 0.12
   parryZoomDuration: 0.15
   parryVignetteColor: {r: 1, g: 1, b: 1, a: 1}

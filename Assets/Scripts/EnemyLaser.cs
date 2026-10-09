@@ -11,6 +11,10 @@ public class EnemyLaser : MonoBehaviour
     [SerializeField] private float beamWidth = 0.4f;
     [SerializeField] private Material beamMaterial;
 
+    [Header("Sound")]
+    [SerializeField] private AudioClip laserSound;
+    [SerializeField] private float laserSoundVolume = 1f;
+
     [Header("Damage")]
     [SerializeField] private int damage = 35;
     [SerializeField] private float hitRadius = 0.35f;
@@ -30,6 +34,8 @@ public class EnemyLaser : MonoBehaviour
     {
         yield return new WaitForSeconds(fireDelay);
 
+        PlayLaserSound();
+
         Vector3 hitPoint = Fire(origin, direction, ignoredHealth, out PlayerParry parry);
 
         if (parry == null)
@@ -47,6 +53,19 @@ public class EnemyLaser : MonoBehaviour
         }
 
         yield return FadeAndDestroy();
+    }
+
+    private void PlayLaserSound()
+    {
+        if (laserSound == null)
+            return;
+
+        GameObject soundObject = new GameObject("EnemyLaserSound");
+        AudioSource audioSource = soundObject.AddComponent<AudioSource>();
+        audioSource.clip = laserSound;
+        audioSource.volume = laserSoundVolume;
+        audioSource.Play();
+        Destroy(soundObject, laserSound.length);
     }
 
     private Vector3 Fire(Vector3 origin, Vector3 direction, Health ignoredHealth, out PlayerParry parry)

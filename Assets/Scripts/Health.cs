@@ -8,6 +8,10 @@ public class Health : MonoBehaviour
     [SerializeField] private int maximumHealth = 100;
     [SerializeField] private float corpseLifetime = 3f;
 
+    [Header("Sound")]
+    [SerializeField] private AudioClip deathSound;
+    [SerializeField] private float deathSoundVolume = 1f;
+
     private int currentHealth;
     private bool isDead;
     private PlayerKillTracker playerKillTracker;
@@ -86,6 +90,7 @@ public class Health : MonoBehaviour
             return;
 
         isDead = true;
+        PlayDeathSound();
 
         if (HealingOnDeath > 0)
         {
@@ -117,6 +122,19 @@ public class Health : MonoBehaviour
         LaunchCorpse(knockback);
     }
 
+    private void PlayDeathSound()
+    {
+        if (deathSound == null)
+            return;
+
+        GameObject soundObject = new GameObject("DeathSound");
+        AudioSource audioSource = soundObject.AddComponent<AudioSource>();
+        audioSource.clip = deathSound;
+        audioSource.volume = deathSoundVolume;
+        audioSource.Play();
+        Destroy(soundObject, deathSound.length);
+    }
+
     private void LaunchCorpse(Vector3 knockback)
     {
         foreach (MonoBehaviour behaviour in GetComponents<MonoBehaviour>())
@@ -132,14 +150,22 @@ public class Health : MonoBehaviour
         if (agent != null)
             agent.enabled = false;
 
+        if (Ragdoll.TryBuild(gameObject, knockback))
+        {
+            foreach (Collider ownCollider in GetComponents<Collider>())
+                ownCollider.enabled = false;
+        }
+        else
+        {
+            Rigidbody body = GetComponent<Rigidbody>();
+            if (body == null)
+                body = gameObject.AddComponent<Rigidbody>();
+
+            body.isKinematic = false;
+            body.AddForce(knockback, ForceMode.Impulse);
+        }
+
         IgnorePlayerCollisions();
-
-        Rigidbody body = GetComponent<Rigidbody>();
-        if (body == null)
-            body = gameObject.AddComponent<Rigidbody>();
-
-        body.isKinematic = false;
-        body.AddForce(knockback, ForceMode.Impulse);
 
         Destroy(gameObject, corpseLifetime);
     }

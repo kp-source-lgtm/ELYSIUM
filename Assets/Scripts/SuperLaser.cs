@@ -12,7 +12,11 @@ public class SuperLaser : MonoBehaviour
     [SerializeField] private Color beamColor = new Color(1f, 0.82f, 0.2f, 1f);
 
     [Header("Charge")]
-    [SerializeField] private float chargeDuration = 0.5f;
+    [SerializeField] private float chargeDuration = 1.5f;
+
+    [Header("Sound")]
+    [SerializeField] private AudioClip laserSound;
+    [SerializeField] private float laserSoundVolume = 1f;
 
     [Header("Camera")]
     [SerializeField] private float chargeZoom = 0.12f;
@@ -49,7 +53,21 @@ public class SuperLaser : MonoBehaviour
         this.source = source;
         cameraFollow = FindFirstObjectByType<FixedCameraFollow>();
         BuildBeam();
+        PlayLaserSound();
         StartCoroutine(ChargeThenFire(ignoredHealth));
+    }
+
+    private void PlayLaserSound()
+    {
+        if (laserSound == null)
+            return;
+
+        GameObject soundObject = new GameObject("SuperLaserSound");
+        AudioSource audioSource = soundObject.AddComponent<AudioSource>();
+        audioSource.clip = laserSound;
+        audioSource.volume = laserSoundVolume;
+        audioSource.Play();
+        Destroy(soundObject, laserSound.length);
     }
 
     private IEnumerator ChargeThenFire(Health ignoredHealth)

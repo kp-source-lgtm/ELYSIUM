@@ -11,6 +11,10 @@ public class MeleeEnemy : EnemyBase
     [SerializeField] private LayerMask blockerLayers;
     [SerializeField] private float chargeLeash = 1.5f;
 
+    [Header("Sound")]
+    [SerializeField] private AudioClip attackSound;
+    [SerializeField] private float attackSoundVolume = 1f;
+
     [Header("Animation")]
     [SerializeField] private MeleeEnemyAnimation meleeAnimation;
 
@@ -93,6 +97,8 @@ public class MeleeEnemy : EnemyBase
         if (meleeAnimation != null)
             meleeAnimation.PlayDash();
 
+        PlayAttackSound();
+
         lungeDirection = transform.forward;
         lungeDirection.y = 0f;
 
@@ -104,6 +110,19 @@ public class MeleeEnemy : EnemyBase
         lungeTimer = 0f;
         hasHit = false;
         isLunging = true;
+    }
+
+    private void PlayAttackSound()
+    {
+        if (attackSound == null)
+            return;
+
+        GameObject soundObject = new GameObject("MeleeAttackSound");
+        AudioSource audioSource = soundObject.AddComponent<AudioSource>();
+        audioSource.clip = attackSound;
+        audioSource.volume = attackSoundVolume;
+        audioSource.Play();
+        Destroy(soundObject, attackSound.length);
     }
 
     private void UpdateLunge()
