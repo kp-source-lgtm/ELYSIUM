@@ -1,10 +1,12 @@
 using System;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class Health : MonoBehaviour
 {
     [SerializeField] private int HealingOnDeath = 0;
     [SerializeField] private int maximumHealth = 100;
+    [SerializeField] private float corpseLifetime = 3f;
 
     private int currentHealth;
     private bool isDead;
@@ -37,6 +39,11 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        TakeDamage(damage, Vector3.zero);
+    }
+
+    public void TakeDamage(int damage, Vector3 knockback)
+    {
         if (playerController != null && playerController.IsDashing)
             return;
             
@@ -55,7 +62,7 @@ public class Health : MonoBehaviour
         );
 
         if (currentHealth == 0)
-            Die();
+            Die(knockback);
     }
 
     private void NotifyHealthChanged()
@@ -73,7 +80,7 @@ public class Health : MonoBehaviour
         NotifyHealthChanged();
     }
 
-    private void Die()
+    private void Die(Vector3 knockback)
     {
         if (isDead)
             return;
@@ -107,6 +114,46 @@ public class Health : MonoBehaviour
             playerKillTracker.addKill();
         }
 
-        Destroy(gameObject);
+        LaunchCorpse(knockback);
+    }
+
+    private void LaunchCorpse(Vector3 knockback)
+    {
+        foreach (MonoBehaviour behaviour in GetComponents<MonoBehaviour>())
+        {
+            if (behaviour == this)
+                continue;
+
+            behaviour.StopAllCoroutines();
+            behaviour.enabled = false;
+        }
+
+        NavMeshAgent agent = GetComponent<NavMeshAgent>();
+        if (agent != null)
+            agent.enabled = false;
+
+        IgnorePlayerCollisions();
+
+        Rigidbody body = GetComponent<Rigidbody>();
+        if (body == null)
+            body = gameObject.AddComponent<Rigidbody>();
+
+        body.isKinematic = false;
+        body.AddForce(knockback, ForceMode.Impulse);
+
+        Destroy(gameObject, corpseLifetime);
+    }
+
+    private void IgnorePlayerCollisions()
+    {
+        PlayerController player = FindFirstObjectByType<PlayerController>();
+        if (player == null)
+            return;
+
+        Collider[] ownColliders = GetComponentsInChildren<Collider>();
+
+        foreach (Collider playerCollider in player.GetComponentsInChildren<Collider>())
+            foreach (Collider ownCollider in ownColliders)
+                Physics.IgnoreCollision(playerCollider, ownCollider);
     }
 }

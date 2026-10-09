@@ -23,6 +23,10 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private Vector3 dashHitboxOffset = Vector3.zero;
     [SerializeField] private float dashAttackWindow = 1f;
 
+    [Header("Kill Force")]
+    [SerializeField] private float meleeKillForce = 8f;
+    [SerializeField] private float dashKillForce = 45f;
+
     [Header("References")]
     [SerializeField] private Transform weaponPivot;
     [SerializeField] private Transform attackPoint;
@@ -175,7 +179,7 @@ public class PlayerCombat : MonoBehaviour
                 continue;
 
             if (dashHitEnemies.Add(enemyHealth))
-                DealDamage(enemyHealth, dashAttackDamage);
+                DealDamage(enemyHealth, dashAttackDamage, transform.forward * dashKillForce);
         }
     }
 
@@ -198,17 +202,27 @@ public class PlayerCombat : MonoBehaviour
                 continue;
 
             if (damagedEnemies.Add(enemyHealth))
-                DealDamage(enemyHealth, attackDamage);
+                DealDamage(enemyHealth, attackDamage, MeleeDirection(enemyHealth.transform) * meleeKillForce);
         }
     }
 
-    private void DealDamage(Health enemyHealth, int damage)
+    private Vector3 MeleeDirection(Transform enemy)
+    {
+        Vector3 direction = enemy.position - transform.position;
+        direction.y = 0f;
+
+        return direction.sqrMagnitude > 0.01f
+            ? direction.normalized
+            : transform.forward;
+    }
+
+    private void DealDamage(Health enemyHealth, int damage, Vector3 knockback)
     {
         if (enemyHealth.IsDead)
             return;
 
         int dealt = Mathf.Min(damage, enemyHealth.CurrentHealth);
-        enemyHealth.TakeDamage(damage);
+        enemyHealth.TakeDamage(damage, knockback);
 
         if (supercharge != null)
             supercharge.AddCharge(dealt);

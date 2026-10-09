@@ -21,6 +21,7 @@ public class SuperLaser : MonoBehaviour
 
     [Header("Damage")]
     [SerializeField] private int damage = 100;
+    [SerializeField] private float killForce = 25f;
     [SerializeField] private float hitRadius = 1.05f;
     [SerializeField] private LayerMask hitLayers;
 
@@ -166,7 +167,7 @@ public class SuperLaser : MonoBehaviour
             return health == ignoredHealth;
 
         if (damagedTargets.Add(health) && applyDamage)
-            health.TakeDamage(damage);
+            health.TakeDamage(damage, beamDirection * killForce);
 
         return true;
     }
