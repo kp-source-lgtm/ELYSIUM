@@ -11,6 +11,9 @@ public class MeleeEnemy : EnemyBase
     [SerializeField] private LayerMask blockerLayers;
     [SerializeField] private float chargeLeash = 1.5f;
 
+    [Header("Animation")]
+    [SerializeField] private MeleeEnemyAnimation meleeAnimation;
+
     private const float BlockerSkin = 0.05f;
 
     private Health ownHealth;
@@ -24,7 +27,11 @@ public class MeleeEnemy : EnemyBase
     protected override void Awake()
     {
         base.Awake();
+
         ownHealth = GetComponent<Health>();
+
+        if (meleeAnimation == null)
+            meleeAnimation = GetComponent<MeleeEnemyAnimation>();
     }
 
     protected override void Start()
@@ -74,12 +81,18 @@ public class MeleeEnemy : EnemyBase
 
     protected override bool CanAttack(bool hasLineOfSight, float distanceToPlayer)
     {
-        float range = currentState == EnemyState.Charging ? attackRange * chargeLeash : attackRange;
+        float range = currentState == EnemyState.Charging
+            ? attackRange * chargeLeash
+            : attackRange;
+
         return hasLineOfSight && distanceToPlayer <= range;
     }
 
     protected override void PerformAttack()
     {
+        if (meleeAnimation != null)
+            meleeAnimation.PlayDash();
+
         lungeDirection = transform.forward;
         lungeDirection.y = 0f;
 
@@ -87,6 +100,7 @@ public class MeleeEnemy : EnemyBase
             lungeDirection = Vector3.forward;
 
         lungeDirection.Normalize();
+
         lungeTimer = 0f;
         hasHit = false;
         isLunging = true;
@@ -108,11 +122,14 @@ public class MeleeEnemy : EnemyBase
         bool blocked = blockerDistance < travel;
 
         float allowed = Mathf.Max(0f, Mathf.Min(travel, blockerDistance));
+
         Vector3 start = transform.position;
+
         agent.Move(lungeDirection * allowed);
 
         Vector3 moved = transform.position - start;
         moved.y = 0f;
+
         bool shortened = moved.magnitude < allowed - BlockerSkin;
 
         if (!hasHit)
@@ -122,17 +139,29 @@ public class MeleeEnemy : EnemyBase
             EndLunge();
     }
 
-    private void GetBodyCapsule(Vector3 center, out Vector3 top, out Vector3 bottom, out float radius)
+    private void GetBodyCapsule(
+        Vector3 center,
+        out Vector3 top,
+        out Vector3 bottom,
+        out float radius)
     {
         radius = agent.radius * 0.9f;
-        float halfSegment = Mathf.Max(0f, agent.height * 0.5f - radius - 0.15f);
+
+        float halfSegment =
+            Mathf.Max(0f, agent.height * 0.5f - radius - 0.15f);
+
         top = center + Vector3.up * halfSegment;
         bottom = center - Vector3.up * halfSegment;
     }
 
     private float BlockerDistance(float travel)
     {
-        GetBodyCapsule(transform.position, out Vector3 top, out Vector3 bottom, out float radius);
+        GetBodyCapsule(
+            transform.position,
+            out Vector3 top,
+            out Vector3 bottom,
+            out float radius
+        );
 
         RaycastHit[] hits = Physics.CapsuleCastAll(
             top,
@@ -151,7 +180,10 @@ public class MeleeEnemy : EnemyBase
             if (IsSelf(hit.collider) || hit.distance <= 0f)
                 continue;
 
-            nearest = Mathf.Min(nearest, Mathf.Max(0f, hit.distance - BlockerSkin));
+            nearest = Mathf.Min(
+                nearest,
+                Mathf.Max(0f, hit.distance - BlockerSkin)
+            );
         }
 
         return nearest;
@@ -169,23 +201,38 @@ public class MeleeEnemy : EnemyBase
 
         foreach (Collider overlap in overlaps)
         {
-            if (IsSelf(overlap) || overlap.GetComponentInParent<PlayerController>() == null)
+            if (
+                IsSelf(overlap) ||
+                overlap.GetComponentInParent<PlayerController>() == null
+            )
                 continue;
 
             Health health = overlap.GetComponentInParent<Health>();
 
-            if (health == null || health.IsDead || !HasLineOfSight())
+            if (
+                health == null ||
+                health.IsDead ||
+                !HasLineOfSight()
+            )
                 return;
 
             hasHit = true;
 
-            PlayerParry parry = overlap.GetComponentInParent<PlayerParry>();
+            PlayerParry parry =
+                overlap.GetComponentInParent<PlayerParry>();
 
             if (parry != null && parry.IsParrying)
             {
-                Vector3 toEnemy = transform.position - parry.transform.position;
+                Vector3 toEnemy =
+                    transform.position - parry.transform.position;
+
                 toEnemy.y = 0f;
-                parry.CheckSuccessfulParry(parry.transform.position + toEnemy.normalized * 0.5f);
+
+                parry.CheckSuccessfulParry(
+                    parry.transform.position +
+                    toEnemy.normalized * 0.5f
+                );
+
                 return;
             }
 
@@ -196,7 +243,8 @@ public class MeleeEnemy : EnemyBase
 
     private bool IsSelf(Collider other)
     {
-        return other.transform == transform || other.transform.IsChildOf(transform);
+        return other.transform == transform ||
+               other.transform.IsChildOf(transform);
     }
 
     private void EndLunge()
@@ -204,12 +252,14 @@ public class MeleeEnemy : EnemyBase
         isLunging = false;
         isRecovering = true;
         recoveryTimer = 0f;
+
         StopMoving(false);
     }
 
     private void UpdateRecovery()
     {
         StopMoving(false);
+
         recoveryTimer += Time.deltaTime;
 
         if (recoveryTimer < attackCooldown)
