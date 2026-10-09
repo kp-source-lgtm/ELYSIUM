@@ -122,7 +122,7 @@ Participants will answer the interview questions after playing (around 6 minutes
 | Seasoned Player 1 | 2 | No | Yes | Area 1: 0<br>Area 2: 1 | Too easy until area 2 |
 | Casual Player 2 | 5 | Yes | No | Area 1: 2<br>Area 2: 7 | "I didn't know the bullet was coming" |
 
-<b>Sample summary:</b> Casual average is 4.0 (above target). Both casual players brought up the ranged enemies' bullet, and one called it unfair. In this case, we should try a clearer audio and visual warning before the laser fires.
+<b>Sample analysis:</b> Casual average is 4.0 (above target). Both casual players brought up the ranged enemies' bullet, and one called it unfair. In this case, we should try a clearer audio and visual warning before the laser fires.
 
 ### Evaluation Technique 3: Observational - Think Aloud
 
