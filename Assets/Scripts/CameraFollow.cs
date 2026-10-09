@@ -28,10 +28,20 @@ public class FixedCameraFollow : MonoBehaviour
     private Camera cam;
     private float baseFieldOfView;
     private float zoom;
+    private float punchZoom;
+    private float punchDuration;
+    private float punchTimeLeft;
 
     public void SetZoom(float amount)
     {
         zoom = amount;
+    }
+
+    public void PunchZoom(float amount, float duration)
+    {
+        punchZoom = amount;
+        punchDuration = duration;
+        punchTimeLeft = duration;
     }
 
     public void Shake(float duration, float strength)
@@ -69,7 +79,17 @@ public class FixedCameraFollow : MonoBehaviour
         transform.position = followPosition + ShakeOffset();
 
         if (cam != null)
-            cam.fieldOfView = baseFieldOfView * (1f - zoom);
+            cam.fieldOfView = baseFieldOfView * (1f - zoom - PunchZoomAmount());
+    }
+
+    private float PunchZoomAmount()
+    {
+        if (punchTimeLeft <= 0f)
+            return 0f;
+
+        punchTimeLeft -= Time.deltaTime;
+        float progress = 1f - Mathf.Clamp01(punchTimeLeft / punchDuration);
+        return punchZoom * Mathf.Cos(progress * Mathf.PI * 0.5f);
     }
 
     private Vector3 ShakeOffset()

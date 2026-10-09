@@ -62,10 +62,12 @@ public class EnemyLaser : MonoBehaviour
             if (health != null && health == ignoredHealth)
                 continue;
 
+            Vector3 hitPoint = origin + direction * hit.distance;
+
             PlayerParry hitParry = hit.collider.GetComponentInParent<PlayerParry>();
             if (hitParry != null && hitParry.IsParrying)
             {
-                hitParry.CheckSuccessfulParry();
+                hitParry.CheckSuccessfulParry(hitPoint);
                 parry = hitParry;
             }
             else if (health != null)
@@ -73,7 +75,7 @@ public class EnemyLaser : MonoBehaviour
                 health.TakeDamage(damage);
             }
 
-            return origin + direction * hit.distance;
+            return hitPoint;
         }
 
         return origin + direction * maxRange;

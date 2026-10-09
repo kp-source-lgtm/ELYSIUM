@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 [RequireComponent(typeof(PlayerInput))]
 public class PlayerParry : MonoBehaviour
@@ -17,7 +18,24 @@ public class PlayerParry : MonoBehaviour
     [SerializeField] private float successfulParryCooldown = 0.5f;
     [SerializeField] private Animator animator;
 
+    [Header("Parry Effect")]
+    [SerializeField] private GameObject parryEffectPrefab;
+    [SerializeField] private float parryEffectScale = 0.6f;
+    [FormerlySerializedAs("parryHitEffectPrefab")]
+    [SerializeField] private GameObject parryEffectPrefab2;
+    [FormerlySerializedAs("parryHitEffectScale")]
+    [SerializeField] private float parryEffectScale2 = 1f;
+    [SerializeField] private float parryEffectLifetime = 1.2f;
+
+    [Header("Parry Camera")]
+    [SerializeField] private float parryZoomAmount = 0.12f;
+    [SerializeField] private float parryZoomDuration = 0.125f;
+    [SerializeField] private Color parryVignetteColor = Color.white;
+    [SerializeField] private float parryVignetteAlpha = 0.5f;
+    [SerializeField] private float parryVignetteDuration = 0.3f;
+
     private float nextParryTime;
+    private FixedCameraFollow cameraFollow;
     private bool parrySucceeded;
 
     private void Awake()
@@ -26,6 +44,7 @@ public class PlayerParry : MonoBehaviour
 
         parryAction = playerInput.actions.FindAction("Parry", throwIfNotFound: true);
         playerController = GetComponent<PlayerController>();
+        cameraFollow = FindFirstObjectByType<FixedCameraFollow>();
 
         if (bodyRenderers == null)
             bodyRenderers = new Renderer[0];
@@ -97,10 +116,36 @@ public class PlayerParry : MonoBehaviour
         }
     }
 
-    public void CheckSuccessfulParry()
+    public void CheckSuccessfulParry(Vector3 hitPoint)
     {
-        if (IsParrying)
-            parrySucceeded = true;
+        if (!IsParrying)
+            return;
+
+        parrySucceeded = true;
+        SpawnParryEffect(parryEffectPrefab, parryEffectScale, hitPoint);
+        SpawnParryEffect(parryEffectPrefab2, parryEffectScale2, hitPoint);
+
+        if (cameraFollow != null)
+            cameraFollow.PunchZoom(parryZoomAmount, parryZoomDuration);
+
+        DamageFeedback.FlashVignette(parryVignetteColor, parryVignetteAlpha, parryVignetteDuration);
+    }
+
+    private void SpawnParryEffect(GameObject prefab, float scale, Vector3 hitPoint)
+    {
+        if (prefab == null)
+            return;
+
+        GameObject effect = Instantiate(prefab, hitPoint, Quaternion.identity);
+        effect.transform.localScale = Vector3.one * scale;
+
+        foreach (ParticleSystem particles in effect.GetComponentsInChildren<ParticleSystem>())
+        {
+            ParticleSystem.MainModule main = particles.main;
+            main.loop = false;
+        }
+
+        Destroy(effect, parryEffectLifetime);
     }
 
     private void OnDisable()

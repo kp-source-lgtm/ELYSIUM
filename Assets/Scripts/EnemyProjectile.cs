@@ -72,7 +72,7 @@ public class EnemyProjectile : MonoBehaviour
 
         if (parry != null && parry.IsParrying)
         {
-            parry.CheckSuccessfulParry();
+            parry.CheckSuccessfulParry(hit.point);
             Reflect(hit, parry);
             return;
         }

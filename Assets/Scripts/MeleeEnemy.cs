@@ -183,7 +183,9 @@ public class MeleeEnemy : EnemyBase
 
             if (parry != null && parry.IsParrying)
             {
-                parry.CheckSuccessfulParry();
+                Vector3 toEnemy = transform.position - parry.transform.position;
+                toEnemy.y = 0f;
+                parry.CheckSuccessfulParry(parry.transform.position + toEnemy.normalized * 0.5f);
                 return;
             }
 

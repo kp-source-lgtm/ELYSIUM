@@ -17,6 +17,14 @@ public class DamageFeedback : MonoBehaviour
 
     public static void Play()
     {
+        FlashVignette(VignetteColor, VignetteAlpha, Duration);
+
+        var cameraFollow = FindFirstObjectByType<FixedCameraFollow>();
+        if (cameraFollow != null) cameraFollow.Shake(Duration, ShakeStrength);
+    }
+
+    public static void FlashVignette(Color color, float alpha, float duration)
+    {
         if (instance == null)
         {
             var feedbackObject = new GameObject("DamageFeedback");
@@ -25,10 +33,7 @@ public class DamageFeedback : MonoBehaviour
         }
 
         if (instance.flash != null) instance.StopCoroutine(instance.flash);
-        instance.flash = instance.StartCoroutine(instance.Flash());
-
-        var cameraFollow = FindFirstObjectByType<FixedCameraFollow>();
-        if (cameraFollow != null) cameraFollow.Shake(Duration, ShakeStrength);
+        instance.flash = instance.StartCoroutine(instance.Flash(color, alpha, duration));
     }
 
     private void OnDestroy()
@@ -53,24 +58,24 @@ public class DamageFeedback : MonoBehaviour
         vignette = vignetteObject.GetComponent<Image>();
         vignette.sprite = CreateVignetteSprite();
         vignette.raycastTarget = false;
-        SetVignetteAlpha(0f);
+        SetVignetteColor(VignetteColor, 0f);
     }
 
-    private IEnumerator Flash()
+    private IEnumerator Flash(Color color, float alpha, float duration)
     {
-        for (float t = 0f; t < Duration; t += Time.deltaTime)
+        for (float t = 0f; t < duration; t += Time.deltaTime)
         {
-            SetVignetteAlpha(VignetteAlpha * (1f - t / Duration));
+            SetVignetteColor(color, alpha * (1f - t / duration));
             yield return null;
         }
 
-        SetVignetteAlpha(0f);
+        SetVignetteColor(color, 0f);
         flash = null;
     }
 
-    private void SetVignetteAlpha(float alpha)
+    private void SetVignetteColor(Color color, float alpha)
     {
-        vignette.color = new Color(VignetteColor.r, VignetteColor.g, VignetteColor.b, alpha);
+        vignette.color = new Color(color.r, color.g, color.b, alpha);
     }
 
     private static Sprite CreateVignetteSprite()

@@ -7566,6 +7566,10 @@ MonoBehaviour:
   attackCooldown: 0.45
   swingStartAngle: -65
   swingEndAngle: 65
+  dashAttackDamage: 30
+  dashHitboxSize: {x: 2, y: 1.5, z: 2}
+  dashHitboxOffset: {x: 0, y: 0, z: 0}
+  dashAttackWindow: 1
   weaponPivot: {fileID: 20845150}
   attackPoint: {fileID: 1801751976}
   enemyLayers:
@@ -7622,6 +7626,16 @@ MonoBehaviour:
   missedParryCooldown: 3
   successfulParryCooldown: 0.5
   animator: {fileID: 477121261}
+  parryEffectPrefab: {fileID: 8500920156052182585, guid: 830e92a3f95c4b04caf8edd648aed9bd, type: 3}
+  parryEffectScale: 2
+  parryEffectPrefab2: {fileID: 2944396702758532163, guid: e190bf97c041e58448af6b043116cba0, type: 3}
+  parryEffectScale2: 1
+  parryEffectLifetime: 1.2
+  parryZoomAmount: 0.12
+  parryZoomDuration: 0.15
+  parryVignetteColor: {r: 1, g: 1, b: 1, a: 1}
+  parryVignetteAlpha: 0.5
+  parryVignetteDuration: 0.3
 --- !u!114 &1734838189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7634,7 +7648,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c4e8a91b2d34f6a9e1c5d8f0a3b6e72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Supercharge
-  chargeDuration: 4
+  damageToCharge: 400
   laserPrefab: {fileID: 4102857192048573921, guid: c8a14e27b5d64f0a9e3c1b8d7a2f5064, type: 3}
   muzzle: {fileID: 0}
   muzzleForwardOffset: 1.15
