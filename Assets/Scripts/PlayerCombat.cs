@@ -10,7 +10,7 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private int attackDamage = 25;
     [SerializeField] private float attackRadius = 1.15f;
     [SerializeField] private float attackDuration = 0.25f;
-    [SerializeField] private float damageMoment = 0.12f;
+    [SerializeField] private float damageMoment = 1.3f;
     [SerializeField] private float attackCooldown = 0.45f;
 
     [Header("Sword Swing")]
@@ -21,6 +21,8 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private Transform weaponPivot;
     [SerializeField] private Transform attackPoint;
     [SerializeField] private LayerMask enemyLayers;
+    [SerializeField] private Animator animator;
+
 
     private PlayerInput playerInput;
     private InputAction attackAction;
@@ -74,6 +76,7 @@ public class PlayerCombat : MonoBehaviour
     private IEnumerator AttackSequence()
     {
         isAttacking = true;
+        animator.SetTrigger("Attack");
 
         float elapsed = 0f;
         bool damageApplied = false;

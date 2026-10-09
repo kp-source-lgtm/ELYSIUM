@@ -15,6 +15,7 @@ public class PlayerParry : MonoBehaviour
     public bool IsParrying { get; private set; }
     [SerializeField] private float missedParryCooldown = 3f;
     [SerializeField] private float successfulParryCooldown = 0.5f;
+    [SerializeField] private Animator animator;
 
     private float nextParryTime;
     private bool parrySucceeded;
@@ -58,6 +59,7 @@ public class PlayerParry : MonoBehaviour
         parrySucceeded = false;
         IsParrying = true;
         parryEndTime = Time.time + parryDuration;
+        animator.SetTrigger("Parry");
 
         Color orange = new Color(1f, 0.45f, 0f, 1f);
 
