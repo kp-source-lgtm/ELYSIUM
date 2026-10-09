@@ -11,6 +11,7 @@ public class ControllerEnemy : EnemyBase
     [SerializeField] private float groundProbeHeight = 0.1f;
     [SerializeField] private float groundProbeDistance = 1f;
     [SerializeField] private float verticalTolerance = 0.5f;
+    [SerializeField] private ControllerEnemyAnimation controllerAnimation;
 
     [Header("Marker")]
     [SerializeField] private Material markerMaterial;
@@ -35,8 +36,12 @@ public class ControllerEnemy : EnemyBase
 
     protected override void Awake()
     {
+        if (controllerAnimation == null)
+            controllerAnimation = GetComponent<ControllerEnemyAnimation>();
         base.Awake();
         ownHealth = GetComponent<Health>();
+
+        
     }
 
     protected override void Start()
@@ -78,6 +83,9 @@ public class ControllerEnemy : EnemyBase
         if (!TryGetTargetGround(out aoeCenter))
             return;
 
+        if (controllerAnimation != null)
+            controllerAnimation.PlayAttack();
+            
         currentState = EnemyState.Charging;
         stateTimer = 0f;
 
