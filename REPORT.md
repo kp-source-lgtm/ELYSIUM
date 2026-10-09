@@ -151,11 +151,11 @@ Each comment is coded as positive, negative, or other, and tagged with a game el
 
 <b>Sample data:</b>
 
-| Participant | Positive | Negative | Other | Kept playing? |
-| --- | --- | --- | --- | --- |
-| Casual Player 1 | "Dashing through enemies feels so good" (combat)<br>"These aftereffects are cool" (combat) | "Long walk to the next area" (level) | None | Yes |
-| Seasoned Player 1 | "Wow, parrying that laser is satisfying" (combat) | "Every enemy fights the same way" (combat)<br>"These enemies die so easily" (combat) | "I think I can do better on a second run" | Yes |
-| Casual Player 2 | "Slow-mo hack is cool" (hacking) | "Not sure where to go after clearing the room" (level) | None | No |
+| Participant | Time Taken | Positive comments | Negative comments | Other comments | Kept playing? | Observations |
+| --- | --- | --- | --- | --- | --- | --- |
+| Casual Player 1 | 401s | "Dashing through enemies feels so good" (combat)<br>"These aftereffects are cool" (combat) | "Long walk to the next area" (level) | None | Yes | Player enjoyed dashing towards enemies to use basic attack on them.<br>Player only used basic attack, without using super or parry.<br>Died often at first but became much better at the game in time. |
+| Seasoned Player 1 | 233s | "Wow, parrying that laser is satisfying" (combat) | "Every enemy fights the same way" (combat)<br>"These enemies die so easily" (combat) | "I think I can do better on a second run" | Yes | Player progressed to second area smoothly when fog faded away.<br>Player laughed when they parried two attacks at once. |
+| Casual Player 2 | 937s | "Slow-mo hack is cool" (hacking) | "Not sure where to go after clearing the room" (level) | None | No | Player struggled to complete the first area. |
 
 <b>Sample analysis:</b> 2 of 3 participants were negative about the level, both about getting between areas. We should look into shortening the walk between areas and make the path forward clearer when the trees part. Only the seasoned player commented on combat difficulty, but the casual players still had fun, so we can look into ways to better cater to the experienced audience while maintaining what made the game fun for casual players.
 
