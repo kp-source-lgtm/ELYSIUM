@@ -50,6 +50,9 @@ MonoBehaviour:
   beamWidth: 3
   beamColor: {r: 1, g: 0.82, b: 0.2, a: 1}
   chargeDuration: 0.5
+  chargeZoom: 0.24
+  fireShakeDuration: 0.3
+  fireShakeStrength: 0.7
   damage: 100
   hitRadius: 1.05
   hitLayers:

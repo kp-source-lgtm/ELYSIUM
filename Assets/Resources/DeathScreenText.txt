@@ -1,19 +1,19 @@
 *** STOP: 0x00000001 (0x00000000,0x00000000,0x00000000,0x00000000)
 APC_INDEX_MISMATCH
 If this is the first time you've seen this Stop error screen,
-restart your 麻雀. If this screen appears again, follow
+restart your ▯▯. If this screen appears again, follow
 these steps:
 Check to make sure any new hardware or software is properly installed.
 If this is a new installation, ask your hardware or software manufacturer
 for any 麻雀 updates you might need.
 If problems continue, disable or remove any newly installed hardware
 or software. Disable BIOS memory options such as caching or shadowing.
-If you need to use 麻雀麻雀 Mode to remove or disable components, restart
-your 麻雀, press F8 to select Advanced Startup Options, and then
-select 麻雀麻雀 Mode.
+If you need to use ▯▯▯▯ Mode to remove or disable components, restart
+your ▯▯, press F8 to select Advanced Startup Options, and then
+select ▯▯▯▯ Mode.
 Refer to your Getting Started manual for more information on
 troubleshooting Stop errors.
->> 1: Bus=0x01:00 DevId=0x2B85 
+>> 1: Bus=0x01:00 DevId=0x2B85
 Tester worker logging started at 1960-01-1 T11:34:31.976159Z
 Standard 5-minute test of 1: Bus=0x01:00 DevId=0x2B85
       1 iteration. FAILED  0.0391 seconds  written:   25.4GB1440.7GB/sec        checked:29.0GB1350.4GB/sec
@@ -32,7 +32,7 @@ Error: error:0308010C: routines::unsupported
     at /Users/user/Programming Documents/WebServer/untitled/node_modules/loader-runner/lib/LoaderRunner.js:373:3
     at iterateNormalLoaders (/Users/user/Programming Documents/WebServer/untitled/node_modules/loader-runner/lib/LoaderRunner.js:214:10)
     at iterateNormalLoaders (/Users/user/Programming Documents/WebServer/untitled/node_modules/loader-runner/lib/LoaderRunner.js:221:10)
-kernel: 麻雀[15514]: segfault at 794ef0 ip 080513b sp 794ef0 error 6 in 麻雀[8048000+24000]
+kernel: 麻雀[15514]: segfault at 794ef0 ip 080513b sp 794ef0 error 6 in ▯▯[8048000+24000]
 fatal: protocol error: bad line length character: | Pa
 FATAL ERROR: Error reading from console: Error 109: The pipe has been ended.
-CORE//INTGR 0%  core.0 [HALT] core.1 [HALT] core.2 [##??] co麻雀麻雀麻雀
+CORE//INTGR 0%  core.0 [HALT] core.1 [HALT] core.2 [##??] co▯▯▯▯▯

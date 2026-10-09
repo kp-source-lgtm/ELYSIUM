@@ -25,6 +25,14 @@ public class FixedCameraFollow : MonoBehaviour
     private float shakeDuration;
     private float shakeTimeLeft;
     private float shakeStrength;
+    private Camera cam;
+    private float baseFieldOfView;
+    private float zoom;
+
+    public void SetZoom(float amount)
+    {
+        zoom = amount;
+    }
 
     public void Shake(float duration, float strength)
     {
@@ -35,6 +43,10 @@ public class FixedCameraFollow : MonoBehaviour
 
     private void Start()
     {
+        cam = GetComponent<Camera>();
+        if (cam != null)
+            baseFieldOfView = cam.fieldOfView;
+
         transform.rotation = Quaternion.Euler(fixedRotation);
 
         if (target != null && snapToTargetOnStart)
@@ -55,6 +67,9 @@ public class FixedCameraFollow : MonoBehaviour
 
         transform.rotation = Quaternion.Euler(fixedRotation);
         transform.position = followPosition + ShakeOffset();
+
+        if (cam != null)
+            cam.fieldOfView = baseFieldOfView * (1f - zoom);
     }
 
     private Vector3 ShakeOffset()

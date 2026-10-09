@@ -14,6 +14,11 @@ public class SuperLaser : MonoBehaviour
     [Header("Charge")]
     [SerializeField] private float chargeDuration = 0.5f;
 
+    [Header("Camera")]
+    [SerializeField] private float chargeZoom = 0.12f;
+    [SerializeField] private float fireShakeDuration = 0.3f;
+    [SerializeField] private float fireShakeStrength = 0.35f;
+
     [Header("Damage")]
     [SerializeField] private int damage = 100;
     [SerializeField] private float hitRadius = 1.05f;
@@ -25,6 +30,7 @@ public class SuperLaser : MonoBehaviour
     private LineRenderer lineRenderer;
     private Material beamMaterial;
     private Supercharge source;
+    private FixedCameraFollow cameraFollow;
     private Vector3 beamOrigin;
     private Vector3 beamDirection = Vector3.forward;
 
@@ -40,6 +46,7 @@ public class SuperLaser : MonoBehaviour
     public void Initialize(Supercharge source, Health ignoredHealth)
     {
         this.source = source;
+        cameraFollow = FindFirstObjectByType<FixedCameraFollow>();
         BuildBeam();
         StartCoroutine(ChargeThenFire(ignoredHealth));
     }
@@ -58,10 +65,19 @@ public class SuperLaser : MonoBehaviour
             if (beamMaterial != null && beamMaterial.HasProperty("_Charge"))
                 beamMaterial.SetFloat("_Charge", charge);
 
+            if (cameraFollow != null)
+                cameraFollow.SetZoom(chargeZoom * charge);
+
             yield return null;
         }
 
         AimBeam(ignoredHealth);
+
+        if (cameraFollow != null)
+        {
+            cameraFollow.SetZoom(0f);
+            cameraFollow.Shake(fireShakeDuration, fireShakeStrength);
+        }
 
         if (beamMaterial != null)
         {
@@ -75,6 +91,12 @@ public class SuperLaser : MonoBehaviour
         ApplyHits(beamOrigin, beamDirection, ignoredHealth, ref damageEnd, true);
 
         yield return FadeAndDestroy();
+    }
+
+    private void OnDestroy()
+    {
+        if (cameraFollow != null)
+            cameraFollow.SetZoom(0f);
     }
 
     private void AimBeam(Health ignoredHealth)
