@@ -46,6 +46,9 @@ public class Health : MonoBehaviour
         currentHealth = Mathf.Max(currentHealth - damage, 0);
         NotifyHealthChanged();
 
+        if (GetComponent<PlayerController>() != null)
+            DamageFeedback.Play();
+
         Debug.Log(
             $"{gameObject.name} took {damage} damage. " +
             $"Remaining health: {currentHealth}"
