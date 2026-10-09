@@ -49,7 +49,9 @@ MonoBehaviour:
   snapDuration: 0.15
   beamWidth: 3
   beamColor: {r: 1, g: 0.82, b: 0.2, a: 1}
-  chargeDuration: 0.5
+  chargeDuration: 1.5
+  laserSound: {fileID: 8300000, guid: 829f9436447243fb9af34323ab60129c, type: 3}
+  laserSoundVolume: 1
   chargeZoom: 0.24
   fireShakeDuration: 0.3
   fireShakeStrength: 0.7

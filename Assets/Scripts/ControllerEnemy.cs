@@ -22,6 +22,10 @@ public class ControllerEnemy : EnemyBase
     [SerializeField] private float impactEffectSize = 1f;
     [SerializeField] private float impactEffectLifetime = 2f;
 
+    [Header("Sound")]
+    [SerializeField] private AudioClip attackSound;
+    [SerializeField] private float attackSoundVolume = 1f;
+
     private Health ownHealth;
     private PlayerController playerController;
     private CharacterController playerBody;
@@ -115,6 +119,7 @@ public class ControllerEnemy : EnemyBase
 
         isChanneling = false;
         SpawnImpactEffect();
+        PlayAttackSound();
         PerformAttack();
         ClearMarker();
         BeginRecovery();
@@ -152,6 +157,19 @@ public class ControllerEnemy : EnemyBase
         effect.transform.localScale = impactEffect.transform.localScale * (aoeRadius / ImpactEffectNativeRadius * impactEffectSize);
 
         Destroy(effect, impactEffectLifetime);
+    }
+
+    private void PlayAttackSound()
+    {
+        if (attackSound == null)
+            return;
+
+        GameObject soundObject = new GameObject("ControllerAttackSound");
+        AudioSource audioSource = soundObject.AddComponent<AudioSource>();
+        audioSource.clip = attackSound;
+        audioSource.volume = attackSoundVolume;
+        audioSource.Play();
+        Destroy(soundObject, attackSound.length);
     }
 
     private void BeginRecovery()

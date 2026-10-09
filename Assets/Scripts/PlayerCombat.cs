@@ -27,6 +27,10 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private float meleeKillForce = 8f;
     [SerializeField] private float dashKillForce = 45f;
 
+    [Header("Sound")]
+    [SerializeField] private AudioClip attackSound;
+    [SerializeField] private float attackSoundVolume = 1f;
+
     [Header("References")]
     [SerializeField] private Transform weaponPivot;
     [SerializeField] private Transform attackPoint;
@@ -38,6 +42,7 @@ public class PlayerCombat : MonoBehaviour
     private PlayerController playerController;
     private Supercharge supercharge;
     private Coroutine attackRoutine;
+    private AudioSource audioSource;
 
     private float nextAttackTime;
     private bool isAttacking;
@@ -51,6 +56,8 @@ public class PlayerCombat : MonoBehaviour
         playerInput = GetComponent<PlayerInput>();
         playerController = GetComponent<PlayerController>();
         supercharge = GetComponent<Supercharge>();
+        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
 
         attackAction = playerInput.actions.FindAction("Attack", throwIfNotFound: true
         );
@@ -109,6 +116,9 @@ public class PlayerCombat : MonoBehaviour
         isAttacking = true;
 
         animator.SetTrigger("Attack");
+
+        if (attackSound != null)
+            audioSource.PlayOneShot(attackSound, attackSoundVolume);
 
         float elapsed = 0f;
         bool damageApplied = false;

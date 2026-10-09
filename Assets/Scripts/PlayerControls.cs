@@ -16,12 +16,17 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float dashDuration = 0.18f;
     [SerializeField] private float dashCooldown = 0.65f;
 
+    [Header("Sound")]
+    [SerializeField] private AudioClip dashSound;
+    [SerializeField] private float dashSoundVolume = 1f;
+
     [Header("References")]
     [SerializeField] private Camera mainCamera;
     [SerializeField] private Animator animator;
 
     private CharacterController characterController;
     private PlayerInput playerInput;
+    private AudioSource audioSource;
 
     private InputAction moveAction;
     private InputAction aimAction;
@@ -52,6 +57,8 @@ public class PlayerController : MonoBehaviour
     {
         characterController = GetComponent<CharacterController>();
         playerInput = GetComponent<PlayerInput>();
+        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
 
         moveAction = playerInput.actions.FindAction("Move",throwIfNotFound: true);
 
@@ -134,6 +141,9 @@ public class PlayerController : MonoBehaviour
         characterController.excludeLayers = DashExcludedLayers.value | enemyLayerMask;
         isDashing = true;
         animator.SetTrigger("Dash");
+
+        if (dashSound != null)
+            audioSource.PlayOneShot(dashSound, dashSoundVolume);
         dashTimeRemaining = dashDuration;
         nextDashTime = Time.time + dashCooldown;
 
