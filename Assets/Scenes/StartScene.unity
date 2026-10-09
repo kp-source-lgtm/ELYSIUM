@@ -6380,7 +6380,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4206563921370279856, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       propertyPath: activeAfterSeconds
-      value: 4
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5876396657102392354, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       propertyPath: m_Enabled
