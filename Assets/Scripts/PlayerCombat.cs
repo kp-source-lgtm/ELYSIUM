@@ -108,6 +108,10 @@ public class PlayerCombat : MonoBehaviour
             return;
 
         nextAttackTime = Time.time + attackCooldown;
+
+        if (playerController != null)
+            playerController.FaceAim(attackDuration);
+
         attackRoutine = StartCoroutine(AttackSequence());
     }
 

@@ -4727,7 +4727,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1734838191}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1483430555554866662, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2568517882021258534, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       insertIndex: -1
@@ -5069,7 +5070,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1734838191}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1483430555554866662, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2568517882021258534, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       insertIndex: -1
@@ -6498,7 +6500,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1734838191}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1483430555554866662, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2568517882021258534, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       insertIndex: -1
@@ -11419,7 +11422,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1734838191}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1483430555554866662, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2568517882021258534, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       insertIndex: -1
@@ -13493,7 +13497,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1734838191}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1483430555554866662, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2568517882021258534, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       insertIndex: -1
@@ -19189,7 +19194,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1734838191}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1483430555554866662, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2568517882021258534, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
       insertIndex: -1
