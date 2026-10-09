@@ -7,25 +7,50 @@ public class RangedEnemy : EnemyBase
     [SerializeField] private GameObject projectilePrefab;
     [SerializeField] private Transform muzzle;
 
-    protected override bool IsReady => base.IsReady && muzzle != null && projectilePrefab != null;
-    protected override Vector3 LineOfSightOrigin => muzzle != null ? muzzle.position : transform.position;
+    [Header("Animation")]
+    [SerializeField] private RangedEnemyAnimation rangedAnimation;
+
+    protected override bool IsReady =>
+        base.IsReady && muzzle != null && projectilePrefab != null;
+
+    protected override Vector3 LineOfSightOrigin =>
+        muzzle != null ? muzzle.position : transform.position;
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        if (rangedAnimation == null)
+            rangedAnimation = GetComponent<RangedEnemyAnimation>();
+    }
 
     protected override void PerformAttack()
     {
         if (projectilePrefab == null || muzzle == null || player == null)
             return;
 
+        if (rangedAnimation != null)
+            rangedAnimation.PlayAttack();
+
         Vector3 direction = player.position - muzzle.position;
+
         if (direction.sqrMagnitude < 0.0001f)
             direction = muzzle.forward;
         else
             direction.Normalize();
 
         EnemyLaser beam = projectilePrefab.GetComponent<EnemyLaser>();
+
         if (beam != null)
         {
             EnemyLaser laser = Instantiate(beam);
-            laser.Initialize(muzzle.position, direction, GetComponent<Health>());
+
+            laser.Initialize(
+                muzzle.position,
+                direction,
+                GetComponent<Health>()
+            );
+
             StartCoroutine(HoldGlare(laser.FireDelay));
             return;
         }
@@ -36,7 +61,8 @@ public class RangedEnemy : EnemyBase
             Quaternion.LookRotation(direction)
         );
 
-        EnemyProjectile projectile = projectileObject.GetComponent<EnemyProjectile>();
+        EnemyProjectile projectile =
+            projectileObject.GetComponent<EnemyProjectile>();
 
         if (projectile != null)
         {
@@ -57,7 +83,9 @@ public class RangedEnemy : EnemyBase
             yield break;
 
         attackGlare.SetProgress(1f);
+
         yield return new WaitForSeconds(duration);
+
         HideAttackGlare();
     }
 
