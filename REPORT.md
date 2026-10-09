@@ -42,9 +42,7 @@ Our preferred target audience is a casual player or a seasoned player. We will i
 
 ---
 
-### Evaluation
-
-#### Overview of Evaluation Techniques
+### Overview of Evaluation Techniques
 
 - [Evaluation Technique 1: Querying - Questionaire](#evaluation-technique-1-querying---questionaire)
   - Focus: Music
@@ -58,8 +56,6 @@ Our preferred target audience is a casual player or a seasoned player. We will i
 - [Evaluation Technique 4: Observational - Cooperative Evaluation](#evaluation-technique-4-observational---cooperative-evaluation)
   - Focus: Controls
   - Key Question: Are the controls intuitive? 
-
----
 
 ### Evaluation Technique 1: Querying - Questionaire
 
