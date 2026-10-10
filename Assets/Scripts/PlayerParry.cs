@@ -78,6 +78,9 @@ public class PlayerParry : MonoBehaviour
         if (playerController != null && playerController.IsStunned)
             return;
 
+        if (playerController != null && !playerController.InCombat)
+            return;
+
         if (!IsParrying && Time.time >= nextParryTime && parryAction.WasPressedThisFrame())
             BeginParry();
     }

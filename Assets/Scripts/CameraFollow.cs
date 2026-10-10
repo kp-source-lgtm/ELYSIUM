@@ -20,8 +20,19 @@ public class FixedCameraFollow : MonoBehaviour
     [SerializeField]
     private bool snapToTargetOnStart = true;
 
+    [Header("Fixed Position Mode")]
+    [SerializeField]
+    private bool stayInPlace = false;
+
+    [SerializeField]
+    private float turnSpeed = 1.5f;
+
+    [SerializeField]
+    private Vector3 lookOffset = new Vector3(0f, 1f, 0f);
+
     private Vector3 movementVelocity;
     private Vector3 followPosition;
+    private Quaternion lookRotation;
     private float shakeDuration;
     private float shakeTimeLeft;
     private float shakeStrength;
@@ -57,6 +68,18 @@ public class FixedCameraFollow : MonoBehaviour
         if (cam != null)
             baseFieldOfView = cam.fieldOfView;
 
+        followPosition = transform.position;
+        lookRotation = transform.rotation;
+
+        if (stayInPlace)
+        {
+            if (target != null && snapToTargetOnStart)
+                lookRotation = Quaternion.LookRotation(target.position + lookOffset - followPosition);
+
+            transform.rotation = lookRotation;
+            return;
+        }
+
         transform.rotation = Quaternion.Euler(fixedRotation);
 
         if (target != null && snapToTargetOnStart)
@@ -70,12 +93,34 @@ public class FixedCameraFollow : MonoBehaviour
         if (target == null)
             return;
 
+        if (stayInPlace)
+        {
+            UpdateFixedPosition();
+            return;
+        }
+
         Vector3 desiredPosition = target.position + offset;
 
         followPosition = Vector3.SmoothDamp(followPosition, desiredPosition, ref movementVelocity, followSmoothTime
         );
 
         transform.rotation = Quaternion.Euler(fixedRotation);
+        transform.position = followPosition + ShakeOffset();
+
+        if (cam != null)
+            cam.fieldOfView = baseFieldOfView * (1f - zoom - PunchZoomAmount());
+    }
+
+    private void UpdateFixedPosition()
+    {
+        Vector3 toTarget = target.position + lookOffset - followPosition;
+        if (toTarget.sqrMagnitude > 0.01f)
+        {
+            float smoothing = 1f - Mathf.Exp(-turnSpeed * Time.deltaTime);
+            lookRotation = Quaternion.Slerp(lookRotation, Quaternion.LookRotation(toTarget), smoothing);
+        }
+
+        transform.rotation = lookRotation;
         transform.position = followPosition + ShakeOffset();
 
         if (cam != null)

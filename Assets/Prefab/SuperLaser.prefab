@@ -62,4 +62,5 @@ MonoBehaviour:
   hitLayers:
     serializedVersion: 2
     m_Bits: 385
+  burnEffectPrefab: {fileID: 1478314613700728, guid: 80e8fbca4ba14d2ea8731ae52e951b09, type: 3}
   beamMaterialTemplate: {fileID: 2100000, guid: 4f7c2a91b8e64d3a9c1e5b70d2f84a16, type: 2}

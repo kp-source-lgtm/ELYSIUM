@@ -30,6 +30,9 @@ public class SuperLaser : MonoBehaviour
     [SerializeField] private float hitRadius = 1.05f;
     [SerializeField] private LayerMask hitLayers;
 
+    [Header("Death")]
+    [SerializeField] private GameObject burnEffectPrefab;
+
     [Header("Shader")]
     [SerializeField] private Material beamMaterialTemplate;
 
@@ -76,7 +79,7 @@ public class SuperLaser : MonoBehaviour
         float elapsed = 0f;
         while (elapsed < chargeDuration)
         {
-            AimBeam(ignoredHealth);
+            AimBeam();
             elapsed += Time.deltaTime;
             float charge = chargeDuration > 0f
                 ? Mathf.Clamp01(elapsed / chargeDuration)
@@ -91,7 +94,7 @@ public class SuperLaser : MonoBehaviour
             yield return null;
         }
 
-        AimBeam(ignoredHealth);
+        AimBeam();
 
         if (cameraFollow != null)
         {
@@ -107,8 +110,7 @@ public class SuperLaser : MonoBehaviour
                 beamMaterial.SetFloat("_BeamReveal", 1f);
         }
 
-        Vector3 damageEnd = beamOrigin + beamDirection * maxRange;
-        ApplyHits(beamOrigin, beamDirection, ignoredHealth, ref damageEnd, true);
+        ApplyHits(beamOrigin, beamDirection, ignoredHealth);
 
         yield return FadeAndDestroy();
     }
@@ -119,17 +121,15 @@ public class SuperLaser : MonoBehaviour
             cameraFollow.SetZoom(0f);
     }
 
-    private void AimBeam(Health ignoredHealth)
+    private void AimBeam()
     {
         if (source != null)
             source.GetAim(out beamOrigin, out beamDirection);
 
         Vector3 endPoint = beamOrigin + beamDirection * maxRange;
-        ApplyHits(beamOrigin, beamDirection, ignoredHealth, ref endPoint, false);
-
         float visualOffset = Mathf.Min(
             Mathf.Max(beamWidth * 0.5f - capBackReach, 0f),
-            Vector3.Distance(beamOrigin, endPoint)
+            maxRange
         );
         SetBeamPositions(beamOrigin + beamDirection * visualOffset, endPoint);
     }
@@ -137,9 +137,7 @@ public class SuperLaser : MonoBehaviour
     private void ApplyHits(
         Vector3 origin,
         Vector3 direction,
-        Health ignoredHealth,
-        ref Vector3 endPoint,
-        bool applyDamage)
+        Health ignoredHealth)
     {
         HashSet<Health> damagedTargets = new HashSet<Health>();
 
@@ -151,7 +149,7 @@ public class SuperLaser : MonoBehaviour
         );
 
         foreach (Collider overlap in overlapping)
-            TryDamage(overlap, ignoredHealth, damagedTargets, applyDamage);
+            TryDamage(overlap, ignoredHealth, damagedTargets);
 
         RaycastHit[] hits = Physics.SphereCastAll(
             origin,
@@ -162,38 +160,68 @@ public class SuperLaser : MonoBehaviour
             QueryTriggerInteraction.Ignore
         );
 
-        System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
-
         foreach (RaycastHit hit in hits)
-        {
-            if (hit.collider == null)
-                continue;
-
-            if (TryDamage(hit.collider, ignoredHealth, damagedTargets, applyDamage))
-                continue;
-
-            endPoint = origin + direction * Mathf.Max(hit.distance, 0.1f);
-            return;
-        }
+            TryDamage(hit.collider, ignoredHealth, damagedTargets);
     }
 
-    private bool TryDamage(
+    private void TryDamage(
         Collider hitCollider,
         Health ignoredHealth,
-        HashSet<Health> damagedTargets,
-        bool applyDamage)
+        HashSet<Health> damagedTargets)
     {
         if (hitCollider == null)
-            return false;
+            return;
 
         Health health = hitCollider.GetComponentInParent<Health>();
         if (health == null || health == ignoredHealth)
-            return health == ignoredHealth;
+            return;
 
-        if (damagedTargets.Add(health) && applyDamage)
+        if (damagedTargets.Add(health))
+        {
             health.TakeDamage(damage, beamDirection * killForce);
 
-        return true;
+            if (health.IsDead)
+            {
+                Blacken(health.gameObject);
+                Ignite(health.gameObject);
+            }
+        }
+    }
+
+    private void Ignite(GameObject target)
+    {
+        if (burnEffectPrefab == null)
+            return;
+
+        bool lit = false;
+        foreach (Rigidbody body in target.GetComponentsInChildren<Rigidbody>())
+        {
+            if (body.transform == target.transform || body.isKinematic)
+                continue;
+
+            Instantiate(burnEffectPrefab, body.worldCenterOfMass, burnEffectPrefab.transform.rotation, body.transform);
+            lit = true;
+        }
+
+        if (!lit)
+            Instantiate(burnEffectPrefab, target.transform.position, burnEffectPrefab.transform.rotation, target.transform);
+    }
+
+    private static void Blacken(GameObject target)
+    {
+        MaterialPropertyBlock block = new MaterialPropertyBlock();
+
+        foreach (Renderer renderer in target.GetComponentsInChildren<Renderer>())
+        {
+            if (!(renderer is MeshRenderer) && !(renderer is SkinnedMeshRenderer))
+                continue;
+
+            renderer.GetPropertyBlock(block);
+            block.SetColor("_BaseColor", Color.black);
+            block.SetColor("_Color", Color.black);
+            block.SetColor("_EmissionColor", Color.black);
+            renderer.SetPropertyBlock(block);
+        }
     }
 
     private void BuildBeam()

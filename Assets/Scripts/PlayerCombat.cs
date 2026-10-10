@@ -82,6 +82,9 @@ public class PlayerCombat : MonoBehaviour
         if (playerController != null && playerController.IsStunned)
             return;
 
+        if (playerController != null && !playerController.InCombat)
+            return;
+
         bool isDashing = playerController != null && playerController.IsDashing;
 
         if (attackAction.WasPressedThisFrame())

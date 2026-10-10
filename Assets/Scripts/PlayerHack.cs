@@ -52,6 +52,9 @@ public class PlayerHack : MonoBehaviour
         if (playerController != null && playerController.IsStunned)
             return;
 
+        if (playerController != null && !playerController.InCombat)
+            return;
+
         // Q enters or leaves hack selection mode
         if (hackAction.WasPressedThisFrame())
         {

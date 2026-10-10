@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
 {
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 7f;
+    [SerializeField] private float walkSpeed = 3.5f;
     [SerializeField] private float rotationSpeed = 18f;
     [SerializeField] private float gravity = -20f;
 
@@ -45,6 +46,7 @@ public class PlayerController : MonoBehaviour
     private float movementLockEndTime;
     private float aimEndTime;
 
+    public bool InCombat { get; set; } = true;
     public bool IsDashing => isDashing;
     public bool IsStunned => Time.time < stunEndTime;
     public bool IsMovementLocked => Time.time < movementLockEndTime;
@@ -84,7 +86,7 @@ public class PlayerController : MonoBehaviour
 
         ReadMovementInput();
 
-        if (dodgeAction.WasPressedThisFrame())
+        if (InCombat && dodgeAction.WasPressedThisFrame())
             TryStartDash();
 
         if (isDashing)
@@ -120,7 +122,7 @@ public class PlayerController : MonoBehaviour
     {
         UpdateGravity();
 
-        Vector3 velocity = movementDirection * moveSpeed + Vector3.up * verticalVelocity;
+        Vector3 velocity = movementDirection * (InCombat ? moveSpeed : walkSpeed) + Vector3.up * verticalVelocity;
 
         characterController.Move(velocity * Time.deltaTime);
     }
