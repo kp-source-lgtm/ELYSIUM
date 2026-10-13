@@ -40,6 +40,7 @@ public abstract class EnemyBase : MonoBehaviour
     [SerializeField] private int activeWave = 1;
     [SerializeField] private float activeAfterSeconds = 2;
     [SerializeField] private Renderer bodyRenderer;
+    private const float MinimumSpawnStun = 1f;
     private bool isStartingActive = false;
     private PlayerKillTracker playerKillTracker;
     //private Renderer bodyRenderer;
@@ -60,7 +61,7 @@ public abstract class EnemyBase : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         if (bodyRenderer == null)
-            bodyRenderer = GetComponentInChildren<Renderer>();
+            bodyRenderer = FindBodyRenderer();
         propertyBlock = new MaterialPropertyBlock();
     }
 
@@ -70,12 +71,17 @@ public abstract class EnemyBase : MonoBehaviour
         {
             PlayerController foundPlayer = FindFirstObjectByType<PlayerController>();
             if (foundPlayer != null)
-            {
                 player = foundPlayer.transform;
-                playerKillTracker = foundPlayer.GetComponent<PlayerKillTracker>();
-            }
         }
+
+        if (player != null)
+            playerKillTracker = player.GetComponentInParent<PlayerKillTracker>();
+
         origPosition = transform.position;
+
+        if (agent != null)
+            agent.enabled = false;
+
         transform.position = new Vector3(100.0f, -100.0f, 100.0f);
     }
 
@@ -104,25 +110,45 @@ public abstract class EnemyBase : MonoBehaviour
                 UpdateCooldown(hasLineOfSight, distanceToPlayer);
                 break;
             case EnemyState.Inactive:
-                // i could make this its own UpdateActive() method to make it neater
-                // this is a quick messy implementation until i have time to tidy it
-                if ((playerKillTracker.getCurrArea() >= activeArea) && (playerKillTracker.getCurrWave() >= activeWave) && (!isStartingActive))
-                {
+                if (!isStartingActive && IsActiveAreaReached())
                     StartCoroutine(WaitRoutine());
-                }
                 break;
         }
+    }
+
+    private bool IsActiveAreaReached()
+    {
+        if (playerKillTracker == null)
+            return true;
+
+        return playerKillTracker.getCurrArea() >= activeArea && playerKillTracker.getCurrWave() >= activeWave;
     }
 
     private IEnumerator WaitRoutine()
     {
         isStartingActive = true;
         transform.position = origPosition;
+
+        if (agent != null)
+            agent.enabled = true;
+
+        FacePlayerImmediately();
         SetShaderValue("_HackAmount", 1f);
-        yield return new WaitForSeconds(activeAfterSeconds);
+        yield return new WaitForSeconds(Mathf.Max(activeAfterSeconds, MinimumSpawnStun));
         SetShaderValue("_HackAmount", 0f);
-        currentState = EnemyState.Chasing;
         isStartingActive = false;
+        BeginChasing();
+    }
+
+    private Renderer FindBodyRenderer()
+    {
+        foreach (Renderer candidate in GetComponentsInChildren<Renderer>())
+        {
+            if (candidate.enabled && candidate.sharedMaterial != null && candidate.sharedMaterial.HasProperty("_HackAmount"))
+                return candidate;
+        }
+
+        return GetComponentInChildren<Renderer>();
     }
 
     // stole this from HackableEnemy, thanks aadi

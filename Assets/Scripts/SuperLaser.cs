@@ -25,7 +25,7 @@ public class SuperLaser : MonoBehaviour
     [SerializeField] private float fireShakeStrength = 0.35f;
 
     [Header("Damage")]
-    [SerializeField] private int damage = 100;
+    [SerializeField] private int damage = 200;
     [SerializeField] private float killForce = 25f;
     [SerializeField] private float hitRadius = 1.05f;
     [SerializeField] private LayerMask hitLayers;

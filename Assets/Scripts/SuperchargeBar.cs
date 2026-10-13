@@ -18,13 +18,26 @@ public class SuperchargeBar : MonoBehaviour
 
     private Image fillImage;
     private Text chargeLabel;
+    private Canvas canvas;
+    private PlayerController playerController;
 
     private void Awake()
     {
         if (supercharge == null)
             supercharge = GetComponent<Supercharge>();
 
+        if (supercharge != null)
+            playerController = supercharge.GetComponentInParent<PlayerController>();
+
         BuildUserInterface();
+    }
+
+    private void LateUpdate()
+    {
+        bool visible = playerController == null || playerController.InCombat;
+
+        if (canvas.enabled != visible)
+            canvas.enabled = visible;
     }
 
     private void OnEnable()
@@ -77,7 +90,7 @@ public class SuperchargeBar : MonoBehaviour
         );
         canvasObject.transform.SetParent(transform, false);
 
-        Canvas canvas = canvasObject.GetComponent<Canvas>();
+        canvas = canvasObject.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 101;
 

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerController))]
@@ -12,6 +13,15 @@ public class DashAfterimageSpawner : MonoBehaviour
     [SerializeField] private int afterimageCount = 3;
     [SerializeField] private float spawnInterval = 0.06f;
     [SerializeField] private float lifetime = 0.3f;
+
+    [Header("Lightning Effect")]
+    [SerializeField] private GameObject sparkEffect;
+    [SerializeField] private float sparkScale = 0.8f;
+    [SerializeField] private Vector3 sparkOffset = Vector3.zero;
+    [SerializeField] private float sparkLifetime = 0.6f;
+    [SerializeField] private float sparkFadeTime = 1f;
+
+    private const float MinimumSparkLifetime = 0.6f;
 
     private bool wasDashing;
     private int spawnedDuringCurrentDash;
@@ -51,6 +61,7 @@ public class DashAfterimageSpawner : MonoBehaviour
             return;
 
         SpawnAfterimage();
+        SpawnSpark();
 
         spawnedDuringCurrentDash++;
         nextSpawnTime += spawnInterval;
@@ -87,5 +98,41 @@ public class DashAfterimageSpawner : MonoBehaviour
 
         AfterimageGhost ghostScript = ghost.AddComponent<AfterimageGhost>();
         ghostScript.SetLifetime(lifetime);
+    }
+
+    private void SpawnSpark()
+    {
+        if (sparkEffect == null)
+            return;
+
+        Vector3 position = transform.position + transform.rotation * sparkOffset;
+        Quaternion rotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
+
+        GameObject spark = Instantiate(sparkEffect, position, rotation);
+        spark.transform.localScale = Vector3.one * sparkScale;
+
+        ParticleSystem[] systems = spark.GetComponentsInChildren<ParticleSystem>(true);
+
+        foreach (ParticleSystem system in systems)
+        {
+            ParticleSystem.MainModule main = system.main;
+            main.loop = true;
+            main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+        }
+
+        float emitTime = Mathf.Max(sparkLifetime, MinimumSparkLifetime);
+        StartCoroutine(StopSparkAfter(systems, emitTime));
+        Destroy(spark, emitTime + Mathf.Max(sparkFadeTime, 0f));
+    }
+
+    private IEnumerator StopSparkAfter(ParticleSystem[] systems, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        foreach (ParticleSystem system in systems)
+        {
+            if (system != null)
+                system.Stop(false, ParticleSystemStopBehavior.StopEmitting);
+        }
     }
 }

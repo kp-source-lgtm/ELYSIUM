@@ -45,6 +45,7 @@ public class PlayerController : MonoBehaviour
     private float stunEndTime;
     private float movementLockEndTime;
     private float aimEndTime;
+    private float facingLockEndTime;
 
     public bool InCombat { get; set; } = true;
     public bool IsDashing => isDashing;
@@ -93,6 +94,10 @@ public class PlayerController : MonoBehaviour
         {
             UpdateDash();
         }
+        else if (IsLunging)
+        {
+            UpdateLunge();
+        }
         else
         {
             if (IsMovementLocked)
@@ -100,6 +105,9 @@ public class PlayerController : MonoBehaviour
 
             UpdateNormalMovement();
         }
+        if (Time.time < facingLockEndTime)
+            return;
+
         if (Time.time < aimEndTime && TryGetAimDirection(out Vector3 aimDirection))
             RotateTowards(aimDirection);
         else
@@ -130,6 +138,9 @@ public class PlayerController : MonoBehaviour
     private void TryStartDash()
     {
         if (isDashing || Time.time < nextDashTime)
+            return;
+
+        if (IsLungeStunned)
             return;
 
         if (movementDirection.sqrMagnitude > 0.01f)
@@ -181,6 +192,7 @@ public class PlayerController : MonoBehaviour
 
         stunEndTime = Mathf.Max(stunEndTime, Time.time + duration);
         movementDirection = Vector3.zero;
+        lungeTimeRemaining = 0f;
         FinishDash();
         Stunned?.Invoke();
     }
@@ -193,12 +205,66 @@ public class PlayerController : MonoBehaviour
             transform.rotation = Quaternion.LookRotation(aimDirection);
     }
 
+    public void LockFacingToAim(float duration)
+    {
+        if (TryGetAimDirection(out Vector3 aimDirection))
+        {
+            transform.rotation = Quaternion.LookRotation(aimDirection);
+            lastMovementDirection = aimDirection;
+        }
+
+        facingLockEndTime = Mathf.Max(facingLockEndTime, Time.time + duration);
+    }
+
+    public void HoldStill(float duration)
+    {
+        Vector3 facing = transform.forward;
+        facing.y = 0f;
+
+        if (facing.sqrMagnitude > 0.01f)
+            lastMovementDirection = facing.normalized;
+
+        movementDirection = Vector3.zero;
+        stunEndTime = Mathf.Max(stunEndTime, Time.time + duration);
+    }
+
     public void LockMovement(float duration)
     {
         if (duration <= 0f)
             return;
 
         movementLockEndTime = Mathf.Max(movementLockEndTime, Time.time + duration);
+    }
+
+    private Vector3 lungeVelocity;
+    private float lungeTimeRemaining;
+    private float lungeStunEndTime;
+
+    public bool IsLunging => lungeTimeRemaining > 0f;
+    public bool IsLungeStunned => Time.time < lungeStunEndTime;
+
+    public void StartLunge(Vector3 direction, float distance, float duration, float stunDuration)
+    {
+        direction.y = 0f;
+
+        if (isDashing || direction.sqrMagnitude < 0.01f || duration <= 0f)
+            return;
+
+        lungeVelocity = direction.normalized * (distance / duration);
+        lungeTimeRemaining = duration;
+
+        lungeStunEndTime = Mathf.Max(lungeStunEndTime, Time.time + stunDuration);
+        LockMovement(stunDuration);
+    }
+
+    private void UpdateLunge()
+    {
+        UpdateGravity();
+
+        Vector3 velocity = lungeVelocity + Vector3.up * verticalVelocity;
+        characterController.Move(velocity * Time.deltaTime);
+
+        lungeTimeRemaining -= Time.deltaTime;
     }
 
     private void FinishDash()

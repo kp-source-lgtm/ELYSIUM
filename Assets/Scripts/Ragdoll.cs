@@ -6,19 +6,55 @@ public static class Ragdoll
     private const float JointLimit = 35f;
     private const float LimbRadiusRatio = 0.2f;
 
+    private static readonly string[][] Rigs =
+    {
+  
+        new[]
+        {
+            "DEF-spine", "DEF-spine.003", "DEF-spine.004", "DEF-spine.006",
+            "DEF-thigh.L", "DEF-shin.L", "DEF-foot.L",
+            "DEF-thigh.R", "DEF-shin.R", "DEF-foot.R",
+            "DEF-upper_arm.L", "DEF-forearm.L", "DEF-hand.L",
+            "DEF-upper_arm.R", "DEF-forearm.R", "DEF-hand.R"
+        },
+    
+        new[]
+        {
+            "hips", "chest", "neck", "head",
+            "thigh_L", "shin_L", "foot_L",
+            "thigh_R", "shin_R", "foot_R",
+            "upper_arm_L", "forearm_L", "hand_L",
+            "upper_arm_R", "forearm_R", "hand_R"
+        }
+    };
+
     public static bool TryBuild(GameObject root, Vector3 knockback)
     {
         Dictionary<string, Transform> bones = new Dictionary<string, Transform>();
         foreach (Transform child in root.GetComponentsInChildren<Transform>())
             bones[child.name] = child;
 
-        if (!bones.TryGetValue("DEF-spine", out Transform hips) ||
-            !bones.TryGetValue("DEF-spine.003", out Transform chest) ||
-            !bones.TryGetValue("DEF-spine.004", out Transform neck) ||
-            !bones.TryGetValue("DEF-spine.006", out Transform head) ||
-            !bones.TryGetValue("DEF-thigh.L", out Transform leftThigh) ||
-            !bones.TryGetValue("DEF-thigh.R", out Transform rightThigh))
+        string[] rig = null;
+        foreach (string[] candidate in Rigs)
+        {
+            if (bones.ContainsKey(candidate[0]) && bones.ContainsKey(candidate[1]) &&
+                bones.ContainsKey(candidate[2]) && bones.ContainsKey(candidate[3]) &&
+                bones.ContainsKey(candidate[4]) && bones.ContainsKey(candidate[7]))
+            {
+                rig = candidate;
+                break;
+            }
+        }
+
+        if (rig == null)
             return false;
+
+        Transform hips = bones[rig[0]];
+        Transform chest = bones[rig[1]];
+        Transform neck = bones[rig[2]];
+        Transform head = bones[rig[3]];
+        Transform leftThigh = bones[rig[4]];
+        Transform rightThigh = bones[rig[7]];
 
         foreach (Animator animator in root.GetComponentsInChildren<Animator>())
             animator.enabled = false;
@@ -34,10 +70,10 @@ public static class Ragdoll
         Rigidbody chestBody = AddCapsule(chest, neck.position, torsoRadius, hipsBody, bodies, colliders);
         AddHead(head, neck, torsoRadius * 0.8f, colliders);
 
-        AddLimb(bones, "DEF-thigh.L", "DEF-shin.L", "DEF-foot.L", hipsBody, bodies, colliders);
-        AddLimb(bones, "DEF-thigh.R", "DEF-shin.R", "DEF-foot.R", hipsBody, bodies, colliders);
-        AddLimb(bones, "DEF-upper_arm.L", "DEF-forearm.L", "DEF-hand.L", chestBody, bodies, colliders);
-        AddLimb(bones, "DEF-upper_arm.R", "DEF-forearm.R", "DEF-hand.R", chestBody, bodies, colliders);
+        AddLimb(bones, rig[4], rig[5], rig[6], hipsBody, bodies, colliders);
+        AddLimb(bones, rig[7], rig[8], rig[9], hipsBody, bodies, colliders);
+        AddLimb(bones, rig[10], rig[11], rig[12], chestBody, bodies, colliders);
+        AddLimb(bones, rig[13], rig[14], rig[15], chestBody, bodies, colliders);
 
         AttachLooseBones(root, bodies);
         IgnoreSelfCollisions(colliders);

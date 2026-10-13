@@ -10,8 +10,15 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private int attackDamage = 25;
     [SerializeField] private float attackRadius = 1.15f;
     [SerializeField] private float attackDuration = 0.25f;
-    [SerializeField] private float damageMoment = 0.12f;
     [SerializeField] private float attackCooldown = 0.45f;
+    [SerializeField] private float attackFacingDuration = 0.6f;
+
+    [Header("Melee Hitbox")]
+    [SerializeField] private float meleeHitboxWidth = 2.4f;
+    [SerializeField] private float meleeHitboxHeight = 2f;
+    [SerializeField] private float meleeHitboxReach = 1.6f;
+    [SerializeField] private float meleeHitboxBack = 0.4f;
+    [SerializeField] private float meleeHitboxStart = 0f;
 
     [Header("Sword Swing")]
     [SerializeField] private float swingStartAngle = -65f;
@@ -23,9 +30,25 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private Vector3 dashHitboxOffset = Vector3.zero;
     [SerializeField] private float dashAttackWindow = 1f;
 
+    [Header("Attack Lunge")]
+    [SerializeField] private bool lungeOnAttack = true;
+    [SerializeField] private float lungeDistance = 2.5f;
+    [SerializeField] private float lungeDuration = 0.12f;
+    [SerializeField] private float lungeStunDuration = 0.5f;
+
     [Header("Kill Force")]
     [SerializeField] private float meleeKillForce = 8f;
     [SerializeField] private float dashKillForce = 45f;
+
+    [Header("Effects")]
+    [SerializeField] private GameObject slashEffect;
+    [SerializeField] private float slashEffectDelay = 0.08f;
+    [SerializeField] private Vector3 slashEffectOffset = new Vector3(0f, 0.1f, 0.6f);
+    [SerializeField] private Vector3 slashEffectRotation = Vector3.zero;
+    [SerializeField] private float slashEffectScale = 0.5f;
+    [SerializeField] private GameObject hitEffect;
+    [SerializeField] private float hitEffectScale = 0.6f;
+    [SerializeField] private float effectLifetime = 1f;
 
     [Header("Sound")]
     [SerializeField] private AudioClip attackSound;
@@ -48,6 +71,9 @@ public class PlayerCombat : MonoBehaviour
     private bool isAttacking;
 
     private readonly HashSet<Health> dashHitEnemies = new HashSet<Health>();
+    private readonly HashSet<Health> swingHitEnemies = new HashSet<Health>();
+    private Vector3 swingOrigin;
+    private Vector3 swingForward = Vector3.forward;
     private float lastAttackPressTime = float.NegativeInfinity;
     private bool isDashAttacking;
 
@@ -110,10 +136,20 @@ public class PlayerCombat : MonoBehaviour
         if (isAttacking || Time.time < nextAttackTime)
             return;
 
+        if (lungeOnAttack && playerController != null && playerController.IsLungeStunned)
+            return;
+
         nextAttackTime = Time.time + attackCooldown;
 
+        float stun = Mathf.Max(lungeStunDuration, attackDuration, lungeDuration);
+
         if (playerController != null)
-            playerController.FaceAim(attackDuration);
+            playerController.LockFacingToAim(Mathf.Max(lungeOnAttack ? stun : attackDuration, attackFacingDuration));
+
+        BeginSwingHitbox();
+
+        if (lungeOnAttack && playerController != null)
+            playerController.StartLunge(transform.forward, lungeDistance, lungeDuration, stun);
 
         attackRoutine = StartCoroutine(AttackSequence());
     }
@@ -122,13 +158,14 @@ public class PlayerCombat : MonoBehaviour
     {
         isAttacking = true;
 
-        animator.SetTrigger("Attack");
+        if (playerController == null || !playerController.IsDashing)
+            animator.SetTrigger("Attack");
 
         if (attackSound != null)
             audioSource.PlayOneShot(attackSound, attackSoundVolume);
 
         float elapsed = 0f;
-        bool damageApplied = false;
+        bool slashSpawned = false;
 
         while (elapsed < attackDuration)
         {
@@ -140,11 +177,16 @@ public class PlayerCombat : MonoBehaviour
 
             weaponPivot.localRotation = Quaternion.Euler(0f, angle, 0f);
 
-            if (!damageApplied && elapsed >= damageMoment)
+            if (!slashSpawned && elapsed >= slashEffectDelay)
             {
-                ApplyAttackDamage();
-                damageApplied = true;
+                slashSpawned = true;
+
+                if (playerController == null || !playerController.IsDashing)
+                    SpawnSlashEffect();
             }
+
+            if (elapsed >= meleeHitboxStart)
+                ApplyAttackDamage();
 
             yield return null;
         }
@@ -196,7 +238,7 @@ public class PlayerCombat : MonoBehaviour
                 continue;
 
             if (dashHitEnemies.Add(enemyHealth))
-                DealDamage(enemyHealth, dashAttackDamage, transform.forward * dashKillForce);
+                DealDamage(enemyHealth, dashAttackDamage, transform.forward * dashKillForce, hitCollider.bounds.ClosestPoint(center));
         }
     }
 
@@ -205,12 +247,18 @@ public class PlayerCombat : MonoBehaviour
         if (playerController != null && playerController.IsStunned)
             return;
 
-        Collider[] hitColliders = Physics.OverlapSphere(attackPoint.position, attackRadius, enemyLayers, QueryTriggerInteraction.Collide
-        );
+        Physics.SyncTransforms();
 
+        GetSwingHitbox(out Vector3 center, out Vector3 halfExtents, out Quaternion rotation);
 
-        HashSet<Health> damagedEnemies = new HashSet<Health>();
+        DamageSwingColliders(Physics.OverlapBox(center, halfExtents, rotation, enemyLayers, QueryTriggerInteraction.Collide), center);
 
+        if (attackPoint != null)
+            DamageSwingColliders(Physics.OverlapSphere(attackPoint.position, attackRadius, enemyLayers, QueryTriggerInteraction.Collide), attackPoint.position);
+    }
+
+    private void DamageSwingColliders(Collider[] hitColliders, Vector3 origin)
+    {
         foreach (Collider hitCollider in hitColliders)
         {
             Health enemyHealth = hitCollider.GetComponentInParent<Health>();
@@ -218,9 +266,36 @@ public class PlayerCombat : MonoBehaviour
             if (enemyHealth == null)
                 continue;
 
-            if (damagedEnemies.Add(enemyHealth))
-                DealDamage(enemyHealth, attackDamage, MeleeDirection(enemyHealth.transform) * meleeKillForce);
+            if (swingHitEnemies.Add(enemyHealth))
+                DealDamage(enemyHealth, attackDamage, MeleeDirection(enemyHealth.transform) * meleeKillForce, hitCollider.bounds.ClosestPoint(origin));
         }
+    }
+
+    private void BeginSwingHitbox()
+    {
+        swingHitEnemies.Clear();
+        swingOrigin = transform.position;
+
+        Vector3 forward = transform.forward;
+        forward.y = 0f;
+        swingForward = forward.sqrMagnitude > 0.01f ? forward.normalized : Vector3.forward;
+    }
+
+    private void GetSwingHitbox(out Vector3 center, out Vector3 halfExtents, out Quaternion rotation)
+    {
+        float travelled = Mathf.Max(0f, Vector3.Dot(transform.position - swingOrigin, swingForward));
+        float length = meleeHitboxBack + travelled + meleeHitboxReach;
+
+        Vector3 lateral = transform.position - swingOrigin;
+        lateral -= swingForward * Vector3.Dot(lateral, swingForward);
+        lateral.y = 0f;
+
+        Vector3 start = swingOrigin + lateral - swingForward * meleeHitboxBack;
+        start.y = transform.position.y;
+
+        center = start + swingForward * (length * 0.5f);
+        halfExtents = new Vector3(meleeHitboxWidth, meleeHitboxHeight, length) * 0.5f;
+        rotation = Quaternion.LookRotation(swingForward);
     }
 
     private Vector3 MeleeDirection(Transform enemy)
@@ -233,10 +308,12 @@ public class PlayerCombat : MonoBehaviour
             : transform.forward;
     }
 
-    private void DealDamage(Health enemyHealth, int damage, Vector3 knockback)
+    private void DealDamage(Health enemyHealth, int damage, Vector3 knockback, Vector3 hitPoint)
     {
         if (enemyHealth.IsDead)
             return;
+
+        SpawnHitEffect(hitPoint);
 
         int dealt = Mathf.Min(damage, enemyHealth.CurrentHealth);
         enemyHealth.TakeDamage(damage, knockback);
@@ -245,11 +322,38 @@ public class PlayerCombat : MonoBehaviour
             supercharge.AddCharge(dealt);
     }
 
+    private void SpawnSlashEffect()
+    {
+        if (slashEffect == null)
+            return;
+
+        GameObject effect = Instantiate(slashEffect, transform);
+        effect.transform.localPosition = slashEffectOffset;
+        effect.transform.localRotation = Quaternion.Euler(slashEffectRotation);
+        effect.transform.localScale = Vector3.one * slashEffectScale;
+        Destroy(effect, effectLifetime);
+    }
+
+    private void SpawnHitEffect(Vector3 hitPoint)
+    {
+        if (hitEffect == null)
+            return;
+
+        GameObject effect = Instantiate(hitEffect, hitPoint, Quaternion.identity);
+        effect.transform.localScale = Vector3.one * hitEffectScale;
+        Destroy(effect, effectLifetime);
+    }
+
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
         Gizmos.matrix = Matrix4x4.TRS(transform.position, transform.rotation, Vector3.one);
         Gizmos.DrawWireCube(dashHitboxOffset, dashHitboxSize);
+
+        float previewTravel = lungeOnAttack ? lungeDistance : 0f;
+        float previewLength = meleeHitboxBack + previewTravel + meleeHitboxReach;
+        Gizmos.color = new Color(1f, 0.5f, 0f);
+        Gizmos.DrawWireCube(new Vector3(0f, 0f, previewLength * 0.5f - meleeHitboxBack), new Vector3(meleeHitboxWidth, meleeHitboxHeight, previewLength));
         Gizmos.matrix = Matrix4x4.identity;
 
         if (attackPoint == null)

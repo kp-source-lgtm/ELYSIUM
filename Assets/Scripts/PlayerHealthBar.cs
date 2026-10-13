@@ -18,13 +18,26 @@ public class PlayerHealthBar : MonoBehaviour
 
     private Image fillImage;
     private Text healthLabel;
+    private Canvas canvas;
+    private PlayerController playerController;
 
     private void Awake()
     {
         if (health == null)
             health = GetComponent<Health>();
 
+        if (health != null)
+            playerController = health.GetComponentInParent<PlayerController>();
+
         BuildUserInterface();
+    }
+
+    private void LateUpdate()
+    {
+        bool visible = playerController == null || playerController.InCombat;
+
+        if (canvas.enabled != visible)
+            canvas.enabled = visible;
     }
 
     private void OnEnable()
@@ -77,7 +90,7 @@ public class PlayerHealthBar : MonoBehaviour
         );
         canvasObject.transform.SetParent(transform, false);
 
-        Canvas canvas = canvasObject.GetComponent<Canvas>();
+        canvas = canvasObject.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 100;
 

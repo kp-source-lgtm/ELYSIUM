@@ -27,17 +27,29 @@ public class Health : MonoBehaviour
     public event Action<int, int> HealthChanged;
 
     private PlayerController playerController;
+    private EnemyHitFeedback hitFeedback;
 
     void Start()
     {
         PlayerController playerController = FindFirstObjectByType<PlayerController>();
         playerKillTracker = playerController.GetComponent<PlayerKillTracker>();
+
+        if (GetComponent<PlayerController>() != null && FindAnyObjectByType<PlayerHealthBar>() == null)
+            gameObject.AddComponent<PlayerHealthBar>();
     }
 
     private void Awake()
     {
         currentHealth = maximumHealth;
-        //playerController = GetComponentInParent<PlayerController>();
+        playerController = GetComponentInParent<PlayerController>();
+
+        if (playerController == null)
+        {
+            hitFeedback = GetComponent<EnemyHitFeedback>();
+            if (hitFeedback == null)
+                hitFeedback = gameObject.AddComponent<EnemyHitFeedback>();
+        }
+
         NotifyHealthChanged();
     }
 
@@ -59,6 +71,8 @@ public class Health : MonoBehaviour
 
         if (GetComponent<PlayerController>() != null)
             DamageFeedback.Play();
+        else if (hitFeedback != null)
+            hitFeedback.Play(currentHealth == 0);
 
         Debug.Log(
             $"{gameObject.name} took {damage} damage. " +
@@ -139,7 +153,7 @@ public class Health : MonoBehaviour
     {
         foreach (MonoBehaviour behaviour in GetComponents<MonoBehaviour>())
         {
-            if (behaviour == this)
+            if (behaviour == this || behaviour == hitFeedback)
                 continue;
 
             behaviour.StopAllCoroutines();

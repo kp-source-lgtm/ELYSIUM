@@ -32,6 +32,9 @@ Shader "Custom/HackedEnemy"
         _FlashColor ("Flash Color", Color) = (0.9, 1, 1, 1)
         _FlashStrength ("Flash Strength", Range(0, 1)) = 0.85
         _FlashSpeed ("Flash Speed", Float) = 13
+
+        _HitFlash ("Hit Flash", Range(0, 1)) = 0
+        _HitFlashColor ("Hit Flash Color", Color) = (1, 0.12, 0.1, 1)
     }
 
     SubShader
@@ -143,6 +146,9 @@ Shader "Custom/HackedEnemy"
             float _FlashStrength;
             float _FlashSpeed;
 
+            float _HitFlash;
+            fixed4 _HitFlashColor;
+
             v2f vert(appdata v)
             {
                 v2f o;
@@ -196,6 +202,8 @@ Shader "Custom/HackedEnemy"
                 float flash = step(0.45, flashPattern);
 
                 colour.rgb = lerp(colour.rgb, _FlashColor.rgb, flash * _FlashStrength * _HackAmount);
+
+                colour.rgb = lerp(colour.rgb, _HitFlashColor.rgb, _HitFlash);
 
                 return colour;
             }

@@ -27,6 +27,11 @@ public class PlayerParry : MonoBehaviour
     [SerializeField] private float parryEffectScale2 = 1f;
     [SerializeField] private float parryEffectLifetime = 1.2f;
 
+    [Header("Parry Shield")]
+    [SerializeField] private GameObject parryShieldPrefab;
+    [SerializeField] private float parryShieldScale = 1f;
+    [SerializeField] private float parryShieldWarmup = 0.5f;
+
     [Header("Parry Sound")]
     [SerializeField] private AudioClip parrySound;
     [SerializeField] private float parrySoundVolume = 1f;
@@ -44,6 +49,7 @@ public class PlayerParry : MonoBehaviour
     private FixedCameraFollow cameraFollow;
     private AudioSource audioSource;
     private bool parrySucceeded;
+    private GameObject activeShield;
 
     private void Awake()
     {
@@ -92,6 +98,7 @@ public class PlayerParry : MonoBehaviour
         parryEndTime = Time.time + parryDuration;
         animator.SetTrigger("Parry");
         PlaySound(parrySound, parrySoundVolume);
+        ShowShield();
 
         Color orange = new Color(1f, 0.45f, 0f, 1f);
 
@@ -121,6 +128,7 @@ public class PlayerParry : MonoBehaviour
 
         IsParrying = false;
         nextParryTime = Time.time + (parrySucceeded ? successfulParryCooldown : missedParryCooldown);
+        HideShield();
 
         for (int i = 0; i < bodyRenderers.Length; i++)
         {
@@ -143,6 +151,37 @@ public class PlayerParry : MonoBehaviour
             cameraFollow.PunchZoom(parryZoomAmount, parryZoomDuration);
 
         DamageFeedback.FlashVignette(parryVignetteColor, parryVignetteAlpha, parryVignetteDuration);
+    }
+
+    private void ShowShield()
+    {
+        HideShield();
+
+        if (parryShieldPrefab == null)
+            return;
+
+        activeShield = Instantiate(parryShieldPrefab, transform);
+        activeShield.transform.localPosition = Vector3.zero;
+        activeShield.transform.localRotation = Quaternion.identity;
+        activeShield.transform.localScale = Vector3.one * parryShieldScale;
+
+        if (parryShieldWarmup <= 0f)
+            return;
+
+        foreach (ParticleSystem particles in activeShield.GetComponentsInChildren<ParticleSystem>())
+        {
+            particles.Simulate(parryShieldWarmup, false, true);
+            particles.Play(false);
+        }
+    }
+
+    private void HideShield()
+    {
+        if (activeShield == null)
+            return;
+
+        Destroy(activeShield);
+        activeShield = null;
     }
 
     private void PlaySound(AudioClip clip, float volume)
