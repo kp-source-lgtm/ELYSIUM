@@ -11692,7 +11692,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WakeUpIntro
   animator: {fileID: 477121261}
-  stateName: LayToIdle
+  stateName: Armature|Sitting_Exit
 --- !u!1001 &1737477727
 PrefabInstance:
   m_ObjectHideFlags: 0
