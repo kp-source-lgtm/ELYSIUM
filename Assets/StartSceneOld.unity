@@ -1759,7 +1759,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c75ba5a8638ddc499ec312ee3e9bdb4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  gameSceneName: GameScene
+  gameSceneName: Scenes/StartScene
   discordUrl: https://discord.gg/nd8M4VHPn
 --- !u!4 &1946360019
 Transform:

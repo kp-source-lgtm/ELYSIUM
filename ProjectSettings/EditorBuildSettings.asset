@@ -10,13 +10,13 @@ EditorBuildSettings:
     guid: 00d8c1f740c53a64ca910258bd95c55a
   - enabled: 1
     path: Assets/Scenes/StartScene.unity
-    guid: 06cbe14e58ef1404d920a5b1f51db1ff
-  - enabled: 1
+    guid: 9885df3e569e87946b677fe60cef4eb4
+  - enabled: 0
     path: Assets/StartScene.unity
     guid: 5014fd9479adc2e49bd9c3e33aa3cd3b
-  - enabled: 1
+  - enabled: 0
     path: Assets/GameScene.unity
-    guid: bdf818f8c2228d04291faedd79d74dfa
+    guid: fd47a1be86f5b024898515ceb8a8ae7d
   - enabled: 1
     path: Assets/Scenes/Level1Tutorial/BeginningArea.unity
     guid: 450b770e0e959e84aafdf120c9dc87ee
@@ -26,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level1Tutorial/Area3.unity
     guid: 16469869bfd7a2d48acf64569cd5e150
+  - enabled: 1
+    path: Assets/StartSceneOld.unity
+    guid: 1ad8f92cff48f8346bda381b51329278
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
