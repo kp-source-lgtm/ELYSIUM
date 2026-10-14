@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // Lives on the MenuManager object in the StartScreen scene.
 // Each public method is hooked up to a button's On Click () list in the Inspector.
@@ -9,7 +10,7 @@ public class MainMenu : MonoBehaviour
 
     public void PlayGame()
     {
-        SceneFader.FadeToScene(gameSceneName);
+        SceneManager.LoadScene(gameSceneName, LoadSceneMode.Single);
     }
 
     public void QuitGame()
