@@ -13826,17 +13826,17 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 0
-  m_Color: {r: 0.92, g: 0.96, b: 1, a: 1}
-  m_Intensity: 5
+  m_Color: {r: 1, g: 0.8, b: 0.58, a: 1}
+  m_Intensity: 2.8
   m_Range: 12
-  m_SpotAngle: 72
-  m_InnerSpotAngle: 54
+  m_SpotAngle: 95
+  m_InnerSpotAngle: 30
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 1
+    m_Strength: 0.82
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
@@ -13923,17 +13923,17 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 0
-  m_Color: {r: 0.92, g: 0.96, b: 1, a: 1}
-  m_Intensity: 5
+  m_Color: {r: 1, g: 0.8, b: 0.58, a: 1}
+  m_Intensity: 2.8
   m_Range: 12
-  m_SpotAngle: 72
-  m_InnerSpotAngle: 54
+  m_SpotAngle: 95
+  m_InnerSpotAngle: 30
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 1
+    m_Strength: 0.82
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
@@ -14020,17 +14020,17 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 0
-  m_Color: {r: 0.92, g: 0.96, b: 1, a: 1}
-  m_Intensity: 5
+  m_Color: {r: 1, g: 0.8, b: 0.58, a: 1}
+  m_Intensity: 2.8
   m_Range: 12
-  m_SpotAngle: 72
-  m_InnerSpotAngle: 54
+  m_SpotAngle: 95
+  m_InnerSpotAngle: 30
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 1
+    m_Strength: 0.82
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
@@ -19353,17 +19353,17 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 0
-  m_Color: {r: 0.92, g: 0.96, b: 1, a: 1}
-  m_Intensity: 5
+  m_Color: {r: 1, g: 0.8, b: 0.58, a: 1}
+  m_Intensity: 2.8
   m_Range: 12
-  m_SpotAngle: 72
-  m_InnerSpotAngle: 54
+  m_SpotAngle: 95
+  m_InnerSpotAngle: 30
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 1
+    m_Strength: 0.82
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
@@ -19450,17 +19450,17 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 0
-  m_Color: {r: 0.92, g: 0.96, b: 1, a: 1}
-  m_Intensity: 5
+  m_Color: {r: 1, g: 0.8, b: 0.58, a: 1}
+  m_Intensity: 2.8
   m_Range: 12
-  m_SpotAngle: 72
-  m_InnerSpotAngle: 54
+  m_SpotAngle: 95
+  m_InnerSpotAngle: 30
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 1
+    m_Strength: 0.82
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
@@ -19547,17 +19547,17 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 0
-  m_Color: {r: 0.92, g: 0.96, b: 1, a: 1}
-  m_Intensity: 5
+  m_Color: {r: 1, g: 0.8, b: 0.58, a: 1}
+  m_Intensity: 2.8
   m_Range: 12
-  m_SpotAngle: 72
-  m_InnerSpotAngle: 54
+  m_SpotAngle: 95
+  m_InnerSpotAngle: 30
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 1
+    m_Strength: 0.82
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
