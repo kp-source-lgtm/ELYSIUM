@@ -34,7 +34,8 @@ public class SuperchargeBar : MonoBehaviour
 
     private void LateUpdate()
     {
-        bool visible = playerController == null || playerController.InCombat;
+        bool visible = (playerController == null || playerController.InCombat)
+            && (supercharge == null || supercharge.SuperchargeUnlocked);
 
         if (canvas.enabled != visible)
             canvas.enabled = visible;

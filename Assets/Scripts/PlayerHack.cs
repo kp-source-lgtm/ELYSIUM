@@ -14,6 +14,10 @@ public class PlayerHack : MonoBehaviour
     private bool isSelecting;
     private HackableEnemy hoveredEnemy;
 
+    public bool HackUnlocked { get; set; } = true;
+
+    public event System.Action EnemyHacked;
+
     private void Awake()
     {
         playerInput = GetComponent<PlayerInput>();
@@ -55,27 +59,31 @@ public class PlayerHack : MonoBehaviour
         if (playerController != null && !playerController.InCombat)
             return;
 
-        // Q enters or leaves hack selection mode
-        if (hackAction.WasPressedThisFrame())
-        {
-
-            if (isSelecting)
-                ExitSelectionMode();
-            else
-                EnterSelectionMode();
-        }
-
-        if (!isSelecting)
+        if (!HackUnlocked)
             return;
 
-        CheckHoveredEnemy();
+        if (isSelecting)
+            CheckHoveredEnemy();
 
-        // left click confirms the selected enemy
-        if (Mouse.current.leftButton.wasPressedThisFrame &&
-            hoveredEnemy != null)
+        if (!hackAction.WasPressedThisFrame())
+            return;
+
+        // first Q enters selection mode
+        if (!isSelecting)
         {
-            hoveredEnemy.Hack();
-            ExitSelectionMode();
+            EnterSelectionMode();
+            CheckHoveredEnemy();
+            return;
+        }
+
+        // second Q hacks the hovered enemy, or cancels if nothing is hovered
+        HackableEnemy target = hoveredEnemy;
+        ExitSelectionMode();
+
+        if (target != null)
+        {
+            target.Hack();
+            EnemyHacked?.Invoke();
         }
     }
 

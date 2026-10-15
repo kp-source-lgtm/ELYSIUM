@@ -14,6 +14,9 @@ public class PlayerParry : MonoBehaviour
     private float parryEndTime;
 
     public bool IsParrying { get; private set; }
+    public bool ParryUnlocked { get; set; } = true;
+
+    public event System.Action ParrySucceeded;
     [SerializeField] private float missedParryCooldown = 3f;
     [SerializeField] private float successfulParryCooldown = 0.5f;
     [SerializeField] private Animator animator;
@@ -87,7 +90,7 @@ public class PlayerParry : MonoBehaviour
         if (playerController != null && !playerController.InCombat)
             return;
 
-        if (!IsParrying && Time.time >= nextParryTime && parryAction.WasPressedThisFrame())
+        if (ParryUnlocked && !IsParrying && Time.time >= nextParryTime && parryAction.WasPressedThisFrame())
             BeginParry();
     }
 
@@ -143,6 +146,7 @@ public class PlayerParry : MonoBehaviour
             return;
 
         parrySucceeded = true;
+        ParrySucceeded?.Invoke();
         PlaySound(parryHitSound, parryHitSoundVolume);
         SpawnParryEffect(parryEffectPrefab, parryEffectScale, hitPoint);
         SpawnParryEffect(parryEffectPrefab2, parryEffectScale2, hitPoint);

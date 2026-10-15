@@ -19932,7 +19932,7 @@ GameObject:
   - component: {fileID: 500000003}
   - component: {fileID: 500000004}
   - component: {fileID: 500000005}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25824,10 +25824,109 @@ MonoBehaviour:
   objectiveMarkers:
   - {fileID: 941000300}
   pickupRadius: 2.5
-  waves:
-  - {fileID: 930000200}
-  - {fileID: 930000300}
-  delayBetweenWaves: 1.5
+  steps:
+  - title: Attack
+    key: Left Click
+    instruction: Strike the dormant machines until they fall.
+    unlocks: 1
+    fillSupercharge: 0
+    goal: 0
+    goalCount: 1
+    group: {fileID: 0}
+    spawns:
+    - prefab: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
+      position: {x: -2.5, y: 1, z: 8}
+      dormant: 1
+    - prefab: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
+      position: {x: 4, y: 1, z: 8}
+      dormant: 1
+  - title: Dodge
+    key: Space
+    instruction: Dodge in any direction. Nothing can hurt you mid-dodge.
+    unlocks: 2
+    fillSupercharge: 0
+    goal: 1
+    goalCount: 3
+    group: {fileID: 0}
+    spawns: []
+  - title: Read the attack
+    key: Space
+    instruction: When a machine flares red, dodge through its lunge. Then cut it down.
+    unlocks: 0
+    fillSupercharge: 0
+    goal: 0
+    goalCount: 1
+    group: {fileID: 0}
+    spawns:
+    - prefab: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
+      position: {x: 1, y: 1, z: 12}
+      dormant: 0
+  - title: Parry
+    key: Right Click
+    instruction: Raise your guard just before a shot lands to deflect it. A missed parry leaves you open.
+    unlocks: 4
+    fillSupercharge: 0
+    goal: 3
+    goalCount: 2
+    protectEnemiesUntilGoal: 1
+    endWhenGoalMet: 1
+    group: {fileID: 0}
+    spawns:
+    - prefab: {fileID: 3259778929262393633, guid: 7e17474f329d30b43951fabe640b41b1, type: 3}
+      position: {x: 1, y: 1, z: 14}
+      dormant: 0
+  - title: Hack
+    key: Q then Q
+    instruction: You are pinned in place. Press Q to target, hover the controller, then press Q again to hack it before its field lands.
+    unlocks: 8
+    fillSupercharge: 0
+    rootPlayer: 1
+    goal: 4
+    goalCount: 1
+    protectEnemiesUntilGoal: 1
+    endWhenGoalMet: 1
+    group: {fileID: 0}
+    spawns:
+    - prefab: {fileID: 3158844051838964877, guid: 3efbb10f2f15a0ce01fe10071f08ea78, type: 3}
+      position: {x: 1, y: 1, z: 12}
+      dormant: 0
+  - title: Supercharge
+    key: Left Shift
+    instruction: Your core is charged. Line them up and fire. Dealing damage recharges it.
+    unlocks: 16
+    fillSupercharge: 1
+    goal: 5
+    goalCount: 1
+    group: {fileID: 0}
+    spawns:
+    - prefab: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
+      position: {x: 0.9, y: 1, z: 9}
+      dormant: 1
+    - prefab: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
+      position: {x: 0.9, y: 1, z: 12}
+      dormant: 1
+    - prefab: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
+      position: {x: 0.9, y: 1, z: 15}
+      dormant: 1
+  - title: Final test
+    key: 
+    instruction: Use everything you have learned. Destroy every machine.
+    unlocks: 0
+    fillSupercharge: 0
+    goal: 0
+    goalCount: 1
+    group: {fileID: 930000200}
+    spawns: []
+  - title: Final test
+    key: 
+    instruction: Use everything you have learned. Destroy every machine.
+    unlocks: 0
+    fillSupercharge: 0
+    goal: 0
+    goalCount: 1
+    group: {fileID: 930000300}
+    spawns: []
+  delayBetweenSteps: 1.5
   treesToBurn:
   - {fileID: 803847766}
   - {fileID: 357135841}

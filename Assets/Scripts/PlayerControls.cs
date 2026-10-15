@@ -32,6 +32,7 @@ public class PlayerController : MonoBehaviour
     private InputAction moveAction;
     private InputAction aimAction;
     private InputAction dodgeAction;
+    private InputAction sprintAction;
 
     private Vector3 movementDirection;
     private Vector3 lastMovementDirection = Vector3.forward;
@@ -48,11 +49,17 @@ public class PlayerController : MonoBehaviour
     private float facingLockEndTime;
 
     public bool InCombat { get; set; } = true;
+    public bool DodgeUnlocked { get; set; } = true;
+    // When false the player is rooted: no walking, dodging or attack lunges.
+    public bool MovementUnlocked { get; set; } = true;
+    // Outside combat the player walks unless sprint is held.
+    public bool IsRunning => InCombat || (sprintAction != null && sprintAction.IsPressed());
     public bool IsDashing => isDashing;
     public bool IsStunned => Time.time < stunEndTime;
     public bool IsMovementLocked => Time.time < movementLockEndTime;
 
     public event Action Stunned;
+    public event Action Dashed;
 
     private LayerMask DashExcludedLayers;
     private int enemyLayerMask;
@@ -69,6 +76,8 @@ public class PlayerController : MonoBehaviour
         aimAction = playerInput.actions.FindAction("Aim",throwIfNotFound: true);
 
         dodgeAction = playerInput.actions.FindAction("Dodge",throwIfNotFound: true);
+
+        sprintAction = playerInput.actions.FindAction("Sprint");
 
         if (mainCamera == null)
             mainCamera = Camera.main;
@@ -87,7 +96,7 @@ public class PlayerController : MonoBehaviour
 
         ReadMovementInput();
 
-        if (InCombat && dodgeAction.WasPressedThisFrame())
+        if (InCombat && DodgeUnlocked && MovementUnlocked && dodgeAction.WasPressedThisFrame())
             TryStartDash();
 
         if (isDashing)
@@ -116,7 +125,7 @@ public class PlayerController : MonoBehaviour
 
     private void ReadMovementInput()
     {
-        Vector2 input = moveAction.ReadValue<Vector2>();
+        Vector2 input = MovementUnlocked ? moveAction.ReadValue<Vector2>() : Vector2.zero;
 
         movementDirection = new Vector3(input.x, 0f,input. y);
 
@@ -130,7 +139,7 @@ public class PlayerController : MonoBehaviour
     {
         UpdateGravity();
 
-        Vector3 velocity = movementDirection * (InCombat ? moveSpeed : walkSpeed) + Vector3.up * verticalVelocity;
+        Vector3 velocity = movementDirection * (IsRunning ? moveSpeed : walkSpeed) + Vector3.up * verticalVelocity;
 
         characterController.Move(velocity * Time.deltaTime);
     }
@@ -166,6 +175,7 @@ public class PlayerController : MonoBehaviour
 
         verticalVelocity = -2f;
 
+        Dashed?.Invoke();
     }
 
     private void UpdateDash()
@@ -247,7 +257,7 @@ public class PlayerController : MonoBehaviour
     {
         direction.y = 0f;
 
-        if (isDashing || direction.sqrMagnitude < 0.01f || duration <= 0f)
+        if (isDashing || !MovementUnlocked || direction.sqrMagnitude < 0.01f || duration <= 0f)
             return;
 
         lungeVelocity = direction.normalized * (distance / duration);

@@ -19,6 +19,8 @@ public class Health : MonoBehaviour
     public int CurrentHealth => currentHealth;
     public int MaximumHealth => maximumHealth;
     public bool IsDead => isDead;
+    // When false, damage stops at 1 health so the object keeps taking hits without dying.
+    public bool CanDie { get; set; } = true;
     public float NormalizedHealth =>
         maximumHealth > 0
             ? (float)currentHealth / maximumHealth
@@ -66,7 +68,7 @@ public class Health : MonoBehaviour
         if (isDead || damage <= 0)
             return;
 
-        currentHealth = Mathf.Max(currentHealth - damage, 0);
+        currentHealth = Mathf.Max(currentHealth - damage, CanDie ? 0 : 1);
         NotifyHealthChanged();
 
         if (GetComponent<PlayerController>() != null)

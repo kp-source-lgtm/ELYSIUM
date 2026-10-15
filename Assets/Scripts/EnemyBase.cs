@@ -116,9 +116,17 @@ public abstract class EnemyBase : MonoBehaviour
         }
     }
 
+    private bool ignoreAreaProgress;
+
+    // Lets an enemy spawned mid-encounter wake up regardless of the kill tracker's area and wave.
+    public void IgnoreAreaProgress()
+    {
+        ignoreAreaProgress = true;
+    }
+
     private bool IsActiveAreaReached()
     {
-        if (playerKillTracker == null)
+        if (ignoreAreaProgress || playerKillTracker == null)
             return true;
 
         return playerKillTracker.getCurrArea() >= activeArea && playerKillTracker.getCurrWave() >= activeWave;

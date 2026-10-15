@@ -34,7 +34,10 @@ public class Supercharge : MonoBehaviour
             ? Mathf.Clamp01(currentCharge / damageToCharge)
             : 0f;
 
+    public bool SuperchargeUnlocked { get; set; } = true;
+
     public event Action<float, float> ChargeChanged;
+    public event Action Fired;
 
     private void Awake()
     {
@@ -66,7 +69,7 @@ public class Supercharge : MonoBehaviour
         if (playerController != null && !playerController.InCombat)
             return;
 
-        if (WasSuperPressed())
+        if (SuperchargeUnlocked && WasSuperPressed())
             TryFire();
     }
 
@@ -96,6 +99,7 @@ public class Supercharge : MonoBehaviour
         FireLaser();
         currentCharge = 0f;
         NotifyChargeChanged();
+        Fired?.Invoke();
     }
 
     public void GetAim(out Vector3 origin, out Vector3 direction)
