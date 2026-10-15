@@ -12,6 +12,11 @@ public class EnemyHitFeedback : MonoBehaviour
     [SerializeField] private float shakeDistance = 0.08f;
     [SerializeField] private float shakeDuration = 0.15f;
 
+    [Header("Melee Shake")]
+    [SerializeField] private float meleeShakeDistance = 0.22f;
+    [SerializeField] private float meleeShakeDuration = 0.3f;
+    [SerializeField] private float meleeShakeFrequency = 22f;
+
     private static readonly int HitFlashId = Shader.PropertyToID("_HitFlash");
     private static readonly int HitFlashColorId = Shader.PropertyToID("_HitFlashColor");
     private static readonly int ColorId = Shader.PropertyToID("_Color");
@@ -21,7 +26,11 @@ public class EnemyHitFeedback : MonoBehaviour
     private MaterialPropertyBlock propertyBlock;
 
     private Transform shakeTarget;
-    private Vector3 shakeBasePosition;
+    private Vector3 shakeOffset;
+    private Vector3 shakeAppliedPosition;
+    private Vector3 shakeDirection;
+    private float activeShakeDistance;
+    private float activeShakeDuration;
     private bool isShaking;
 
     private float flashTimer;
@@ -51,14 +60,26 @@ public class EnemyHitFeedback : MonoBehaviour
             return;
         }
 
-        if (shakeTarget != null)
-        {
-            if (!isShaking)
-                shakeBasePosition = shakeTarget.localPosition;
+        if (!isShaking || shakeDirection == Vector3.zero)
+            StartShake(Vector3.zero, shakeDistance, shakeDuration);
+    }
 
-            isShaking = true;
-            shakeTimer = shakeDuration;
-        }
+    public void PlayMeleeShake(Vector3 direction)
+    {
+        direction.y = 0f;
+        StartShake(direction.normalized, meleeShakeDistance, meleeShakeDuration);
+    }
+
+    private void StartShake(Vector3 direction, float distance, float duration)
+    {
+        if (shakeTarget == null || duration <= 0f)
+            return;
+
+        isShaking = true;
+        shakeDirection = direction;
+        activeShakeDistance = distance;
+        activeShakeDuration = duration;
+        shakeTimer = duration;
     }
 
     private void LateUpdate()
@@ -79,11 +100,15 @@ public class EnemyHitFeedback : MonoBehaviour
             }
             else
             {
-                Vector2 jitter = Random.insideUnitCircle * shakeDistance * (shakeTimer / shakeDuration);
+                float falloff = shakeTimer / activeShakeDuration;
+                float elapsed = activeShakeDuration - shakeTimer;
+                float jitterScale = shakeDirection == Vector3.zero ? 1f : 0.35f;
+                Vector2 jitter = Random.insideUnitCircle * jitterScale;
                 Vector3 worldOffset = new Vector3(jitter.x, 0f, jitter.y);
+                worldOffset += shakeDirection * Mathf.Cos(elapsed * meleeShakeFrequency * Mathf.PI * 2f);
+                worldOffset *= activeShakeDistance * falloff;
                 Transform parent = shakeTarget.parent;
-                Vector3 localOffset = parent != null ? parent.InverseTransformVector(worldOffset) : worldOffset;
-                shakeTarget.localPosition = shakeBasePosition + localOffset;
+                ApplyShakeOffset(parent != null ? parent.InverseTransformVector(worldOffset) : worldOffset);
             }
         }
     }
@@ -98,10 +123,23 @@ public class EnemyHitFeedback : MonoBehaviour
     private void StopShake()
     {
         if (isShaking && shakeTarget != null)
-            shakeTarget.localPosition = shakeBasePosition;
+            ApplyShakeOffset(Vector3.zero);
 
         isShaking = false;
         shakeTimer = 0f;
+        shakeDirection = Vector3.zero;
+    }
+
+    private void ApplyShakeOffset(Vector3 offset)
+    {
+        Vector3 basePosition = shakeTarget.localPosition;
+
+        if (basePosition == shakeAppliedPosition)
+            basePosition -= shakeOffset;
+
+        shakeOffset = offset;
+        shakeTarget.localPosition = basePosition + offset;
+        shakeAppliedPosition = shakeTarget.localPosition;
     }
 
     private void SetFlash(float amount)

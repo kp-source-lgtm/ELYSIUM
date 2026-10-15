@@ -23,6 +23,8 @@ public class SuperLaser : MonoBehaviour
     [SerializeField] private float chargeZoom = 0.12f;
     [SerializeField] private float fireShakeDuration = 0.3f;
     [SerializeField] private float fireShakeStrength = 0.35f;
+    [SerializeField] private float fireKickZoom = -0.1f;
+    [SerializeField] private float fireKickDuration = 0.35f;
 
     [Header("Damage")]
     [SerializeField] private int damage = 200;
@@ -100,7 +102,11 @@ public class SuperLaser : MonoBehaviour
         {
             cameraFollow.SetZoom(0f);
             cameraFollow.Shake(fireShakeDuration, fireShakeStrength);
+            cameraFollow.PunchZoom(fireKickZoom, fireKickDuration);
         }
+
+        if (source != null)
+            source.OnLaserFired(beamDirection);
 
         if (beamMaterial != null)
         {

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerController))]
@@ -20,8 +21,24 @@ public class DashAfterimageSpawner : MonoBehaviour
     [SerializeField] private Vector3 sparkOffset = Vector3.zero;
     [SerializeField] private float sparkLifetime = 0.6f;
     [SerializeField] private float sparkFadeTime = 1f;
+    [SerializeField] private int sparkEveryAfterimages = 1;
+
+    [Header("Lightning Blur")]
+    [SerializeField] private bool hideBodyWhileDashing = true;
+    [SerializeField] private GameObject slashEffect;
+    [SerializeField] private float slashInterval = 0.03f;
+    [SerializeField] private float slashScale = 0.55f;
+    [SerializeField] private Vector3 slashOffset = Vector3.zero;
+    [SerializeField] private float slashMaxTilt = 70f;
+    [SerializeField] private float slashLifetime = 0.5f;
 
     private const float MinimumSparkLifetime = 0.6f;
+
+    private readonly List<Renderer> bodyRenderers = new List<Renderer>();
+    private readonly List<Renderer> hiddenRenderers = new List<Renderer>();
+    private Animator[] bodyAnimators;
+    private AnimatorCullingMode[] savedCullingModes;
+    private float nextSlashTime;
 
     private bool wasDashing;
     private int spawnedDuringCurrentDash;
@@ -31,6 +48,21 @@ public class DashAfterimageSpawner : MonoBehaviour
     {
         if (playerController == null)
             playerController = GetComponent<PlayerController>();
+
+        foreach (Renderer bodyRenderer in GetComponentsInChildren<Renderer>(true))
+        {
+            if (bodyRenderer is MeshRenderer || bodyRenderer is SkinnedMeshRenderer)
+                bodyRenderers.Add(bodyRenderer);
+        }
+
+        bodyAnimators = GetComponentsInChildren<Animator>(true);
+        savedCullingModes = new AnimatorCullingMode[bodyAnimators.Length];
+    }
+
+    private void OnDisable()
+    {
+        ShowBody();
+        wasDashing = false;
     }
 
     private void Update()
@@ -39,9 +71,14 @@ public class DashAfterimageSpawner : MonoBehaviour
 
         if (isDashing && !wasDashing)
             BeginAfterimageSequence();
+        else if (!isDashing && wasDashing)
+            ShowBody();
 
         if (isDashing)
+        {
             TrySpawnAfterimage();
+            TrySpawnSlash();
+        }
 
         wasDashing = isDashing;
     }
@@ -50,6 +87,76 @@ public class DashAfterimageSpawner : MonoBehaviour
     {
         spawnedDuringCurrentDash = 0;
         nextSpawnTime = Time.time;
+        nextSlashTime = Time.time;
+
+        if (hideBodyWhileDashing)
+            HideBody();
+    }
+
+    private void HideBody()
+    {
+        hiddenRenderers.Clear();
+
+        for (int i = 0; i < bodyAnimators.Length; i++)
+        {
+            if (bodyAnimators[i] == null)
+                continue;
+
+            savedCullingModes[i] = bodyAnimators[i].cullingMode;
+            bodyAnimators[i].cullingMode = AnimatorCullingMode.AlwaysAnimate;
+        }
+
+        foreach (Renderer bodyRenderer in bodyRenderers)
+        {
+            if (bodyRenderer == null || !bodyRenderer.enabled)
+                continue;
+
+            bodyRenderer.enabled = false;
+            hiddenRenderers.Add(bodyRenderer);
+        }
+    }
+
+    private void ShowBody()
+    {
+        if (hiddenRenderers.Count == 0)
+            return;
+
+        for (int i = 0; i < bodyAnimators.Length; i++)
+        {
+            if (bodyAnimators[i] != null)
+                bodyAnimators[i].cullingMode = savedCullingModes[i];
+        }
+
+        foreach (Renderer bodyRenderer in hiddenRenderers)
+        {
+            if (bodyRenderer != null)
+                bodyRenderer.enabled = true;
+        }
+
+        hiddenRenderers.Clear();
+    }
+
+    private void TrySpawnSlash()
+    {
+        if (slashEffect == null || Time.time < nextSlashTime)
+            return;
+
+        nextSlashTime = Time.time + Mathf.Max(slashInterval, 0.01f);
+
+        Vector3 position = transform.position + transform.rotation * slashOffset;
+        Quaternion rotation = Quaternion.Euler(Random.Range(-slashMaxTilt, slashMaxTilt), Random.Range(0f, 360f), Random.Range(-slashMaxTilt, slashMaxTilt));
+
+        GameObject slash = Instantiate(slashEffect, position, rotation);
+        slash.transform.localScale = Vector3.one * slashScale;
+
+        foreach (ParticleSystem system in slash.GetComponentsInChildren<ParticleSystem>(true))
+        {
+            ParticleSystem.MainModule main = system.main;
+            main.loop = false;
+            main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+        }
+
+        Destroy(slash, slashLifetime);
     }
 
     private void TrySpawnAfterimage()
@@ -61,7 +168,9 @@ public class DashAfterimageSpawner : MonoBehaviour
             return;
 
         SpawnAfterimage();
-        SpawnSpark();
+
+        if (spawnedDuringCurrentDash % Mathf.Max(sparkEveryAfterimages, 1) == 0)
+            SpawnSpark();
 
         spawnedDuringCurrentDash++;
         nextSpawnTime += spawnInterval;

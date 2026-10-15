@@ -14,6 +14,12 @@ public class Supercharge : MonoBehaviour
     [SerializeField] private float muzzleForwardOffset = 1.15f;
     [SerializeField] private float muzzleHeight = 0.2f;
 
+    [Header("Recoil")]
+    [SerializeField] private Animator animator;
+    [SerializeField] private float recoilDistance = 1.6f;
+    [SerializeField] private float recoilDuration = 0.18f;
+    [SerializeField] private float recoilRecovery = 0.6f;
+
     private PlayerInput playerInput;
     private InputAction superchargeAction;
     private Health ownerHealth;
@@ -38,6 +44,9 @@ public class Supercharge : MonoBehaviour
 
         ownerHealth = GetComponent<Health>();
         playerController = GetComponent<PlayerController>();
+
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
 
         if (muzzle == null)
             CreateMuzzle();
@@ -122,7 +131,22 @@ public class Supercharge : MonoBehaviour
             playerController.FaceAim(laser.TotalDuration);
         }
 
+        if (animator != null)
+        {
+            animator.ResetTrigger("CannonFire");
+            animator.SetTrigger("CannonCharge");
+        }
+
         laser.Initialize(this, ownerHealth);
+    }
+
+    public void OnLaserFired(Vector3 direction)
+    {
+        if (animator != null)
+            animator.SetTrigger("CannonFire");
+
+        if (playerController != null)
+            playerController.StartLunge(-direction, recoilDistance, recoilDuration, recoilRecovery);
     }
 
     private void CreateMuzzle()

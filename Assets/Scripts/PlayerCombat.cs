@@ -49,6 +49,11 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private GameObject hitEffect;
     [SerializeField] private float hitEffectScale = 0.6f;
     [SerializeField] private float effectLifetime = 1f;
+    [SerializeField] private GameObject sparkEffect;
+    [SerializeField] private float sparkEffectScale = 0.6f;
+    [SerializeField] private float sparkConeAngle = 30f;
+    [SerializeField] private float sparkUpwardTilt = 0.25f;
+    [SerializeField] private float sparkLifetime = 1.5f;
 
     [Header("Sound")]
     [SerializeField] private AudioClip attackSound;
@@ -237,8 +242,9 @@ public class PlayerCombat : MonoBehaviour
             if (enemyHealth == null)
                 continue;
 
-            if (dashHitEnemies.Add(enemyHealth))
-                DealDamage(enemyHealth, dashAttackDamage, transform.forward * dashKillForce, hitCollider.bounds.ClosestPoint(center));
+            if (dashHitEnemies.Add(enemyHealth) &&
+                DealDamage(enemyHealth, dashAttackDamage, transform.forward * dashKillForce, hitCollider.bounds.ClosestPoint(center)))
+                PlayMeleeImpact(enemyHealth, SparkPoint(hitCollider), MeleeDirection(enemyHealth.transform));
         }
     }
 
@@ -266,8 +272,14 @@ public class PlayerCombat : MonoBehaviour
             if (enemyHealth == null)
                 continue;
 
-            if (swingHitEnemies.Add(enemyHealth))
-                DealDamage(enemyHealth, attackDamage, MeleeDirection(enemyHealth.transform) * meleeKillForce, hitCollider.bounds.ClosestPoint(origin));
+            if (!swingHitEnemies.Add(enemyHealth))
+                continue;
+
+            Vector3 direction = MeleeDirection(enemyHealth.transform);
+            Vector3 hitPoint = hitCollider.bounds.ClosestPoint(origin);
+
+            if (DealDamage(enemyHealth, attackDamage, direction * meleeKillForce, hitPoint))
+                PlayMeleeImpact(enemyHealth, SparkPoint(hitCollider), direction);
         }
     }
 
@@ -308,10 +320,10 @@ public class PlayerCombat : MonoBehaviour
             : transform.forward;
     }
 
-    private void DealDamage(Health enemyHealth, int damage, Vector3 knockback, Vector3 hitPoint)
+    private bool DealDamage(Health enemyHealth, int damage, Vector3 knockback, Vector3 hitPoint)
     {
         if (enemyHealth.IsDead)
-            return;
+            return false;
 
         SpawnHitEffect(hitPoint);
 
@@ -320,6 +332,52 @@ public class PlayerCombat : MonoBehaviour
 
         if (supercharge != null)
             supercharge.AddCharge(dealt);
+
+        return true;
+    }
+
+    private void PlayMeleeImpact(Health enemyHealth, Vector3 hitPoint, Vector3 direction)
+    {
+        SpawnSparks(hitPoint, direction);
+
+        if (!enemyHealth.IsDead && enemyHealth.TryGetComponent(out EnemyHitFeedback feedback))
+            feedback.PlayMeleeShake(direction);
+    }
+
+    private Vector3 SparkPoint(Collider hitCollider)
+    {
+        Bounds bounds = hitCollider.bounds;
+        Vector3 point = bounds.ClosestPoint(transform.position);
+        point.y = bounds.center.y;
+        return point;
+    }
+
+    private void SpawnSparks(Vector3 hitPoint, Vector3 direction)
+    {
+        if (sparkEffect == null)
+            return;
+
+        Vector3 aim = direction + Vector3.up * sparkUpwardTilt;
+        GameObject sparks = Instantiate(sparkEffect, hitPoint, Quaternion.LookRotation(aim));
+        sparks.transform.localScale = Vector3.one * sparkEffectScale;
+
+        foreach (ParticleSystem system in sparks.GetComponentsInChildren<ParticleSystem>())
+        {
+            system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+            ParticleSystem.MainModule main = system.main;
+            main.loop = false;
+
+            ParticleSystem.ShapeModule shape = system.shape;
+            shape.shapeType = ParticleSystemShapeType.Cone;
+            shape.angle = sparkConeAngle;
+            shape.radius = 0.05f;
+            shape.rotation = Vector3.zero;
+
+            system.Play(true);
+        }
+
+        Destroy(sparks, sparkLifetime);
     }
 
     private void SpawnSlashEffect()
