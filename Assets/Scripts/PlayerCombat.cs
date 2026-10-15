@@ -77,6 +77,8 @@ public class PlayerCombat : MonoBehaviour
     private float lastAttackPressTime = float.NegativeInfinity;
     private bool isDashAttacking;
 
+    public bool AttackUnlocked { get; set; } = true;
+
     private void Awake()
     {
         playerInput = GetComponent<PlayerInput>();
@@ -113,7 +115,7 @@ public class PlayerCombat : MonoBehaviour
 
         bool isDashing = playerController != null && playerController.IsDashing;
 
-        if (attackAction.WasPressedThisFrame())
+        if (AttackUnlocked && attackAction.WasPressedThisFrame())
         {
             lastAttackPressTime = Time.time;
             TryAttack();

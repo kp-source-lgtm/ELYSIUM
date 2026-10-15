@@ -21,6 +21,7 @@ public class PlayerAnimation : MonoBehaviour
         bool isMoving = velocity.sqrMagnitude > 0.01f;
 
         animator.SetBool("IsMoving", isMoving);
-        animator.SetBool("InCombat", playerController == null || playerController.InCombat);
+        // The animator's InCombat flag only picks the run cycle over the walk cycle.
+        animator.SetBool("InCombat", playerController == null || playerController.IsRunning);
     }
 }

@@ -56,7 +56,7 @@ MonoBehaviour:
   chargeZoom: 0.24
   fireShakeDuration: 0.3
   fireShakeStrength: 0.7
-  damage: 100
+  damage: 200
   killForce: 25
   hitRadius: 2.1
   hitLayers:
