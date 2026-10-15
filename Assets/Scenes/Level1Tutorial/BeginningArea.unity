@@ -249,6 +249,7 @@ GameObject:
   - component: {fileID: 11194815}
   - component: {fileID: 11194814}
   - component: {fileID: 11194821}
+  - component: {fileID: 11194822}
   m_Layer: 0
   m_Name: IntroCamera
   m_TagString: Untagged
@@ -292,10 +293,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFog
   fogShader: {fileID: 4800000, guid: 6c1f3e5a7b9d4f2a8c0e2b4d6f8a1c3e, type: 3}
   player: {fileID: 1734838181}
-  fogColor: {r: 0.16, g: 0.22, b: 0.32, a: 1}
+  fogColor: {r: 0.784, g: 0.73899996, b: 0.721, a: 1}
   clearRadius: 12
   fogRadius: 26
-  maxDensity: 0.45
+  maxDensity: 0.35
 --- !u!114 &11194816
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -309,11 +310,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fireflies
   player: {fileID: 1734838181}
-  material: {fileID: 0}
-  maxParticles: 60
+  material: {fileID: 2100000, guid: 99a792d219dd63f41bbe9e340f4810ba, type: 2}
+  maxParticles: 35
   areaSize: {x: 36, y: 2.5, z: 36}
-  color: {r: 0.75, g: 1, b: 0.45, a: 1}
-  lightRatio: 0.25
+  color: {r: 1, g: 0.92, b: 0.75, a: 0.45}
+  lightRatio: 0
   maxLights: 10
   lightRange: 3
   lightIntensity: 1.5
@@ -27674,3 +27675,63 @@ SceneRoots:
   - {fileID: 1248615646}
   - {fileID: 687794413}
   - {fileID: 11194820}
+--- !u!114 &11194822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 11194813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Postprocessing.Runtime::UnityEngine.Rendering.PostProcessing.PostProcessLayer
+  volumeTrigger: {fileID: 330585546}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 1
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 1
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
