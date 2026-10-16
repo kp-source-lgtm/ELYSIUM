@@ -72,6 +72,7 @@ public static class TestArenaSetup
         player.name = "Player";
         player.transform.SetPositionAndRotation(spawn, Quaternion.identity);
         ClearExternalReferences(player);
+        EquipSword(player);
 
         SetUpCamera(roots, player.transform, spawn);
 
@@ -82,11 +83,11 @@ public static class TestArenaSetup
         SerializedObject arenaData = new SerializedObject(arena);
         arenaData.FindProperty("playerSpawn").vector3Value = spawn;
         SerializedProperty wave = arenaData.FindProperty("wave");
-        AddWaveEntry(wave, "Assets/Prefab/MeleeEnemy.prefab", 2);
-        AddWaveEntry(wave, "Assets/Prefab/RangedEnemy.prefab", 2);
+        AddWaveEntry(wave, "Assets/Prefab/MeleeEnemy.prefab", 8);
+        AddWaveEntry(wave, "Assets/Prefab/RangedEnemy.prefab", 5);
         // The plain ControllerEnemy.prefab is a placeholder capsule; this one has the model.
-        AddWaveEntry(wave, "Assets/Prefab/ControllerEnemy (1).prefab", 1);
-        arenaData.FindProperty("maxAlive").intValue = 5;
+        AddWaveEntry(wave, "Assets/Prefab/ControllerEnemy (1).prefab", 2);
+        arenaData.FindProperty("maxAlive").intValue = 40;
         arenaData.FindProperty("minSpawnDistance").floatValue = 6f;
         arenaData.FindProperty("maxSpawnDistance").floatValue = 18f;
         arenaData.ApplyModifiedPropertiesWithoutUndo();
@@ -189,6 +190,17 @@ public static class TestArenaSetup
 
             if (changed)
                 data.ApplyModifiedPropertiesWithoutUndo();
+        }
+    }
+
+    // In Area2 the player hasn't picked the sword back up yet (Area3Encounter turns it on),
+    // so the copied player's hand sword starts disabled.
+    private static void EquipSword(GameObject player)
+    {
+        foreach (Transform child in player.GetComponentsInChildren<Transform>(true))
+        {
+            if (child.name == "SuperSword" && child.parent != null && child.parent.name == "DEF-hand.R")
+                child.gameObject.SetActive(true);
         }
     }
 
