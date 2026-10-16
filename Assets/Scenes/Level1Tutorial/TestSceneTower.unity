@@ -2633,12 +2633,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CombatArena
   wave:
   - prefab: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
-    count: 2
+    count: 8
   - prefab: {fileID: 3259778929262393633, guid: 7e17474f329d30b43951fabe640b41b1, type: 3}
-    count: 2
+    count: 5
   - prefab: {fileID: 3273865109458553288, guid: 44e26776fce1d5b42b0dc07c6e319653, type: 3}
-    count: 1
-  maxAlive: 5
+    count: 2
+  maxAlive: 40
   minSpawnDistance: 6
   maxSpawnDistance: 18
   enemyHeight: 1
@@ -21161,7 +21161,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1789294602
 Transform:
   m_ObjectHideFlags: 0
