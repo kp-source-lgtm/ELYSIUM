@@ -41,7 +41,7 @@ public class TutorialPrompt : MonoBehaviour
             progressText.text = progress;
     }
 
-    public void Complete()
+    public void Complete(string label = "COMPLETE")
     {
         if (routine != null)
             StopCoroutine(routine);
@@ -49,7 +49,7 @@ public class TutorialPrompt : MonoBehaviour
         routine = null;
         group.alpha = 1f;
         bodyText.maxVisibleCharacters = int.MaxValue;
-        headerText.text = "COMPLETE";
+        headerText.text = label;
         headerText.color = CompleteColor;
         progressText.text = string.Empty;
     }

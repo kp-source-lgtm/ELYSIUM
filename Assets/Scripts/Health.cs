@@ -21,6 +21,8 @@ public class Health : MonoBehaviour
     public bool IsDead => isDead;
     // When false, damage stops at 1 health so the object keeps taking hits without dying.
     public bool CanDie { get; set; } = true;
+    // When true, all damage is ignored. Used by the editor-only Film Mode (F2) for recording.
+    public bool Invincible { get; set; }
     public float NormalizedHealth =>
         maximumHealth > 0
             ? (float)currentHealth / maximumHealth
@@ -65,7 +67,7 @@ public class Health : MonoBehaviour
         if (playerController != null && playerController.IsDashing)
             return;
             
-        if (isDead || damage <= 0)
+        if (isDead || damage <= 0 || Invincible)
             return;
 
         currentHealth = Mathf.Max(currentHealth - damage, CanDie ? 0 : 1);

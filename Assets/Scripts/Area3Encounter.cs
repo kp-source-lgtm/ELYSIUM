@@ -28,7 +28,7 @@ public class Area3Encounter : MonoBehaviour
     [SerializeField] private float finishedPromptDuration = 2.5f;
 
     [Header("Next Scene")]
-    [SerializeField] private string nextScene = "Assets/Scenes/StartScene.unity";
+    [SerializeField] private string nextScene = "Assets/Scenes/Level1/Level1.unity";
 
     [Header("Opening")]
     [SerializeField] private Transform[] treesToBurn;
@@ -231,25 +231,7 @@ public class Area3Encounter : MonoBehaviour
 
         foreach (EnemySpawn spawn in step.spawns)
         {
-            if (spawn.prefab == null)
-                continue;
-
-            Vector3 facing = player.transform.position - spawn.position;
-            facing.y = 0f;
-            Quaternion rotation = facing.sqrMagnitude > 0.01f ? Quaternion.LookRotation(facing) : Quaternion.identity;
-
-            GameObject enemy = Instantiate(spawn.prefab, spawn.position, rotation);
-
-            // Disabling the AI before its Start runs leaves the enemy standing where it spawned.
-            foreach (EnemyBase brain in enemy.GetComponentsInChildren<EnemyBase>())
-            {
-                if (spawn.dormant)
-                    brain.enabled = false;
-                else
-                    brain.IgnoreAreaProgress();
-            }
-
-            Health health = enemy.GetComponent<Health>();
+            Health health = spawn.Spawn(player.transform.position);
             if (health != null)
                 enemies.Add(health);
         }
@@ -262,7 +244,7 @@ public class Area3Encounter : MonoBehaviour
         if (step.goal != TutorialGoal.None && goalProgress < step.goalCount)
             return false;
 
-        return step.endWhenGoalMet || CountAlive(enemies) == 0;
+        return step.endWhenGoalMet || EnemySpawn.CountAlive(enemies) == 0;
     }
 
     private static void DestroyRemaining(List<Health> enemies)
@@ -283,7 +265,7 @@ public class Area3Encounter : MonoBehaviour
             return $"{goalProgress}/{step.goalCount}";
 
         if (enemies.Count > 0)
-            return $"{enemies.Count - CountAlive(enemies)}/{enemies.Count}";
+            return $"{enemies.Count - EnemySpawn.CountAlive(enemies)}/{enemies.Count}";
 
         return string.Empty;
     }
@@ -295,19 +277,6 @@ public class Area3Encounter : MonoBehaviour
             if (enemy != null)
                 enemy.CanDie = canDie;
         }
-    }
-
-    private static int CountAlive(List<Health> enemies)
-    {
-        int alive = 0;
-
-        foreach (Health enemy in enemies)
-        {
-            if (enemy != null && !enemy.IsDead)
-                alive++;
-        }
-
-        return alive;
     }
 
     private PlayerAbility UnlockedThrough(int index)
@@ -350,87 +319,13 @@ public class Area3Encounter : MonoBehaviour
 
     private IEnumerator BurnOpening()
     {
-        for (int i = 0; i < treesToBurn.Length; i++)
-        {
-            if (treesToBurn[i] != null)
-                StartCoroutine(BurnTree(treesToBurn[i], i * burnStagger));
-        }
-
-        yield return new WaitForSeconds(burnDuration + treesToBurn.Length * burnStagger);
+        yield return StageGate.BurnTrees(this, treesToBurn, burnDuration, burnStagger, emberColor, charredColor);
 
         foreach (GameObject wall in wallsToRemove)
         {
             if (wall != null)
                 Destroy(wall);
         }
-    }
-
-    private IEnumerator BurnTree(Transform tree, float delay)
-    {
-        yield return new WaitForSeconds(delay);
-
-        List<Material> materials = new List<Material>();
-        List<Color> startColors = new List<Color>();
-
-        foreach (Renderer treeRenderer in tree.GetComponentsInChildren<Renderer>())
-        {
-            foreach (Material material in treeRenderer.materials)
-            {
-                materials.Add(material);
-                startColors.Add(GetColor(material));
-            }
-        }
-
-        Vector3 startScale = tree.localScale;
-        Vector3 burntScale = new Vector3(startScale.x * 0.6f, startScale.y * 0.05f, startScale.z * 0.6f);
-        float elapsed = 0f;
-
-        while (elapsed < burnDuration)
-        {
-            elapsed += Time.deltaTime;
-            float progress = Mathf.Clamp01(elapsed / burnDuration);
-
-            for (int i = 0; i < materials.Count; i++)
-                SetColor(materials[i], BurnColor(startColors[i], progress));
-
-            float collapse = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.4f, 1f, progress));
-            tree.localScale = Vector3.Lerp(startScale, burntScale, collapse);
-
-            yield return null;
-        }
-
-        foreach (Material material in materials)
-            Destroy(material);
-
-        Destroy(tree.gameObject);
-    }
-
-    private Color BurnColor(Color startColor, float progress)
-    {
-        if (progress < 0.45f)
-            return Color.Lerp(startColor, emberColor, progress / 0.45f);
-
-        return Color.Lerp(emberColor, charredColor, (progress - 0.45f) / 0.55f);
-    }
-
-    private static Color GetColor(Material material)
-    {
-        if (material.HasProperty("_BaseColor"))
-            return material.GetColor("_BaseColor");
-
-        if (material.HasProperty("_Color"))
-            return material.GetColor("_Color");
-
-        return Color.white;
-    }
-
-    private static void SetColor(Material material, Color color)
-    {
-        if (material.HasProperty("_BaseColor"))
-            material.SetColor("_BaseColor", color);
-
-        if (material.HasProperty("_Color"))
-            material.SetColor("_Color", color);
     }
 
     private void BuildNavMesh()

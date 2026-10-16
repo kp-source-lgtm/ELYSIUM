@@ -23,15 +23,6 @@ public enum TutorialGoal
 }
 
 [Serializable]
-public class EnemySpawn
-{
-    public GameObject prefab;
-    public Vector3 position;
-    [Tooltip("Dormant enemies stand still and never attack, like training dummies.")]
-    public bool dormant;
-}
-
-[Serializable]
 public class TutorialStep
 {
     public string title;
