@@ -3,8 +3,18 @@ using UnityEngine;
 
 public static class Ragdoll
 {
-    private const float JointLimit = 35f;
+    private const float MinJointLimit = 25f;
+    private const float MaxJointLimit = 50f;
     private const float LimbRadiusRatio = 0.2f;
+    private const float PoseJitter = 25f;
+    private const float KnockbackSpread = 30f;
+    private const float MinKnockbackScale = 0.75f;
+    private const float MaxKnockbackScale = 1.25f;
+    private const float LimbKick = 2.5f;
+    private const float LimbSpin = 8f;
+    private const float BodySpin = 5f;
+
+    private static float jointLimit = MinJointLimit;
 
     private static readonly string[][] Rigs =
     {
@@ -62,6 +72,9 @@ public static class Ragdoll
         foreach (SkinnedMeshRenderer skin in root.GetComponentsInChildren<SkinnedMeshRenderer>())
             skin.updateWhenOffscreen = true;
 
+        jointLimit = Random.Range(MinJointLimit, MaxJointLimit);
+        RandomizePose(bones, rig);
+
         float torsoRadius = 0.5f * Vector3.Distance(leftThigh.position, rightThigh.position);
         List<Rigidbody> bodies = new List<Rigidbody>();
         List<Collider> colliders = new List<Collider>();
@@ -78,10 +91,34 @@ public static class Ragdoll
         AttachLooseBones(root, bodies);
         IgnoreSelfCollisions(colliders);
 
-        foreach (Rigidbody body in bodies)
-            body.AddForce(knockback, ForceMode.VelocityChange);
+        Launch(knockback, hipsBody, bodies);
 
         return true;
+    }
+
+    private static void RandomizePose(Dictionary<string, Transform> bones, string[] rig)
+    {
+        for (int i = 1; i < rig.Length; i++)
+        {
+            if (i == 2 || !bones.TryGetValue(rig[i], out Transform bone))
+                continue;
+
+            bone.localRotation = Quaternion.Euler(Random.insideUnitSphere * PoseJitter) * bone.localRotation;
+        }
+    }
+
+    private static void Launch(Vector3 knockback, Rigidbody hipsBody, List<Rigidbody> bodies)
+    {
+        Quaternion spread = Quaternion.AngleAxis(Random.Range(-KnockbackSpread, KnockbackSpread), Vector3.up);
+        Vector3 launch = spread * knockback * Random.Range(MinKnockbackScale, MaxKnockbackScale);
+
+        foreach (Rigidbody body in bodies)
+        {
+            body.AddForce(launch + Random.insideUnitSphere * LimbKick, ForceMode.VelocityChange);
+            body.AddTorque(Random.insideUnitSphere * LimbSpin, ForceMode.VelocityChange);
+        }
+
+        hipsBody.AddTorque(Random.onUnitSphere * BodySpin, ForceMode.VelocityChange);
     }
 
     private static void AddLimb(
@@ -147,10 +184,10 @@ public static class Ragdoll
         CharacterJoint joint = bone.gameObject.AddComponent<CharacterJoint>();
         joint.connectedBody = parent;
         joint.enableProjection = true;
-        joint.lowTwistLimit = new SoftJointLimit { limit = -JointLimit };
-        joint.highTwistLimit = new SoftJointLimit { limit = JointLimit };
-        joint.swing1Limit = new SoftJointLimit { limit = JointLimit };
-        joint.swing2Limit = new SoftJointLimit { limit = JointLimit };
+        joint.lowTwistLimit = new SoftJointLimit { limit = -jointLimit };
+        joint.highTwistLimit = new SoftJointLimit { limit = jointLimit };
+        joint.swing1Limit = new SoftJointLimit { limit = jointLimit };
+        joint.swing2Limit = new SoftJointLimit { limit = jointLimit };
 
         return body;
     }
