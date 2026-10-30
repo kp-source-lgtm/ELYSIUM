@@ -84759,6 +84759,7 @@ MonoBehaviour:
   - {x: 4.3, y: 0, z: 0}
   doorOpenTime: 2.5
   doorShake: 0.04
+  doorRumble: {fileID: 8300000, guid: f04fe400a59f4f5ebc140ff08fff8636, type: 3}
 --- !u!1 &1509717328
 GameObject:
   m_ObjectHideFlags: 0

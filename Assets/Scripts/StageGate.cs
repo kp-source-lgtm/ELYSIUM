@@ -25,6 +25,12 @@ public class StageGate : MonoBehaviour
     [SerializeField] private float doorOpenTime = 4f;
     [SerializeField] private float doorShake = 0.04f;
 
+    [Header("Door Rumble")]
+    [SerializeField] private AudioClip doorRumble;
+    [SerializeField] [Range(0f, 1f)] private float rumbleVolume = 0.8f;
+    [SerializeField] private float rumbleFadeOutTime = 0.75f;
+    [SerializeField] [Range(0f, 1f)] private float rumbleSpatialBlend = 0f;
+
     public bool IsOpen { get; private set; }
 
     private void Awake()
@@ -53,10 +59,16 @@ public class StageGate : MonoBehaviour
         for (int i = 0; i < doors.Length; i++)
             closed[i] = doors[i] != null ? doors[i].localPosition : Vector3.zero;
 
+        AudioSource rumble = StartRumble();
+        float fadeTime = Mathf.Min(rumbleFadeOutTime, doorOpenTime);
+
         for (float t = 0f; t < doorOpenTime; t += Time.deltaTime)
         {
             float progress = Mathf.SmoothStep(0f, 1f, t / doorOpenTime);
             Vector3 shake = Random.insideUnitSphere * doorShake * (1f - progress);
+
+            if (rumble != null && fadeTime > 0f)
+                rumble.volume = rumbleVolume * Mathf.Clamp01((doorOpenTime - t) / fadeTime);
 
             for (int i = 0; i < doors.Length; i++)
             {
@@ -72,6 +84,25 @@ public class StageGate : MonoBehaviour
             if (doors[i] != null)
                 doors[i].localPosition = closed[i] + DoorOffset(i);
         }
+
+        if (rumble != null)
+            Destroy(rumble);
+    }
+
+    private AudioSource StartRumble()
+    {
+        if (doorRumble == null)
+            return null;
+
+        AudioSource source = gameObject.AddComponent<AudioSource>();
+        source.clip = doorRumble;
+        source.playOnAwake = false;
+        source.loop = doorRumble.length < doorOpenTime;
+        source.spatialBlend = rumbleSpatialBlend;
+        source.dopplerLevel = 0f;
+        source.volume = rumbleVolume;
+        source.Play();
+        return source;
     }
 
     private Vector3 DoorOffset(int index)
