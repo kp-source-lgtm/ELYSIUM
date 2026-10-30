@@ -155,6 +155,9 @@ public class StageDirector : MonoBehaviour
     {
         foreach (EnemySpawn spawn in wave.spawns)
         {
+            if (spawn == null)
+                continue;
+
             Health health = spawn.Spawn(player != null ? player.position : transform.position);
             if (health != null)
                 enemies.Add(health);

@@ -91329,8 +91329,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 8, y: 4, z: 0.6}
-  m_Center: {x: 0, y: 2, z: -0.90000004}
+  m_Size: {x: 8, y: 4, z: 1}
+  m_Center: {x: 0, y: 2, z: -0.5}
 --- !u!4 &1731037688
 Transform:
   m_ObjectHideFlags: 0

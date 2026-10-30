@@ -276,8 +276,8 @@ public static class Level2Builder
         exit.transform.SetParent(root, false);
         BoxCollider trigger = exit.AddComponent<BoxCollider>();
         trigger.isTrigger = true;
-        trigger.center = new Vector3(0f, 2f, -0.6f - Mathf.Min(depth, 0.6f) * 0.5f);
-        trigger.size = new Vector3(width, 4f, 0.6f);
+        trigger.center = new Vector3(0f, 2f, -(depth * 0.5f + 0.1f));
+        trigger.size = new Vector3(width, 4f, depth + 0.2f);
         exit.AddComponent<AreaExit>().EditorSetup(nextScene, nextSpawn, MenuScene);
 
         foreach (float side in new[] { -1f, 1f })

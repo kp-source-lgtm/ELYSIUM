@@ -44,6 +44,9 @@ public class LevelDirector : MonoBehaviour
 
         foreach (StageDirector stage in stages)
         {
+            if (stage == null)
+                continue;
+
             stage.Initialize(prompt, player != null ? player.transform : null);
             stage.Started += OnStageStarted;
             stage.Cleared += OnStageCleared;
@@ -69,7 +72,13 @@ public class LevelDirector : MonoBehaviour
     private void ResumeAt(int stageIndex)
     {
         for (int i = 0; i < stageIndex; i++)
-            stages[i].SkipAsCleared();
+        {
+            if (stages[i] != null)
+                stages[i].SkipAsCleared();
+        }
+
+        if (stages[stageIndex] == null)
+            return;
 
         if (player != null)
         {
@@ -89,7 +98,7 @@ public class LevelDirector : MonoBehaviour
 
     private void OnStageCleared(StageDirector stage)
     {
-        if (stage == stages[stages.Length - 1])
+        if (System.Array.FindLastIndex(stages, s => s != null) == System.Array.IndexOf(stages, stage))
             StartCoroutine(Finish());
     }
 
