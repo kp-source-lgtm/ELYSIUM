@@ -217,6 +217,13 @@ MonoBehaviour:
   enemy: {fileID: 4206563921370279856}
   agent: {fileID: 5078089016781965376}
   hackDuration: 3
+  blastSound: {fileID: 8300000, guid: abc66bcf92dc4f55a358b04e2fe944c9, type: 3}
+  blastSoundVolume: 0.7
+  glitchSound: {fileID: 8300000, guid: a99e08ac933a409eb0f08f46401012da, type: 3}
+  glitchSoundVolume: 1
+  soundMinDistance: 18
+  soundMaxDistance: 50
+  glitchFadeDuration: 0.25
 --- !u!54 &6612401754432176817
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -6,12 +6,12 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Builds Assets/Scenes/Level1/Level1.unity: three stages laid end to end plus an empty boss arena.
+// Builds Assets/Scenes/Level1Tutorial/Level1.unity: three stages laid end to end plus an empty boss arena.
 // The scene starts as a copy of Area3 so the player, camera, lighting and fog match the tutorial.
 public static class Level1Builder
 {
     private const string SourceScene = "Assets/Scenes/Level1Tutorial/Area3.unity";
-    private const string LevelFolder = "Assets/Scenes/Level1";
+    private const string LevelFolder = "Assets/Scenes/Level1Tutorial";
     private const string LevelScene = LevelFolder + "/Level1.unity";
 
     private const float SectionLength = 80f;
@@ -49,7 +49,7 @@ public static class Level1Builder
         random = new System.Random(30019);
 
         if (!AssetDatabase.IsValidFolder(LevelFolder))
-            AssetDatabase.CreateFolder("Assets/Scenes", "Level1");
+            AssetDatabase.CreateFolder("Assets/Scenes", "Level1Tutorial");
 
         AssetDatabase.DeleteAsset(LevelScene);
         AssetDatabase.CopyAsset(SourceScene, LevelScene);

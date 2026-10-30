@@ -1,15 +1,9 @@
 using System.Collections;
 using Unity.AI.Navigation;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-// Runs a level made of stages in order. Remembers the last stage the player reached so that
-// retrying after a death resumes there instead of at the start of the level.
 public class LevelDirector : MonoBehaviour
 {
-    private static int checkpoint;
-    private static string lastScenePath;
-
     [SerializeField] private StageDirector[] stages;
     [SerializeField] private GameObject playerSword;
     [SerializeField] private NavMeshSurface navigation;
@@ -18,45 +12,32 @@ public class LevelDirector : MonoBehaviour
     [SerializeField] private string finishedTitle = "Level 1 cleared";
     [SerializeField] private string finishedDescription = "The signal is coming from somewhere ahead...";
     [SerializeField] private float finishedDuration = 5f;
+    [SerializeField] private GameObject finishedExit;
+    [SerializeField] private bool showPrompts;
 
     private PlayerController player;
     private TutorialPrompt prompt;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetProgress()
-    {
-        checkpoint = 0;
-        lastScenePath = null;
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-        SceneManager.sceneLoaded += OnSceneLoaded;
-    }
-
-    // Reloading the same scene is a retry and keeps the checkpoint. Arriving from anywhere else starts over.
-    private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        if (mode != LoadSceneMode.Single)
-            return;
-
-        if (scene.path != lastScenePath)
-            checkpoint = 0;
-
-        lastScenePath = scene.path;
-    }
 
     private void Awake()
     {
         if (navigation != null)
             navigation.BuildNavMesh();
+
+        if (finishedExit != null)
+            finishedExit.SetActive(false);
     }
 
-    // Start runs after sceneLoaded, so the checkpoint has already been reset for a fresh arrival.
     private void Start()
     {
         player = FindAnyObjectByType<PlayerController>();
-        prompt = TutorialPrompt.Create();
+        if (showPrompts)
+            prompt = TutorialPrompt.Create();
 
         if (player != null)
+        {
             player.InCombat = true;
+            GameProgress.ApplyTo(player);
+        }
 
         if (playerSword != null)
             playerSword.SetActive(true);
@@ -68,6 +49,7 @@ public class LevelDirector : MonoBehaviour
             stage.Cleared += OnStageCleared;
         }
 
+        int checkpoint = GameProgress.CheckpointFor(gameObject.scene);
         if (checkpoint > 0 && checkpoint < stages.Length)
             ResumeAt(checkpoint);
     }
@@ -102,7 +84,7 @@ public class LevelDirector : MonoBehaviour
 
     private void OnStageStarted(StageDirector stage)
     {
-        checkpoint = System.Array.IndexOf(stages, stage);
+        GameProgress.SetCheckpoint(System.Array.IndexOf(stages, stage));
     }
 
     private void OnStageCleared(StageDirector stage)
@@ -113,6 +95,12 @@ public class LevelDirector : MonoBehaviour
 
     private IEnumerator Finish()
     {
+        if (finishedExit != null)
+            finishedExit.SetActive(true);
+
+        if (prompt == null)
+            yield break;
+
         prompt.Show(finishedTitle, string.Empty, finishedDescription, string.Empty);
         yield return new WaitForSeconds(finishedDuration);
         prompt.Hide();
@@ -124,6 +112,13 @@ public class LevelDirector : MonoBehaviour
         stages = levelStages;
         playerSword = sword;
         navigation = surface;
+    }
+
+    public void EditorSetupFinish(string title, string description, GameObject exit)
+    {
+        finishedTitle = title;
+        finishedDescription = description;
+        finishedExit = exit;
     }
 #endif
 }

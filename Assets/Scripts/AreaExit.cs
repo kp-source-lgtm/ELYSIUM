@@ -5,6 +5,9 @@ public class AreaExit : MonoBehaviour
 {
     [SerializeField] private string sceneName;
     [SerializeField] private string spawnId;
+    [SerializeField] private bool continueSavedProgress;
+    [SerializeField] private string fallbackScene;
+    [SerializeField] private bool finishesRun;
 
     private void Reset()
     {
@@ -16,7 +19,49 @@ public class AreaExit : MonoBehaviour
         if (other.GetComponent<PlayerController>() == null)
             return;
 
-        AreaSpawn.NextSpawnId = spawnId;
-        SceneFader.FadeToScene(sceneName);
+        if (finishesRun)
+        {
+            if (RunEndCard.Playing)
+                return;
+
+            GameProgress.FinishRun();
+            RunEndCard.Play(GameProgress.LastRunSeconds, Leave);
+            return;
+        }
+
+        Leave();
     }
+
+    private void Leave()
+    {
+        if (!continueSavedProgress)
+        {
+            if (!string.IsNullOrEmpty(fallbackScene) && !Application.CanStreamedLevelBeLoaded(sceneName))
+            {
+                GameProgress.SetDestination(sceneName, spawnId);
+                GameProgress.Travel(fallbackScene, null, EntryReason.Menu);
+                return;
+            }
+
+            GameProgress.Travel(sceneName, spawnId, EntryReason.NewArea);
+            return;
+        }
+
+        if (!GameProgress.Continue())
+            GameProgress.Travel(sceneName, spawnId, EntryReason.Menu);
+    }
+
+#if UNITY_EDITOR
+    public void EditorSetup(string scene, string spawn, string fallback)
+    {
+        sceneName = scene;
+        spawnId = spawn;
+        fallbackScene = fallback;
+    }
+
+    public void EditorSetFinishesRun(bool value)
+    {
+        finishesRun = value;
+    }
+#endif
 }

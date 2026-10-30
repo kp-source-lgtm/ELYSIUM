@@ -37265,7 +37265,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AreaExit
   sceneName: Area2
-  spawnId: FromTest
+  spawnId: FromBeginningArea
 --- !u!65 &1708934305
 BoxCollider:
   m_ObjectHideFlags: 0

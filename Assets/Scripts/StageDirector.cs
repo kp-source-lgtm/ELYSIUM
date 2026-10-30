@@ -21,6 +21,11 @@ public class StageDirector : MonoBehaviour
     [TextArea] [SerializeField] private string description;
     [SerializeField] private StageWave[] waves;
 
+    [Header("Objective")]
+    [SerializeField] private RelayPylon[] objectives = new RelayPylon[0];
+    [SerializeField] private string objectiveTitle = "Disable the relays";
+    [SerializeField] private float reinforcementDelay = 4f;
+
     [Header("Gates")]
     [SerializeField] private StageGate entryGate;
     [SerializeField] private StageGate exitGate;
@@ -82,8 +87,15 @@ public class StageDirector : MonoBehaviour
         if (entryGate != null)
             entryGate.Seal();
 
+        bool hasObjective = objectives.Length > 0;
+
         if (prompt != null)
-            StartCoroutine(ShowBriefly(() => prompt.Show(title, string.Empty, description, string.Empty), titleDuration));
+        {
+            if (hasObjective)
+                prompt.Show(title, string.Empty, description, ObjectiveProgress());
+            else
+                StartCoroutine(ShowBriefly(() => prompt.Show(title, string.Empty, description, string.Empty), titleDuration));
+        }
 
         List<Health> enemies = new List<Health>();
 
@@ -91,17 +103,38 @@ public class StageDirector : MonoBehaviour
         {
             StageWave wave = waves[i];
 
-            while (EnemySpawn.CountAlive(enemies) > wave.startWhenRemaining)
+            while (EnemySpawn.CountAlive(enemies) > wave.startWhenRemaining && !ObjectivesDone())
+            {
+                UpdateObjectivePrompt(hasObjective);
                 yield return null;
+            }
+
+            if (hasObjective && ObjectivesDone())
+                break;
 
             yield return new WaitForSeconds(wave.delay);
 
-            foreach (EnemySpawn spawn in wave.spawns)
+            SpawnWave(wave, enemies);
+        }
+
+        if (hasObjective)
+        {
+            while (!ObjectivesDone())
             {
-                Health health = spawn.Spawn(player != null ? player.position : transform.position);
-                if (health != null)
-                    enemies.Add(health);
+                UpdateObjectivePrompt(true);
+
+                if (waves.Length > 0 && EnemySpawn.CountAlive(enemies) == 0)
+                {
+                    yield return new WaitForSeconds(reinforcementDelay);
+
+                    if (!ObjectivesDone())
+                        SpawnWave(waves[waves.Length - 1], enemies);
+                }
+
+                yield return null;
             }
+
+            DestroyRemaining(enemies);
         }
 
         while (EnemySpawn.CountAlive(enemies) > 0)
@@ -116,6 +149,57 @@ public class StageDirector : MonoBehaviour
             yield return exitGate.Open();
 
         Cleared?.Invoke(this);
+    }
+
+    private void SpawnWave(StageWave wave, List<Health> enemies)
+    {
+        foreach (EnemySpawn spawn in wave.spawns)
+        {
+            Health health = spawn.Spawn(player != null ? player.position : transform.position);
+            if (health != null)
+                enemies.Add(health);
+        }
+    }
+
+    private bool ObjectivesDone()
+    {
+        foreach (RelayPylon pylon in objectives)
+        {
+            if (pylon != null && !pylon.IsDisabled)
+                return false;
+        }
+
+        return true;
+    }
+
+    private string ObjectiveProgress()
+    {
+        int disabled = 0;
+        foreach (RelayPylon pylon in objectives)
+        {
+            if (pylon == null || pylon.IsDisabled)
+                disabled++;
+        }
+
+        return $"{objectiveTitle} {disabled}/{objectives.Length}";
+    }
+
+    private void UpdateObjectivePrompt(bool hasObjective)
+    {
+        if (hasObjective && prompt != null)
+            prompt.SetProgress(ObjectiveProgress());
+    }
+
+    private static void DestroyRemaining(List<Health> enemies)
+    {
+        foreach (Health enemy in enemies)
+        {
+            if (enemy == null || enemy.IsDead)
+                continue;
+
+            enemy.CanDie = true;
+            enemy.TakeDamage(enemy.CurrentHealth);
+        }
     }
 
     private IEnumerator ShowBriefly(Action show, float duration)
@@ -134,6 +218,12 @@ public class StageDirector : MonoBehaviour
         entryGate = entry;
         exitGate = exit;
         respawnPoint = respawn;
+    }
+
+    public void EditorSetupObjectives(RelayPylon[] pylons, string label)
+    {
+        objectives = pylons;
+        objectiveTitle = label;
     }
 #endif
 }

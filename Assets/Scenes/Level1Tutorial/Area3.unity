@@ -5786,6 +5786,59 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 528506774677081659, guid: c0fdfdeafe3a1404a8766f946dd531d0, type: 3}
   m_PrefabInstance: {fileID: 137602869}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &70659707
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 70659708}
+  - component: {fileID: 70659709}
+  m_Layer: 0
+  m_Name: Gap Backstop
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &70659708
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 70659707}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.5, y: 3.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 373440378}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &70659709
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 70659707}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 10, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &71307918
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18332,18 +18385,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1106212440
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 330585543}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 844d25bafbec4bf3a0d9513fedb0e568, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FreeCamera
 --- !u!81 &330585544
 AudioListener:
   m_ObjectHideFlags: 0
@@ -18992,6 +19033,78 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e05ae677c7b3bc546bd36b488586fb0c, type: 3}
+--- !u!1 &373440375
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 373440378}
+  - component: {fileID: 373440377}
+  - component: {fileID: 373440376}
+  m_Layer: 0
+  m_Name: Burned Gap Exit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &373440376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 373440375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f6b2c8e9a1d4e57b0c4d2a1e8f7a6b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AreaExit
+  sceneName: Assets/Scenes/Level1Tutorial/SceneElevator.unity
+  spawnId: 
+  continueSavedProgress: 1
+  fallbackScene: 
+--- !u!65 &373440377
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 373440375}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3, y: 3, z: 8}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &373440378
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 373440375}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 31, y: 1.5, z: 8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1046601179}
+  - {fileID: 70659708}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &376313599
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25142,74 +25255,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 367ab66e2689a8345a8fb8fd14a4f90c, type: 3}
---- !u!1 &910000100
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 910000101}
-  - component: {fileID: 910000102}
-  - component: {fileID: 910000103}
-  m_Layer: 0
-  m_Name: North Exit
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &910000101
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 910000100}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 11.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &910000102
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 910000100}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 32, y: 4, z: 2}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &910000103
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 910000100}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f6b2c8e9a1d4e57b0c4d2a1e8f7a6b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AreaExit
-  sceneName: Area2
-  spawnId: FromTest
 --- !u!1 &910000200
 GameObject:
   m_ObjectHideFlags: 0
@@ -25265,6 +25310,7 @@ GameObject:
   m_Component:
   - component: {fileID: 910000501}
   - component: {fileID: 910000503}
+  - component: {fileID: 910000504}
   m_Layer: 0
   m_Name: Area Settings
   m_TagString: Untagged
@@ -25837,14 +25883,19 @@ MonoBehaviour:
   objectiveMarkers:
   - {fileID: 941000300}
   pickupRadius: 2.5
+  swordTitle: Rearm
+  swordInstruction: Take the sword from the clearing.
   steps:
   - title: Attack
     key: Left Click
     instruction: Strike the dormant machines until they fall.
     unlocks: 1
     fillSupercharge: 0
+    rootPlayer: 0
     goal: 0
     goalCount: 1
+    protectEnemiesUntilGoal: 0
+    endWhenGoalMet: 0
     group: {fileID: 0}
     spawns:
     - prefab: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
@@ -25858,17 +25909,24 @@ MonoBehaviour:
     instruction: Dodge in any direction. Nothing can hurt you mid-dodge.
     unlocks: 2
     fillSupercharge: 0
+    rootPlayer: 0
     goal: 1
     goalCount: 3
+    protectEnemiesUntilGoal: 0
+    endWhenGoalMet: 0
     group: {fileID: 0}
     spawns: []
   - title: Read the attack
     key: Space
-    instruction: When a machine flares red, dodge through its lunge. Then cut it down.
+    instruction: When a machine flares red, dodge through its lunge. Then cut it
+      down.
     unlocks: 0
     fillSupercharge: 0
+    rootPlayer: 0
     goal: 0
     goalCount: 1
+    protectEnemiesUntilGoal: 0
+    endWhenGoalMet: 0
     group: {fileID: 0}
     spawns:
     - prefab: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
@@ -25876,9 +25934,11 @@ MonoBehaviour:
       dormant: 0
   - title: Parry
     key: Right Click
-    instruction: Raise your guard just before a shot lands to deflect it. A missed parry leaves you open.
+    instruction: Raise your guard just before a shot lands to deflect it. A missed
+      parry leaves you open.
     unlocks: 4
     fillSupercharge: 0
+    rootPlayer: 0
     goal: 3
     goalCount: 2
     protectEnemiesUntilGoal: 1
@@ -25890,7 +25950,8 @@ MonoBehaviour:
       dormant: 0
   - title: Hack
     key: Q then Q
-    instruction: You are pinned in place. Press Q to target, hover the controller, then press Q again to hack it before its field lands.
+    instruction: You are pinned in place. Press Q to target, hover the controller,
+      then press Q again to hack it before its field lands.
     unlocks: 8
     fillSupercharge: 0
     rootPlayer: 1
@@ -25900,16 +25961,20 @@ MonoBehaviour:
     endWhenGoalMet: 1
     group: {fileID: 0}
     spawns:
-    - prefab: {fileID: 3158844051838964877, guid: 3efbb10f2f15a0ce01fe10071f08ea78, type: 3}
+    - prefab: {fileID: 3273865109458553288, guid: 44e26776fce1d5b42b0dc07c6e319653, type: 3}
       position: {x: 1, y: 1, z: 12}
       dormant: 0
   - title: Supercharge
     key: Left Shift
-    instruction: Your core is charged. Line them up and fire. Dealing damage recharges it.
+    instruction: Your core is charged. Line them up and fire. Dealing damage recharges
+      it.
     unlocks: 16
     fillSupercharge: 1
+    rootPlayer: 0
     goal: 5
     goalCount: 1
+    protectEnemiesUntilGoal: 0
+    endWhenGoalMet: 0
     group: {fileID: 0}
     spawns:
     - prefab: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
@@ -25926,8 +25991,11 @@ MonoBehaviour:
     instruction: Use everything you have learned. Destroy every machine.
     unlocks: 0
     fillSupercharge: 0
+    rootPlayer: 0
     goal: 0
     goalCount: 1
+    protectEnemiesUntilGoal: 0
+    endWhenGoalMet: 0
     group: {fileID: 930000200}
     spawns: []
   - title: Final test
@@ -25935,11 +26003,21 @@ MonoBehaviour:
     instruction: Use everything you have learned. Destroy every machine.
     unlocks: 0
     fillSupercharge: 0
+    rootPlayer: 0
     goal: 0
     goalCount: 1
+    protectEnemiesUntilGoal: 0
+    endWhenGoalMet: 0
     group: {fileID: 930000300}
     spawns: []
   delayBetweenSteps: 1.5
+  finishedTitle: Combat routines restored
+  finishedInstruction: Rerouting to the front line...
+  finishedPromptDuration: 2.5
+  nextScene: Assets/Scenes/Level1Tutorial/Battlefield1.unity
+  nextSpawnId: FromArea3
+  menuScene: Assets/Scenes/Level1Tutorial/SceneElevator.unity
+  exitTrigger: {fileID: 373440375}
   treesToBurn:
   - {fileID: 803847766}
   - {fileID: 357135841}
@@ -28229,6 +28307,59 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5925433674301824424, guid: f593bc20677ebf14abd27a4853408c68, type: 3}
   m_PrefabInstance: {fileID: 1045984015}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1046601178
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1046601179}
+  - component: {fileID: 1046601180}
+  m_Layer: 0
+  m_Name: Gap Safety Floor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1046601179
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1046601178}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2, y: -1.75, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 373440378}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1046601180
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1046601178}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 8, y: 0.5, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!4 &1048052303 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7622724856221292152, guid: fb070a2d31206d9499ecc8a77be0ebf0, type: 3}
@@ -28910,6 +29041,23 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c31bf8ec8e29cd74f9fb9a970fde7a53, type: 3}
+--- !u!114 &1106212440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 844d25bafbec4bf3a0d9513fedb0e568, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FreeCamera
+  toggleKey: 94
+  moveSpeed: 10
+  fastMultiplier: 3
+  lookSensitivity: 0.15
+  player: {fileID: 0}
 --- !u!4 &1118989527 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6251920492078742113, guid: 6cdd667aa0034cd4dadc8d58a65fb098, type: 3}
@@ -45826,8 +45974,12 @@ MonoBehaviour:
   slashEffectScale: 0.65
   hitEffect: {fileID: 2965222256817593503, guid: 6307e642351444f1aaa37d0e8c9ad4e7, type: 3}
   hitEffectScale: 0.6
-  sparkEffect: {fileID: 8500920156052182585, guid: 830e92a3f95c4b04caf8edd648aed9bd, type: 3}
   effectLifetime: 1
+  sparkEffect: {fileID: 8500920156052182585, guid: 830e92a3f95c4b04caf8edd648aed9bd, type: 3}
+  sparkEffectScale: 0.6
+  sparkConeAngle: 30
+  sparkUpwardTilt: 0.25
+  sparkLifetime: 1.5
   attackSound: {fileID: 8300000, guid: eb1b600056be44dd91fd82120529b2d0, type: 3}
   attackSoundVolume: 1
   weaponPivot: {fileID: 20845150}
@@ -45936,6 +46088,10 @@ MonoBehaviour:
   muzzle: {fileID: 0}
   muzzleForwardOffset: 1.15
   muzzleHeight: 0.2
+  animator: {fileID: 0}
+  recoilDistance: 1.6
+  recoilDuration: 0.18
+  recoilRecovery: 0.6
 --- !u!114 &1734838190
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54816,6 +54972,26 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5705539758440290059, guid: 1caa73a6296593c46bb83d678ff6609b, type: 3}
   m_PrefabInstance: {fileID: 1599964381}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &910000504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910000500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca31e9b229854752aea307b1a4e073dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmbientLoop
+  clip: {fileID: 8300000, guid: ba421820eb2f45c494e7188c926160e6, type: 3}
+  volume: 0.35
+  fadeInDuration: 2
+  spatialBlend: 0
+  minDistance: 4
+  maxDistance: 30
+  stopWhenCombatStarts: 1
+  fadeOutDuration: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -54823,7 +54999,6 @@ SceneRoots:
   - {fileID: 330585546}
   - {fileID: 1734838181}
   - {fileID: 500000002}
-  - {fileID: 910000101}
   - {fileID: 910000201}
   - {fileID: 910000501}
   - {fileID: 910000601}
@@ -54843,3 +55018,4 @@ SceneRoots:
   - {fileID: 223952818}
   - {fileID: 2143359829}
   - {fileID: 1801011947}
+  - {fileID: 373440378}

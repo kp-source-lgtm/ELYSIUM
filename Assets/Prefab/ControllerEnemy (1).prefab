@@ -183,7 +183,7 @@ Transform:
   m_GameObject: {fileID: 788323283974429199}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.021144867, y: -0.67999995, z: -0.0029318333}
+  m_LocalPosition: {x: -0.021144867, y: -1.001, z: -0.0029318333}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1490,6 +1490,13 @@ MonoBehaviour:
   enemy: {fileID: 9155799141514558476}
   agent: {fileID: 9109684689629087249}
   hackDuration: 3
+  blastSound: {fileID: 8300000, guid: abc66bcf92dc4f55a358b04e2fe944c9, type: 3}
+  blastSoundVolume: 0.7
+  glitchSound: {fileID: 8300000, guid: a99e08ac933a409eb0f08f46401012da, type: 3}
+  glitchSoundVolume: 1
+  soundMinDistance: 18
+  soundMaxDistance: 50
+  glitchFadeDuration: 0.25
 --- !u!54 &6022524522297042182
 Rigidbody:
   m_ObjectHideFlags: 0

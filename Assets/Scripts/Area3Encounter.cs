@@ -3,14 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
-// Runs before AreaSpawn clears NextSpawnId so a fresh entry can be told apart from a retry.
-[DefaultExecutionOrder(-100)]
 public class Area3Encounter : MonoBehaviour
 {
-    private const int SwordNotTaken = -1;
-
-    // Survives the reload after a death so the retry resumes at the lesson the player died on.
-    private static int checkpoint = SwordNotTaken;
+    private const int SwordNotTaken = GameProgress.NoCheckpoint;
 
     [Header("Sword Pickup")]
     [SerializeField] private GameObject pedestalSword;
@@ -19,6 +14,8 @@ public class Area3Encounter : MonoBehaviour
     [SerializeField] private float pickupRadius = 2.5f;
     [SerializeField] private string swordTitle = "Rearm";
     [SerializeField] private string swordInstruction = "Take the sword from the clearing.";
+    [SerializeField] private string swordCallout = "Pick Up Sword";
+    [SerializeField] private string swordCalloutFont = "Fonts/Audiowide-Regular";
 
     [Header("Tutorial")]
     [SerializeField] private TutorialStep[] steps;
@@ -28,7 +25,10 @@ public class Area3Encounter : MonoBehaviour
     [SerializeField] private float finishedPromptDuration = 2.5f;
 
     [Header("Next Scene")]
-    [SerializeField] private string nextScene = "Assets/Scenes/Level1/Level1.unity";
+    [SerializeField] private string nextScene = "Assets/Scenes/Level1Tutorial/Battlefield.unity";
+    [SerializeField] private string nextSpawnId = "FromArea3";
+    [SerializeField] private string menuScene = "Assets/Scenes/Level1Tutorial/SceneElevator.unity";
+    [SerializeField] private GameObject exitTrigger;
 
     [Header("Opening")]
     [SerializeField] private Transform[] treesToBurn;
@@ -48,24 +48,19 @@ public class Area3Encounter : MonoBehaviour
     private PlayerHack hack;
     private Supercharge supercharge;
     private TutorialPrompt prompt;
+    private PickupCallout swordCalloutUI;
     private NavMeshDataInstance navMeshInstance;
 
     private bool swordTaken;
     private TutorialGoal activeGoal;
     private int goalProgress;
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetCheckpoint()
-    {
-        checkpoint = SwordNotTaken;
-    }
-
     private void Awake()
     {
-        if (!string.IsNullOrEmpty(AreaSpawn.NextSpawnId))
-            checkpoint = SwordNotTaken;
-
         BuildNavMesh();
+
+        if (exitTrigger != null)
+            exitTrigger.SetActive(false);
 
         foreach (TutorialStep step in steps)
         {
@@ -94,9 +89,14 @@ public class Area3Encounter : MonoBehaviour
 
         SetUnlocked(PlayerAbility.None);
 
+        int checkpoint = GameProgress.CheckpointFor(gameObject.scene);
         if (checkpoint == SwordNotTaken)
         {
             prompt.Show(swordTitle, string.Empty, swordInstruction, string.Empty);
+
+            if (pedestalSword != null && !string.IsNullOrEmpty(swordCallout))
+                swordCalloutUI = PickupCallout.Create(pedestalSword.transform, swordCallout, Resources.Load<Font>(swordCalloutFont));
+
             return;
         }
 
@@ -136,6 +136,12 @@ public class Area3Encounter : MonoBehaviour
     {
         swordTaken = true;
 
+        if (swordCalloutUI != null)
+        {
+            swordCalloutUI.Hide();
+            swordCalloutUI = null;
+        }
+
         if (pedestalSword != null)
             pedestalSword.SetActive(false);
 
@@ -155,25 +161,30 @@ public class Area3Encounter : MonoBehaviour
     {
         for (int i = firstStep; i < steps.Length; i++)
         {
-            checkpoint = i;
+            GameProgress.SetCheckpoint(i);
             yield return RunStep(i);
             yield return new WaitForSeconds(delayBetweenSteps);
         }
 
-        checkpoint = steps.Length;
+        GameProgress.SetCheckpoint(steps.Length);
         SetUnlocked(UnlockedThrough(steps.Length - 1));
         prompt.Show(finishedTitle, string.Empty, finishedInstruction, string.Empty);
 
+        GameProgress.CompleteTutorial(UnlockedThrough(steps.Length - 1), nextScene, nextSpawnId);
+
         yield return BurnOpening();
+
+        if (exitTrigger != null)
+            exitTrigger.SetActive(true);
+
         yield return new WaitForSeconds(finishedPromptDuration);
         prompt.Hide();
 
-        if (!string.IsNullOrEmpty(nextScene))
-        {
-            checkpoint = SwordNotTaken;
-            AreaSpawn.NextSpawnId = null;
-            SceneFader.FadeToScene(nextScene);
-        }
+        if (exitTrigger != null)
+            yield break;
+
+        if (!GameProgress.Continue() && !string.IsNullOrEmpty(menuScene))
+            GameProgress.Travel(menuScene, null, EntryReason.Menu);
     }
 
     private IEnumerator RunStep(int index)

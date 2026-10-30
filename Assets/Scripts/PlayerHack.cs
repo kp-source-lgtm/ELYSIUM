@@ -7,14 +7,22 @@ public class PlayerHack : MonoBehaviour
     [Header("References")]
     [SerializeField] private Camera mainCamera;
 
+    [Header("Hack Timing")]
+    [SerializeField] private float selectionTimeScale = 0.2f;
+    [SerializeField] private float hackCooldown = 3f;
+
     private PlayerInput playerInput;
     private InputAction hackAction;
     private PlayerController playerController;
 
     private bool isSelecting;
     private HackableEnemy hoveredEnemy;
+    private float baseFixedDeltaTime;
+    private float cooldownEndTime;
 
     public bool HackUnlocked { get; set; } = true;
+    public bool IsSelecting => isSelecting;
+    public float CooldownRemaining => Mathf.Max(0f, cooldownEndTime - Time.time);
 
     public event System.Action EnemyHacked;
 
@@ -22,6 +30,7 @@ public class PlayerHack : MonoBehaviour
     {
         playerInput = GetComponent<PlayerInput>();
         playerController = GetComponent<PlayerController>();
+        baseFixedDeltaTime = Time.fixedDeltaTime;
 
         // get the Hack action from PlayerControls
         hackAction = playerInput.actions.FindAction(
@@ -43,6 +52,9 @@ public class PlayerHack : MonoBehaviour
     {
         if (playerController != null)
             playerController.Stunned -= HandleStunned;
+
+        if (isSelecting)
+            ExitSelectionMode();
     }
 
     private void HandleStunned()
@@ -53,14 +65,16 @@ public class PlayerHack : MonoBehaviour
 
     private void Update()
     {
-        if (playerController != null && playerController.IsStunned)
-            return;
+        bool canHack = HackUnlocked
+            && (playerController == null || (!playerController.IsStunned && playerController.InCombat));
 
-        if (playerController != null && !playerController.InCombat)
-            return;
+        if (!canHack)
+        {
+            if (isSelecting)
+                ExitSelectionMode();
 
-        if (!HackUnlocked)
             return;
+        }
 
         if (isSelecting)
             CheckHoveredEnemy();
@@ -71,6 +85,9 @@ public class PlayerHack : MonoBehaviour
         // first Q enters selection mode
         if (!isSelecting)
         {
+            if (CooldownRemaining > 0f)
+                return;
+
             EnterSelectionMode();
             CheckHoveredEnemy();
             return;
@@ -83,6 +100,7 @@ public class PlayerHack : MonoBehaviour
         if (target != null)
         {
             target.Hack();
+            cooldownEndTime = Time.time + hackCooldown;
             EnemyHacked?.Invoke();
         }
     }
@@ -90,6 +108,12 @@ public class PlayerHack : MonoBehaviour
     private void EnterSelectionMode()
     {
         isSelecting = true;
+
+        if (Time.timeScale > 0f)
+        {
+            Time.timeScale = selectionTimeScale;
+            Time.fixedDeltaTime = baseFixedDeltaTime * selectionTimeScale;
+        }
 
         // show outline on every hackable enemy
         HackableEnemy[] enemies = FindObjectsByType<HackableEnemy>(FindObjectsSortMode.None);
@@ -130,6 +154,11 @@ public class PlayerHack : MonoBehaviour
     private void ExitSelectionMode()
     {
         isSelecting = false;
+
+        if (Mathf.Approximately(Time.timeScale, selectionTimeScale))
+            Time.timeScale = 1f;
+
+        Time.fixedDeltaTime = baseFixedDeltaTime;
 
         if (hoveredEnemy != null)
         {

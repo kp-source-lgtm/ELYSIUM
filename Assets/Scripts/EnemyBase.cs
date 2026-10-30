@@ -141,6 +141,7 @@ public abstract class EnemyBase : MonoBehaviour
             agent.enabled = true;
 
         FacePlayerImmediately();
+        OnSpawned();
         SetShaderValue("_HackAmount", 1f);
         yield return new WaitForSeconds(Mathf.Max(activeAfterSeconds, MinimumSpawnStun));
         SetShaderValue("_HackAmount", 0f);
@@ -167,6 +168,10 @@ public abstract class EnemyBase : MonoBehaviour
         bodyRenderer.GetPropertyBlock(propertyBlock);
         propertyBlock.SetFloat(propertyName, value);
         bodyRenderer.SetPropertyBlock(propertyBlock);
+    }
+
+    protected virtual void OnSpawned()
+    {
     }
 
     protected abstract void PerformAttack();

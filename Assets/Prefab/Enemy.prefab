@@ -208,6 +208,13 @@ MonoBehaviour:
   enemy: {fileID: 0}
   agent: {fileID: 0}
   hackDuration: 3
+  blastSound: {fileID: 8300000, guid: abc66bcf92dc4f55a358b04e2fe944c9, type: 3}
+  blastSoundVolume: 0.7
+  glitchSound: {fileID: 8300000, guid: a99e08ac933a409eb0f08f46401012da, type: 3}
+  glitchSoundVolume: 1
+  soundMinDistance: 18
+  soundMaxDistance: 50
+  glitchFadeDuration: 0.25
 --- !u!54 &6612401754432176817
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -251,6 +258,13 @@ MonoBehaviour:
   enemy: {fileID: 0}
   agent: {fileID: 0}
   hackDuration: 3
+  blastSound: {fileID: 8300000, guid: abc66bcf92dc4f55a358b04e2fe944c9, type: 3}
+  blastSoundVolume: 0.7
+  glitchSound: {fileID: 8300000, guid: a99e08ac933a409eb0f08f46401012da, type: 3}
+  glitchSoundVolume: 1
+  soundMinDistance: 18
+  soundMaxDistance: 50
+  glitchFadeDuration: 0.25
 --- !u!114 &4037317288064794739
 MonoBehaviour:
   m_ObjectHideFlags: 0

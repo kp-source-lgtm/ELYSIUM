@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 
-[DefaultExecutionOrder(-100)]
 public class WakeUpIntro : MonoBehaviour
 {
     [SerializeField] private Animator animator;
@@ -16,7 +15,7 @@ public class WakeUpIntro : MonoBehaviour
 
     private void Awake()
     {
-        enteredFromAnotherArea = !string.IsNullOrEmpty(AreaSpawn.NextSpawnId);
+        enteredFromAnotherArea = GameProgress.EnteredFromAnotherArea;
     }
 
     private void Start()

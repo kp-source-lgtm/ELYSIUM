@@ -15137,7 +15137,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AreaExit
   sceneName: Area2
-  spawnId: FromTest
+  spawnId: FromBeginningArea
 --- !u!1 &910000200
 GameObject:
   m_ObjectHideFlags: 0
@@ -15193,6 +15193,7 @@ GameObject:
   m_Component:
   - component: {fileID: 910000501}
   - component: {fileID: 910000503}
+  - component: {fileID: 910000504}
   m_Layer: 0
   m_Name: Area Settings
   m_TagString: Untagged
@@ -27463,6 +27464,26 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5925433674301824424, guid: f593bc20677ebf14abd27a4853408c68, type: 3}
   m_PrefabInstance: {fileID: 2145677882}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &910000504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910000500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca31e9b229854752aea307b1a4e073dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmbientLoop
+  clip: {fileID: 8300000, guid: ba421820eb2f45c494e7188c926160e6, type: 3}
+  volume: 0.35
+  fadeInDuration: 2
+  spatialBlend: 0
+  minDistance: 4
+  maxDistance: 30
+  stopWhenCombatStarts: 0
+  fadeOutDuration: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

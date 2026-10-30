@@ -10,12 +10,33 @@ public class HackableEnemy : MonoBehaviour
     [FormerlySerializedAs("rangedEnemy")]
     [SerializeField] private EnemyBase enemy;
     [SerializeField] private NavMeshAgent agent;
+    [SerializeField] private Animator animator;
 
     [Header("Hack Settings")]
     [SerializeField] private float hackDuration = 3f;
 
+    [Header("Animation")]
+    [SerializeField] private string hackedStateName = "Hacked";
+    [SerializeField] private float hackedAnimationTime = 0.8f;
+    [SerializeField] private float hackedBlendTime = 0.1f;
+    [SerializeField] private float recoverBlendTime = 0.25f;
+
+    [Header("Sound")]
+    [SerializeField] private AudioClip blastSound;
+    [SerializeField] [Range(0f, 1f)] private float blastSoundVolume = 0.7f;
+    [SerializeField] private AudioClip glitchSound;
+    [SerializeField] [Range(0f, 1f)] private float glitchSoundVolume = 1f;
+    [SerializeField] private float soundMinDistance = 18f;
+    [SerializeField] private float soundMaxDistance = 50f;
+    [SerializeField] private float glitchFadeDuration = 0.25f;
+
     private MaterialPropertyBlock propertyBlock;
     private bool isHacked;
+    private AudioSource glitchSource;
+    private Coroutine freezeRoutine;
+    private int resumeStateHash;
+
+    public event System.Action Hacked;
 
     private void Awake()
     {
@@ -29,12 +50,29 @@ public class HackableEnemy : MonoBehaviour
         if (agent == null)
             agent = GetComponent<NavMeshAgent>();
 
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
         propertyBlock = new MaterialPropertyBlock();
 
         // start with all effects turned off
         SetShaderValue("_SelectionAmount", 0f);
         SetShaderValue("_HoverAmount", 0f);
         SetShaderValue("_HackAmount", 0f);
+    }
+
+    private void OnDisable()
+    {
+        if (glitchSource != null)
+            glitchSource.Stop();
+
+        if (isHacked)
+        {
+            isHacked = false;
+            freezeRoutine = null;
+            if (animator != null)
+                animator.speed = 1f;
+        }
     }
 
     public void SetSelectable(bool selectable)
@@ -49,8 +87,12 @@ public class HackableEnemy : MonoBehaviour
 
     public void Hack()
     {
-        if (!isHacked)
-            StartCoroutine(HackRoutine());
+        if (isHacked)
+            return;
+
+        PlayBlastSound();
+        StartCoroutine(HackRoutine());
+        Hacked?.Invoke();
     }
 
     private IEnumerator HackRoutine()
@@ -63,6 +105,7 @@ public class HackableEnemy : MonoBehaviour
 
         // turn on distortion
         SetShaderValue("_HackAmount", 1f);
+        StartGlitchSound();
 
         // stop enemy behaviour while hacked
         if (enemy != null)
@@ -71,10 +114,15 @@ public class HackableEnemy : MonoBehaviour
         if (agent != null && agent.isOnNavMesh)
             agent.isStopped = true;
 
-        yield return new WaitForSeconds(hackDuration);
+        PlayHackedAnimation();
+
+        yield return new WaitForSeconds(Mathf.Max(0f, hackDuration - glitchFadeDuration));
+        yield return FadeOutGlitchSound();
 
         // turn distortion off again
         SetShaderValue("_HackAmount", 0f);
+
+        StopHackedAnimation();
 
         if (agent != null && agent.isOnNavMesh)
             agent.isStopped = false;
@@ -83,6 +131,103 @@ public class HackableEnemy : MonoBehaviour
             enemy.enabled = true;
 
         isHacked = false;
+    }
+
+    private void PlayHackedAnimation()
+    {
+        if (!HasHackedState())
+            return;
+
+        resumeStateHash = animator.GetCurrentAnimatorStateInfo(0).fullPathHash;
+        animator.speed = 1f;
+        animator.CrossFadeInFixedTime(hackedStateName, hackedBlendTime, 0, 0f);
+        freezeRoutine = StartCoroutine(FreezeHackedAnimation());
+    }
+
+    private IEnumerator FreezeHackedAnimation()
+    {
+        yield return new WaitForSeconds(Mathf.Min(hackedAnimationTime, hackDuration));
+        animator.speed = 0f;
+        freezeRoutine = null;
+    }
+
+    private void StopHackedAnimation()
+    {
+        if (!HasHackedState())
+            return;
+
+        if (freezeRoutine != null)
+        {
+            StopCoroutine(freezeRoutine);
+            freezeRoutine = null;
+        }
+
+        animator.speed = 1f;
+        animator.CrossFadeInFixedTime(resumeStateHash, recoverBlendTime, 0);
+    }
+
+    private bool HasHackedState()
+    {
+        return animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null
+            && animator.HasState(0, Animator.StringToHash(hackedStateName));
+    }
+
+    private void PlayBlastSound()
+    {
+        if (blastSound == null)
+            return;
+
+        GameObject soundObject = new GameObject("HackBlastSound");
+        soundObject.transform.position = transform.position;
+        AudioSource audioSource = soundObject.AddComponent<AudioSource>();
+        ConfigureSpatial(audioSource);
+        audioSource.clip = blastSound;
+        audioSource.volume = blastSoundVolume;
+        audioSource.Play();
+        Destroy(soundObject, blastSound.length);
+    }
+
+    private void StartGlitchSound()
+    {
+        if (glitchSound == null)
+            return;
+
+        if (glitchSource == null)
+        {
+            glitchSource = gameObject.AddComponent<AudioSource>();
+            glitchSource.playOnAwake = false;
+            glitchSource.loop = true;
+            ConfigureSpatial(glitchSource);
+        }
+
+        glitchSource.clip = glitchSound;
+        glitchSource.volume = glitchSoundVolume;
+        glitchSource.Play();
+    }
+
+    private IEnumerator FadeOutGlitchSound()
+    {
+        if (glitchSource == null || !glitchSource.isPlaying)
+            yield break;
+
+        float start = glitchSource.volume;
+
+        for (float elapsed = 0f; elapsed < glitchFadeDuration; elapsed += Time.deltaTime)
+        {
+            glitchSource.volume = Mathf.Lerp(start, 0f, elapsed / glitchFadeDuration);
+            yield return null;
+        }
+
+        glitchSource.Stop();
+    }
+
+    private void ConfigureSpatial(AudioSource audioSource)
+    {
+        audioSource.spatialBlend = 1f;
+        audioSource.rolloffMode = AudioRolloffMode.Linear;
+        audioSource.minDistance = soundMinDistance;
+        audioSource.maxDistance = soundMaxDistance;
+        audioSource.dopplerLevel = 0f;
     }
 
     private void SetShaderValue(string propertyName, float value)

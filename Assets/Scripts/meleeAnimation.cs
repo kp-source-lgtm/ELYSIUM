@@ -25,6 +25,12 @@ public class MeleeEnemyAnimation : MonoBehaviour
         animator.SetBool("IsMoving", isMoving);
     }
 
+    public void PlaySpawn()
+    {
+        if (animator != null && animator.HasState(0, Animator.StringToHash("Scream")))
+            animator.Play("Scream", 0, 0f);
+    }
+
     public void PlayDash()
     {
         if (animator != null)

@@ -2,16 +2,12 @@ using UnityEngine;
 
 public class AreaSpawn : MonoBehaviour
 {
-    public static string NextSpawnId;
-
     [SerializeField] private string spawnId;
 
     private void Awake()
     {
-        if (string.IsNullOrEmpty(NextSpawnId) || NextSpawnId != spawnId)
+        if (!GameProgress.ShouldSpawnAt(spawnId))
             return;
-
-        NextSpawnId = null;
 
         PlayerController player = FindAnyObjectByType<PlayerController>();
         if (player == null)

@@ -44,6 +44,12 @@ public class MeleeEnemy : EnemyBase
         IgnorePlayerCollisions();
     }
 
+    protected override void OnSpawned()
+    {
+        if (meleeAnimation != null)
+            meleeAnimation.PlaySpawn();
+    }
+
     private void IgnorePlayerCollisions()
     {
         if (player == null)

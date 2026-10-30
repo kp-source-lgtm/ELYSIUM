@@ -19,6 +19,12 @@ public class StageGate : MonoBehaviour
     [SerializeField] private float sealDepth = 3f;
     [SerializeField] private float sealRiseTime = 0.6f;
 
+    [Header("Doors")]
+    [SerializeField] private Transform[] doors = new Transform[0];
+    [SerializeField] private Vector3[] doorOffsets = new Vector3[0];
+    [SerializeField] private float doorOpenTime = 4f;
+    [SerializeField] private float doorShake = 0.04f;
+
     public bool IsOpen { get; private set; }
 
     private void Awake()
@@ -34,7 +40,43 @@ public class StageGate : MonoBehaviour
 
         IsOpen = true;
         yield return BurnTrees(this, treesToBurn, burnDuration, burnStagger, emberColor, charredColor);
+        yield return SlideDoors();
         RemoveWalls();
+    }
+
+    private IEnumerator SlideDoors()
+    {
+        if (doors.Length == 0)
+            yield break;
+
+        Vector3[] closed = new Vector3[doors.Length];
+        for (int i = 0; i < doors.Length; i++)
+            closed[i] = doors[i] != null ? doors[i].localPosition : Vector3.zero;
+
+        for (float t = 0f; t < doorOpenTime; t += Time.deltaTime)
+        {
+            float progress = Mathf.SmoothStep(0f, 1f, t / doorOpenTime);
+            Vector3 shake = Random.insideUnitSphere * doorShake * (1f - progress);
+
+            for (int i = 0; i < doors.Length; i++)
+            {
+                if (doors[i] != null)
+                    doors[i].localPosition = closed[i] + DoorOffset(i) * progress + shake;
+            }
+
+            yield return null;
+        }
+
+        for (int i = 0; i < doors.Length; i++)
+        {
+            if (doors[i] != null)
+                doors[i].localPosition = closed[i] + DoorOffset(i);
+        }
+    }
+
+    private Vector3 DoorOffset(int index)
+    {
+        return index < doorOffsets.Length ? doorOffsets[index] : Vector3.zero;
     }
 
     public void OpenImmediately()
@@ -45,6 +87,12 @@ public class StageGate : MonoBehaviour
         {
             if (tree != null)
                 Destroy(tree.gameObject);
+        }
+
+        for (int i = 0; i < doors.Length; i++)
+        {
+            if (doors[i] != null)
+                doors[i].localPosition += DoorOffset(i);
         }
 
         RemoveWalls();
@@ -167,6 +215,13 @@ public class StageGate : MonoBehaviour
         treesToBurn = trees;
         wallsToRemove = walls;
         seal = sealObject;
+    }
+
+    public void EditorSetupDoors(Transform[] doorTransforms, Vector3[] offsets, float openTime)
+    {
+        doors = doorTransforms;
+        doorOffsets = offsets;
+        doorOpenTime = openTime;
     }
 #endif
 }
