@@ -109,6 +109,7 @@ public class Health : MonoBehaviour
 
         isDead = true;
         PlayDeathSound();
+        SpawnDeathParticles();
 
         if (HealingOnDeath > 0)
         {
@@ -151,6 +152,11 @@ public class Health : MonoBehaviour
         audioSource.volume = deathSoundVolume;
         audioSource.Play();
         Destroy(soundObject, deathSound.length);
+    }
+
+    private void SpawnDeathParticles()
+    {
+        Instantiate(Resources.Load<GameObject>("EnemyDeathParticle"), gameObject.transform.position, Quaternion.identity);
     }
 
     private void LaunchCorpse(Vector3 knockback)
