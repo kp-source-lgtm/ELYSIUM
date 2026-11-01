@@ -72,7 +72,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a02cb4e1c44a54a23ab287aebbc878a1, type: 2}
+  - {fileID: 2100000, guid: 0de95aa7e50f32e488066ebe55d0233f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -96,33 +96,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!54 &6612401754432176817
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3158844051838964877}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!136 &4786542539354881045
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -160,6 +133,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   HealingOnDeath: 20
   maximumHealth: 100
+  corpseLifetime: 3
   deathSound: {fileID: 8300000, guid: 901b899f39874a7e8376441982adfeb9, type: 3}
   deathSoundVolume: 1
 --- !u!195 &5078089016781965376
@@ -207,7 +181,9 @@ MonoBehaviour:
   rotationSpeed: 12
   attackGlare: {fileID: 0}
   activeArea: 1
+  activeWave: 1
   activeAfterSeconds: 2
+  bodyRenderer: {fileID: 0}
   aoeRadius: 5
   stunDuration: 3
   groundLayers:
@@ -216,6 +192,7 @@ MonoBehaviour:
   groundProbeHeight: 0.1
   groundProbeDistance: 1
   verticalTolerance: 0.6
+  controllerAnimation: {fileID: 0}
   markerMaterial: {fileID: 2100000, guid: f97d3e3029cf741d5a0f9a283ac2ef9e, type: 2}
   markerColor: {r: 1, g: 0.85, b: 0.1, a: 0.3}
   impactEffect: {fileID: 584207449403360073, guid: b1ae5055f08b8284d9e996465d1d37e3, type: 3}
@@ -238,7 +215,12 @@ MonoBehaviour:
   bodyRenderer: {fileID: 5876396657102392354}
   enemy: {fileID: 4206563921370279856}
   agent: {fileID: 5078089016781965376}
+  animator: {fileID: 0}
   hackDuration: 3
+  hackedStateName: Hacked
+  hackedAnimationTime: 0.8
+  hackedBlendTime: 0.1
+  recoverBlendTime: 0.25
   blastSound: {fileID: 8300000, guid: abc66bcf92dc4f55a358b04e2fe944c9, type: 3}
   blastSoundVolume: 0.7
   glitchSound: {fileID: 8300000, guid: a99e08ac933a409eb0f08f46401012da, type: 3}
@@ -246,3 +228,30 @@ MonoBehaviour:
   soundMinDistance: 18
   soundMaxDistance: 50
   glitchFadeDuration: 0.25
+--- !u!54 &6612401754432176817
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3158844051838964877}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0

@@ -19067,6 +19067,7 @@ MonoBehaviour:
   spawnId: 
   continueSavedProgress: 1
   fallbackScene: 
+  finishesRun: 0
 --- !u!65 &373440377
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19978,7 +19979,7 @@ Transform:
   m_GameObject: {fileID: 499170680}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.04, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -25346,6 +25347,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AreaState
   mode: 1
+--- !u!114 &910000504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910000500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca31e9b229854752aea307b1a4e073dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmbientLoop
+  clip: {fileID: 8300000, guid: ba421820eb2f45c494e7188c926160e6, type: 3}
+  volume: 0.35
+  fadeInDuration: 2
+  spatialBlend: 0
+  minDistance: 4
+  maxDistance: 30
+  stopWhenCombatStarts: 1
+  fadeOutDuration: 3
 --- !u!1 &910000600
 GameObject:
   m_ObjectHideFlags: 0
@@ -25885,6 +25906,8 @@ MonoBehaviour:
   pickupRadius: 2.5
   swordTitle: Rearm
   swordInstruction: Take the sword from the clearing.
+  swordCallout: Pick Up Sword
+  swordCalloutFont: Fonts/Audiowide-Regular
   steps:
   - title: Attack
     key: Left Click
@@ -46105,6 +46128,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHack
   mainCamera: {fileID: 0}
+  selectionTimeScale: 0.2
+  hackCooldown: 3
 --- !u!114 &1734838191
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54972,26 +54997,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5705539758440290059, guid: 1caa73a6296593c46bb83d678ff6609b, type: 3}
   m_PrefabInstance: {fileID: 1599964381}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &910000504
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 910000500}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca31e9b229854752aea307b1a4e073dc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AmbientLoop
-  clip: {fileID: 8300000, guid: ba421820eb2f45c494e7188c926160e6, type: 3}
-  volume: 0.35
-  fadeInDuration: 2
-  spatialBlend: 0
-  minDistance: 4
-  maxDistance: 30
-  stopWhenCombatStarts: 1
-  fadeOutDuration: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

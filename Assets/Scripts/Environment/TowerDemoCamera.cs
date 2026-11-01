@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Slowly glides the camera between points of interest at the gameplay viewing angle.
 public class TowerDemoCamera : MonoBehaviour
 {
     [SerializeField] private Vector3[] focusPoints =

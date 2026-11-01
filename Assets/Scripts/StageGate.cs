@@ -45,8 +45,11 @@ public class StageGate : MonoBehaviour
             yield break;
 
         IsOpen = true;
-        yield return BurnTrees(this, treesToBurn, burnDuration, burnStagger, emberColor, charredColor);
-        yield return SlideDoors();
+        StartCoroutine(BurnTrees(this, treesToBurn, burnDuration, burnStagger, emberColor, charredColor));
+
+        if (doors.Length > 0)
+            yield return SlideDoors();
+
         RemoveWalls();
     }
 
@@ -165,8 +168,13 @@ public class StageGate : MonoBehaviour
     {
         for (int i = 0; i < trees.Length; i++)
         {
-            if (trees[i] != null)
-                runner.StartCoroutine(BurnTree(trees[i], i * stagger, duration, ember, charred));
+            if (trees[i] == null)
+                continue;
+
+            foreach (Collider blocker in trees[i].GetComponentsInChildren<Collider>())
+                blocker.enabled = false;
+
+            runner.StartCoroutine(BurnTree(trees[i], i * stagger, duration, ember, charred));
         }
 
         yield return new WaitForSeconds(duration + trees.Length * stagger);

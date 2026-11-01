@@ -1346,7 +1346,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a02cb4e1c44a54a23ab287aebbc878a1, type: 2}
+  - {fileID: 2100000, guid: 0de95aa7e50f32e488066ebe55d0233f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1489,7 +1489,12 @@ MonoBehaviour:
   bodyRenderer: {fileID: 6654190811226338427}
   enemy: {fileID: 9155799141514558476}
   agent: {fileID: 9109684689629087249}
+  animator: {fileID: 0}
   hackDuration: 3
+  hackedStateName: Hacked
+  hackedAnimationTime: 0.8
+  hackedBlendTime: 0.1
+  recoverBlendTime: 0.25
   blastSound: {fileID: 8300000, guid: abc66bcf92dc4f55a358b04e2fe944c9, type: 3}
   blastSoundVolume: 0.7
   glitchSound: {fileID: 8300000, guid: a99e08ac933a409eb0f08f46401012da, type: 3}
@@ -2268,7 +2273,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ec4453206b9694c57ac285b2c1ef27e3, type: 2}
+  - {fileID: 2100000, guid: 9ff7db3579f78e344b7a3dc24de748e2, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

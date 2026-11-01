@@ -146,7 +146,7 @@ public class StageDirector : MonoBehaviour
             StartCoroutine(ShowBriefly(() => prompt.Complete("STAGE CLEAR"), clearedDuration));
 
         if (exitGate != null)
-            yield return exitGate.Open();
+            StartCoroutine(exitGate.Open());
 
         Cleared?.Invoke(this);
     }

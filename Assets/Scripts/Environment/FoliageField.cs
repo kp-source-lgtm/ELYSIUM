@@ -2,9 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Builds low-poly grass, flowers, leaves, bushes and moss at load time from compact instance data,
-// so the scene stores a few floats per plant instead of hundreds of thousands of vertices.
-// Vertex colour alpha carries the wind weight for the LateBloomers/Environment/Foliage shader.
 [ExecuteAlways]
 public class FoliageField : MonoBehaviour
 {
@@ -235,7 +232,6 @@ public class FoliageField : MonoBehaviour
         readonly List<Color> c = new List<Color>();
         readonly List<int> t = new List<int>();
 
-        // Flat-shaded triangle; if `inside` is given, the normal is turned to face away from it.
         public void Tri(Vector3 a, Vector3 b, Vector3 d, Color ca, Color cb, Color cd, Vector3? inside = null)
         {
             var nrm = Vector3.Cross(b - a, d - a).normalized;

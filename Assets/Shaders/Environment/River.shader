@@ -1,5 +1,3 @@
-// Flowing stream surface for generated river ribbons.
-// Mesh UVs: x = across the stream (-1 bank .. 1 bank), y = metres downstream. Needs mesh tangents.
 Shader "LateBloomers/Environment/River"
 {
     Properties
@@ -65,7 +63,6 @@ Shader "LateBloomers/Environment/River"
             return lerp(lerp(a, b, u.x), lerp(c, d, u.x), u.y);
         }
 
-        // Two layers of ripples drifting downstream at different speeds.
         float ripples(float2 p, float t)
         {
             float s = _RippleScale;

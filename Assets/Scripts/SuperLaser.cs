@@ -272,8 +272,6 @@ public class SuperLaser : MonoBehaviour
         if (beamMaterial == null)
             return;
 
-        // useWorldSpace writes world positions into the mesh and this object is never
-        // moved off the origin, so the shader's object space matches these coordinates
         Vector3 beamAxis = endPoint - origin;
         beamAxis = beamAxis.sqrMagnitude > 0.0001f
             ? beamAxis.normalized

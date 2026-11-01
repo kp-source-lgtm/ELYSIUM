@@ -163,7 +163,9 @@ public class Area3Encounter : MonoBehaviour
         {
             GameProgress.SetCheckpoint(i);
             yield return RunStep(i);
-            yield return new WaitForSeconds(delayBetweenSteps);
+
+            if (i < steps.Length - 1)
+                yield return new WaitForSeconds(delayBetweenSteps);
         }
 
         GameProgress.SetCheckpoint(steps.Length);
@@ -172,10 +174,7 @@ public class Area3Encounter : MonoBehaviour
 
         GameProgress.CompleteTutorial(UnlockedThrough(steps.Length - 1), nextScene, nextSpawnId);
 
-        yield return BurnOpening();
-
-        if (exitTrigger != null)
-            exitTrigger.SetActive(true);
+        OpenExit();
 
         yield return new WaitForSeconds(finishedPromptDuration);
         prompt.Hide();
@@ -328,15 +327,18 @@ public class Area3Encounter : MonoBehaviour
     private void OnEnemyHacked() => CountGoal(TutorialGoal.Hack);
     private void OnSuperchargeFired() => CountGoal(TutorialGoal.Supercharge);
 
-    private IEnumerator BurnOpening()
+    private void OpenExit()
     {
-        yield return StageGate.BurnTrees(this, treesToBurn, burnDuration, burnStagger, emberColor, charredColor);
-
         foreach (GameObject wall in wallsToRemove)
         {
             if (wall != null)
                 Destroy(wall);
         }
+
+        if (exitTrigger != null)
+            exitTrigger.SetActive(true);
+
+        StartCoroutine(StageGate.BurnTrees(this, treesToBurn, burnDuration, burnStagger, emberColor, charredColor));
     }
 
     private void BuildNavMesh()
