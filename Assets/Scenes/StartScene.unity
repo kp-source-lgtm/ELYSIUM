@@ -1293,6 +1293,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 451528, guid: 78c29697749a6d44e964f9a0cf83d77a, type: 3}
   m_PrefabInstance: {fileID: 794567256}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &162833353
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1667062193093005655, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_Name
+      value: EnemyDeathParticle (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.433055
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.000000974775
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.0795946
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
 --- !u!4 &163835537 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 498466, guid: 5c3cbac9d5eae3844a928d36e6dbd1a6, type: 3}
@@ -1882,7 +1939,12 @@ MonoBehaviour:
   bodyRenderer: {fileID: 751430058}
   enemy: {fileID: 0}
   agent: {fileID: 0}
+  animator: {fileID: 0}
   hackDuration: 3
+  hackedStateName: Hacked
+  hackedAnimationTime: 0.8
+  hackedBlendTime: 0.1
+  recoverBlendTime: 0.25
   blastSound: {fileID: 8300000, guid: abc66bcf92dc4f55a358b04e2fe944c9, type: 3}
   blastSoundVolume: 0.7
   glitchSound: {fileID: 8300000, guid: a99e08ac933a409eb0f08f46401012da, type: 3}
@@ -4496,7 +4558,12 @@ MonoBehaviour:
   bodyRenderer: {fileID: 1915120026}
   enemy: {fileID: 0}
   agent: {fileID: 0}
+  animator: {fileID: 0}
   hackDuration: 3
+  hackedStateName: Hacked
+  hackedAnimationTime: 0.8
+  hackedBlendTime: 0.1
+  recoverBlendTime: 0.25
   blastSound: {fileID: 8300000, guid: abc66bcf92dc4f55a358b04e2fe944c9, type: 3}
   blastSoundVolume: 0.7
   glitchSound: {fileID: 8300000, guid: a99e08ac933a409eb0f08f46401012da, type: 3}
@@ -10051,7 +10118,12 @@ MonoBehaviour:
   bodyRenderer: {fileID: 1530913789}
   enemy: {fileID: 0}
   agent: {fileID: 0}
+  animator: {fileID: 0}
   hackDuration: 3
+  hackedStateName: Hacked
+  hackedAnimationTime: 0.8
+  hackedBlendTime: 0.1
+  recoverBlendTime: 0.25
   blastSound: {fileID: 8300000, guid: abc66bcf92dc4f55a358b04e2fe944c9, type: 3}
   blastSoundVolume: 0.7
   glitchSound: {fileID: 8300000, guid: a99e08ac933a409eb0f08f46401012da, type: 3}
@@ -10631,7 +10703,12 @@ MonoBehaviour:
   bodyRenderer: {fileID: 1032667570}
   enemy: {fileID: 0}
   agent: {fileID: 0}
+  animator: {fileID: 0}
   hackDuration: 3
+  hackedStateName: Hacked
+  hackedAnimationTime: 0.8
+  hackedBlendTime: 0.1
+  recoverBlendTime: 0.25
   blastSound: {fileID: 8300000, guid: abc66bcf92dc4f55a358b04e2fe944c9, type: 3}
   blastSoundVolume: 0.7
   glitchSound: {fileID: 8300000, guid: a99e08ac933a409eb0f08f46401012da, type: 3}
@@ -10701,6 +10778,67 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 5166d739d26f73246a2623515169479e, type: 3}
   m_PrefabInstance: {fileID: 1353520266}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1233583426
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1218772826535938126, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: looping
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1667062193093005655, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_Name
+      value: EnemyDeathParticle
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.5334548
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0000007768522
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 6.799915
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
 --- !u!4 &1250691923 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 498466, guid: 5c3cbac9d5eae3844a928d36e6dbd1a6, type: 3}
@@ -12235,7 +12373,12 @@ MonoBehaviour:
   bodyRenderer: {fileID: 1214326112}
   enemy: {fileID: 0}
   agent: {fileID: 0}
+  animator: {fileID: 0}
   hackDuration: 3
+  hackedStateName: Hacked
+  hackedAnimationTime: 0.8
+  hackedBlendTime: 0.1
+  recoverBlendTime: 0.25
   blastSound: {fileID: 8300000, guid: abc66bcf92dc4f55a358b04e2fe944c9, type: 3}
   blastSoundVolume: 0.7
   glitchSound: {fileID: 8300000, guid: a99e08ac933a409eb0f08f46401012da, type: 3}
@@ -12494,6 +12637,63 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8506802206280759300, guid: 39484d5799f21fb47ad723c7b2b5c358, type: 3}
   m_PrefabInstance: {fileID: 843199860}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1389281204
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1667062193093005655, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_Name
+      value: EnemyDeathParticle (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -7.0808825
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0000002230758
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.5729415
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548123026728505959, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 141e7805e9075f34d9398b203b539d66, type: 3}
 --- !u!1001 &1402077842
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15532,8 +15732,12 @@ MonoBehaviour:
   slashEffectScale: 0.65
   hitEffect: {fileID: 2965222256817593503, guid: 6307e642351444f1aaa37d0e8c9ad4e7, type: 3}
   hitEffectScale: 0.6
-  sparkEffect: {fileID: 8500920156052182585, guid: 830e92a3f95c4b04caf8edd648aed9bd, type: 3}
   effectLifetime: 1
+  sparkEffect: {fileID: 8500920156052182585, guid: 830e92a3f95c4b04caf8edd648aed9bd, type: 3}
+  sparkEffectScale: 0.6
+  sparkConeAngle: 30
+  sparkUpwardTilt: 0.25
+  sparkLifetime: 1.5
   attackSound: {fileID: 8300000, guid: eb1b600056be44dd91fd82120529b2d0, type: 3}
   attackSoundVolume: 1
   weaponPivot: {fileID: 20845150}
@@ -15590,6 +15794,7 @@ MonoBehaviour:
   corpseLifetime: 3
   deathSound: {fileID: 0}
   deathSoundVolume: 1
+  deathParticlesPrefab: {fileID: 0}
 --- !u!114 &1734838188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15642,6 +15847,10 @@ MonoBehaviour:
   muzzle: {fileID: 0}
   muzzleForwardOffset: 1.15
   muzzleHeight: 0.2
+  animator: {fileID: 0}
+  recoilDistance: 1.6
+  recoilDuration: 0.18
+  recoilRecovery: 0.6
 --- !u!114 &1734838190
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15655,6 +15864,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHack
   mainCamera: {fileID: 0}
+  selectionTimeScale: 0.2
+  hackCooldown: 3
 --- !u!114 &1734838191
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16860,7 +17071,12 @@ MonoBehaviour:
   bodyRenderer: {fileID: 626842791}
   enemy: {fileID: 0}
   agent: {fileID: 0}
+  animator: {fileID: 0}
   hackDuration: 3
+  hackedStateName: Hacked
+  hackedAnimationTime: 0.8
+  hackedBlendTime: 0.1
+  recoverBlendTime: 0.25
   blastSound: {fileID: 8300000, guid: abc66bcf92dc4f55a358b04e2fe944c9, type: 3}
   blastSoundVolume: 0.7
   glitchSound: {fileID: 8300000, guid: a99e08ac933a409eb0f08f46401012da, type: 3}
@@ -19131,3 +19347,6 @@ SceneRoots:
   - {fileID: 1216651573}
   - {fileID: 355587214}
   - {fileID: 286304048}
+  - {fileID: 1233583426}
+  - {fileID: 1389281204}
+  - {fileID: 162833353}
