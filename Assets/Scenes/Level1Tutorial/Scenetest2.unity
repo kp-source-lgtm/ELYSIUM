@@ -10205,6 +10205,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHack
   mainCamera: {fileID: 0}
+  selectionTimeScale: 0.2
+  hackCooldown: 3
 --- !u!114 &494759843
 MonoBehaviour:
   m_ObjectHideFlags: 0
