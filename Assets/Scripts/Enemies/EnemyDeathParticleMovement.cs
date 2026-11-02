@@ -8,7 +8,6 @@ public class EnemyDeathParticleMovement : MonoBehaviour
 
     private ParticleSystem deathParticleSystem;
     private ParticleSystem.Particle[] deathParticles = new ParticleSystem.Particle[30];
-    private Vector3 riseDist = new Vector3(0, 1, 0);
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -26,7 +25,7 @@ public class EnemyDeathParticleMovement : MonoBehaviour
     // LateUpdate is called after other Update
     void LateUpdate()
     {
-        if (GetComponent<ParticleSystem>().isPlaying)
+        if (deathParticleSystem.isPlaying)
         {
             int numParticles = deathParticleSystem.GetParticles(deathParticles);
             Vector3 playerPosition = player.position;
