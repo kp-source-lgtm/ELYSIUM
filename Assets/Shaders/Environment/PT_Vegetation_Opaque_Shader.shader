@@ -20,6 +20,7 @@ Shader "Polytope Studio/PT_Vegetation_Opaque_Shader"
 		_WindMovement("Wind Movement", Range( 0 , 10)) = 0.5
 		_WindDensity("Wind Density", Range( 0 , 5)) = 3.3
 		_WindStrength("Wind Strength", Range( 0 , 1)) = 0.3
+		[HideInInspector]_OcclusionFade("Occlusion Fade", Range( 0 , 1)) = 0
 		[HideInInspector] _texcoord( "", 2D ) = "white" {}
 		[HideInInspector] __dirty( "", Int ) = 1
 	}
@@ -43,6 +44,7 @@ Shader "Polytope Studio/PT_Vegetation_Opaque_Shader"
 			float2 uv_texcoord;
 			float3 worldPos;
 			float3 worldNormal;
+			float4 screenPos;
 		};
 
 		uniform float _WindMovement;
@@ -58,6 +60,7 @@ Shader "Polytope Studio/PT_Vegetation_Opaque_Shader"
 		uniform float _SnowFade;
 		uniform float _SnowCoverage;
 		uniform float _Smoothness;
+		uniform float _OcclusionFade;
 
 
 		float3 mod2D289( float3 x ) { return x - floor( x * ( 1.0 / 289.0 ) ) * 289.0; }
@@ -125,6 +128,16 @@ Shader "Polytope Studio/PT_Vegetation_Opaque_Shader"
 
 		void surf( Input i , inout SurfaceOutputStandard o )
 		{
+			#if !defined(UNITY_PASS_SHADOWCASTER)
+			if( _OcclusionFade > 0.001 )
+			{
+				float2 occlusionPixel = floor( ( i.screenPos.xy / max( i.screenPos.w, 0.0001 ) ) * _ScreenParams.xy );
+				float2 occlusionHalf = floor( occlusionPixel * 0.5 );
+				float occlusionFine = frac( occlusionPixel.x * 0.5 + occlusionPixel.y * occlusionPixel.y * 0.75 );
+				float occlusionCoarse = frac( occlusionHalf.x * 0.5 + occlusionHalf.y * occlusionHalf.y * 0.75 );
+				clip( occlusionCoarse * 0.25 + occlusionFine + 0.03 - _OcclusionFade );
+			}
+			#endif
 			float2 uv_BaseTexture2 = i.uv_texcoord;
 			float4 tex2DNode2 = tex2D( _BaseTexture, uv_BaseTexture2 );
 			float4 ase_vertex4Pos = mul( unity_WorldToObject, float4( i.worldPos , 1 ) );

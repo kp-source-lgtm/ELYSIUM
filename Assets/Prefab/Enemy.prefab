@@ -140,7 +140,7 @@ MonoBehaviour:
   maximumHealth: 100
   corpseLifetime: 3
   deathSound: {fileID: 8300000, guid: 38689dab6bef4ba2b95dcb201136b29c, type: 3}
-  deathSoundVolume: 1
+  deathSoundVolume: 0.5
 --- !u!195 &5078089016781965376
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -214,9 +214,9 @@ MonoBehaviour:
   hackedBlendTime: 0.1
   recoverBlendTime: 0.25
   blastSound: {fileID: 8300000, guid: abc66bcf92dc4f55a358b04e2fe944c9, type: 3}
-  blastSoundVolume: 0.7
+  blastSoundVolume: 0.5
   glitchSound: {fileID: 8300000, guid: a99e08ac933a409eb0f08f46401012da, type: 3}
-  glitchSoundVolume: 1
+  glitchSoundVolume: 0.6
   soundMinDistance: 18
   soundMaxDistance: 50
   glitchFadeDuration: 0.25
@@ -269,9 +269,9 @@ MonoBehaviour:
   hackedBlendTime: 0.1
   recoverBlendTime: 0.25
   blastSound: {fileID: 8300000, guid: abc66bcf92dc4f55a358b04e2fe944c9, type: 3}
-  blastSoundVolume: 0.7
+  blastSoundVolume: 0.5
   glitchSound: {fileID: 8300000, guid: a99e08ac933a409eb0f08f46401012da, type: 3}
-  glitchSoundVolume: 1
+  glitchSoundVolume: 0.6
   soundMinDistance: 18
   soundMaxDistance: 50
   glitchFadeDuration: 0.25

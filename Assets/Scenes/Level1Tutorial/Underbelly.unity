@@ -28730,9 +28730,9 @@ MonoBehaviour:
   parryShieldScale: 1
   parryShieldWarmup: 0.5
   parrySound: {fileID: 8300000, guid: 75f78fe1bb3f4124b8cb6ec91adb4ebd, type: 3}
-  parrySoundVolume: 2
+  parrySoundVolume: 0.6
   parryHitSound: {fileID: 8300000, guid: 2d026d19224626b49bd35920b3cb7f03, type: 3}
-  parryHitSoundVolume: 3
+  parryHitSoundVolume: 0.7
   parryZoomAmount: 0.12
   parryZoomDuration: 0.15
   parryVignetteColor: {r: 1, g: 1, b: 1, a: 1}
@@ -28754,7 +28754,7 @@ MonoBehaviour:
   maximumHealth: 100
   corpseLifetime: 3
   deathSound: {fileID: 0}
-  deathSoundVolume: 1
+  deathSoundVolume: 0.6
 --- !u!114 &1443255489
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28834,7 +28834,7 @@ MonoBehaviour:
   sparkUpwardTilt: 0.25
   sparkLifetime: 1.5
   attackSound: {fileID: 8300000, guid: eb1b600056be44dd91fd82120529b2d0, type: 3}
-  attackSoundVolume: 1
+  attackSoundVolume: 0.5
   weaponPivot: {fileID: 795975964}
   attackPoint: {fileID: 1273323198}
   enemyLayers:
@@ -28861,7 +28861,7 @@ MonoBehaviour:
   dashDuration: 0.18
   dashCooldown: 0.3
   dashSound: {fileID: 8300000, guid: e080e24024874689bf5d35e3427004f4, type: 3}
-  dashSoundVolume: 1
+  dashSoundVolume: 0.5
   mainCamera: {fileID: 0}
   animator: {fileID: 419172642}
 --- !u!114 &1443255492

@@ -24,6 +24,8 @@ public class FoliageField : MonoBehaviour
     [SerializeField] private List<Vector4> bushes = new List<Vector4>();
     [Tooltip("xyz = centre, w = radius")]
     [SerializeField] private List<Vector4> moss = new List<Vector4>();
+    [Tooltip("Chunks deleted in the editor. Remove an entry to bring that chunk back.")]
+    [SerializeField] private List<Vector2Int> removedChunks = new List<Vector2Int>();
 
     static readonly Color[] GrassTips =
     {
@@ -41,6 +43,8 @@ public class FoliageField : MonoBehaviour
     static readonly Color MossColor = new Color(0.3f, 0.47f, 0.16f, 0f);
 
     private readonly List<GameObject> spawned = new List<GameObject>();
+    private readonly List<Vector2Int> spawnedChunks = new List<Vector2Int>();
+    private int builtRemovedCount;
     private System.Random rng;
 
     public void Configure(Material foliageMaterial, bool shadows, List<Vector4> grassTufts, List<Vector4> flowerTufts,
@@ -58,12 +62,80 @@ public class FoliageField : MonoBehaviour
         Rebuild();
     }
 
-    private void OnEnable() => Rebuild();
-    private void OnDisable() => Clear();
+    private void OnEnable()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.hierarchyChanged += ForgetDeletedChunks;
+        UnityEditor.Undo.undoRedoPerformed += RebuildAfterUndo;
+#endif
+        Rebuild();
+    }
+
+    private void OnDisable()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.hierarchyChanged -= ForgetDeletedChunks;
+        UnityEditor.Undo.undoRedoPerformed -= RebuildAfterUndo;
+#endif
+        Clear();
+    }
+
+#if UNITY_EDITOR
+    private void ForgetDeletedChunks()
+    {
+        if (this == null || Application.isPlaying)
+            return;
+
+        bool changed = false;
+        for (int i = spawned.Count - 1; i >= 0; i--)
+        {
+            if (spawned[i] != null)
+                continue;
+            if (!changed)
+                UnityEditor.Undo.RecordObject(this, "Delete Foliage Chunk");
+            changed = true;
+            if (!removedChunks.Contains(spawnedChunks[i]))
+                removedChunks.Add(spawnedChunks[i]);
+            spawned.RemoveAt(i);
+            spawnedChunks.RemoveAt(i);
+        }
+
+        if (!changed)
+            return;
+        builtRemovedCount = removedChunks.Count;
+        UnityEditor.EditorUtility.SetDirty(this);
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene);
+    }
+
+    private void RebuildAfterUndo()
+    {
+        if (this == null || Application.isPlaying)
+            return;
+
+        bool stale = builtRemovedCount != removedChunks.Count;
+        foreach (Transform child in transform)
+        {
+            if ((child.gameObject.hideFlags & HideFlags.DontSave) != 0 && !spawned.Contains(child.gameObject))
+                stale = true;
+        }
+        if (stale)
+            Rebuild();
+    }
+#endif
 
     public void Rebuild()
     {
         Clear();
+        for (int i = transform.childCount - 1; i >= 0; i--)
+        {
+            var child = transform.GetChild(i).gameObject;
+            if ((child.hideFlags & HideFlags.DontSave) == 0)
+                continue;
+            var mf = child.GetComponent<MeshFilter>();
+            if (mf != null) Discard(mf.sharedMesh);
+            Discard(child);
+        }
+        builtRemovedCount = removedChunks.Count;
         if (material == null)
             return;
 
@@ -88,6 +160,8 @@ public class FoliageField : MonoBehaviour
 
         foreach (var kv in chunks)
         {
+            if (removedChunks.Contains(kv.Key))
+                continue;
             var go = new GameObject($"Foliage {kv.Key.x},{kv.Key.y}") { hideFlags = HideFlags.DontSave | HideFlags.NotEditable };
             go.transform.SetParent(transform, false);
             var mesh = kv.Value.ToMesh(go.name);
@@ -96,6 +170,7 @@ public class FoliageField : MonoBehaviour
             mr.sharedMaterial = material;
             mr.shadowCastingMode = castShadows ? ShadowCastingMode.On : ShadowCastingMode.Off;
             spawned.Add(go);
+            spawnedChunks.Add(kv.Key);
         }
     }
 
@@ -109,6 +184,7 @@ public class FoliageField : MonoBehaviour
             Discard(go);
         }
         spawned.Clear();
+        spawnedChunks.Clear();
     }
 
     private static void Discard(Object o)

@@ -1,0 +1,191 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(PlayerInput))]
+public class Supercharge : MonoBehaviour
+{
+    [Header("Charge")]
+    [SerializeField] private float damageToCharge = 400f;
+
+    [Header("Cannon")]
+    [SerializeField] private GameObject laserPrefab;
+    [SerializeField] private Transform muzzle;
+    [SerializeField] private float muzzleForwardOffset = 1.15f;
+    [SerializeField] private float muzzleHeight = 0.2f;
+
+    [Header("Recoil")]
+    [SerializeField] private Animator animator;
+    [SerializeField] private float recoilDistance = 1.6f;
+    [SerializeField] private float recoilDuration = 0.18f;
+    [SerializeField] private float recoilRecovery = 0.6f;
+
+    private PlayerInput playerInput;
+    private InputAction superchargeAction;
+    private Health ownerHealth;
+    private PlayerController playerController;
+    private PlayerHack hack;
+    private PlayerParry parry;
+    private float currentCharge;
+    private float firingEndTime;
+
+    public float CurrentCharge => currentCharge;
+    public float MaximumCharge => damageToCharge;
+    public bool IsFullyCharged => currentCharge >= damageToCharge;
+    public bool IsFiring => Time.time < firingEndTime;
+    public float NormalizedCharge =>
+        damageToCharge > 0f
+            ? Mathf.Clamp01(currentCharge / damageToCharge)
+            : 0f;
+
+    public bool SuperchargeUnlocked { get; set; } = true;
+
+    public event Action<float, float> ChargeChanged;
+    public event Action Fired;
+
+    private void Awake()
+    {
+        playerInput = GetComponent<PlayerInput>();
+        if (playerInput != null && playerInput.actions != null)
+            superchargeAction = playerInput.actions.FindAction("Supercharge");
+
+        ownerHealth = GetComponent<Health>();
+        playerController = GetComponent<PlayerController>();
+        hack = GetComponent<PlayerHack>();
+        parry = GetComponent<PlayerParry>();
+
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
+        if (muzzle == null)
+            CreateMuzzle();
+
+        currentCharge = 0f;
+        NotifyChargeChanged();
+    }
+
+    private void Update()
+    {
+        if (playerController != null && playerController.IsStunned)
+            return;
+
+        if (playerController != null && !playerController.InCombat)
+            return;
+
+        if (SuperchargeUnlocked && WasSuperPressed())
+            TryFire();
+    }
+
+    public void AddCharge(float amount)
+    {
+        if (amount <= 0f || IsFullyCharged)
+            return;
+
+        currentCharge = Mathf.Min(currentCharge + amount, damageToCharge);
+        NotifyChargeChanged();
+
+        if (IsFullyCharged)
+            FlashChargedVignette();
+    }
+
+    private void FlashChargedVignette()
+    {
+        if (parry != null)
+            parry.FlashParryVignette();
+        else
+            DamageFeedback.FlashVignette(Color.white, 0.5f, 0.3f);
+    }
+
+    private bool WasSuperPressed()
+    {
+        if (superchargeAction != null)
+            return superchargeAction.WasPressedThisFrame();
+
+        Keyboard keyboard = Keyboard.current;
+        return keyboard != null && keyboard.leftShiftKey.wasPressedThisFrame;
+    }
+
+    private void TryFire()
+    {
+        if (!IsFullyCharged || IsFiring)
+            return;
+
+        if (hack != null && hack.IsSelecting)
+            return;
+
+        FireLaser();
+        currentCharge = 0f;
+        NotifyChargeChanged();
+        Fired?.Invoke();
+    }
+
+    public void GetAim(out Vector3 origin, out Vector3 direction)
+    {
+        direction = transform.forward;
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude < 0.01f)
+            direction = Vector3.forward;
+        else
+            direction.Normalize();
+
+        origin = muzzle != null
+            ? muzzle.position
+            : transform.position
+                + Vector3.up * muzzleHeight
+                + direction * muzzleForwardOffset;
+    }
+
+    private void FireLaser()
+    {
+        GameObject laserObject = laserPrefab != null
+            ? Instantiate(laserPrefab)
+            : new GameObject("SuperLaser");
+
+        SuperLaser laser = laserObject.GetComponent<SuperLaser>();
+        if (laser == null)
+            laser = laserObject.AddComponent<SuperLaser>();
+
+        firingEndTime = Time.time + laser.TotalDuration;
+
+        if (playerController != null)
+        {
+            playerController.LockMovement(laser.TotalDuration);
+            playerController.FaceAim(laser.TotalDuration);
+        }
+
+        if (animator != null)
+        {
+            animator.ResetTrigger("CannonFire");
+            animator.SetTrigger("CannonCharge");
+        }
+
+        laser.Initialize(this, ownerHealth);
+    }
+
+    public void OnLaserFired(Vector3 direction)
+    {
+        if (animator != null)
+            animator.SetTrigger("CannonFire");
+
+        if (playerController != null)
+            playerController.StartLunge(-direction, recoilDistance, recoilDuration, recoilRecovery);
+    }
+
+    private void CreateMuzzle()
+    {
+        GameObject muzzleObject = new GameObject("CannonMuzzle");
+        muzzleObject.transform.SetParent(transform, false);
+        muzzleObject.transform.localPosition = new Vector3(
+            0f,
+            muzzleHeight,
+            muzzleForwardOffset
+        );
+        muzzle = muzzleObject.transform;
+    }
+
+    private void NotifyChargeChanged()
+    {
+        ChargeChanged?.Invoke(currentCharge, damageToCharge);
+    }
+}
