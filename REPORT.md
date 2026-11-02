@@ -254,7 +254,7 @@ This particle system triggers upon killing an enemy. When an enemy dies, its mod
   <p align="center"><em>An enemy's energy being absorbed.</em></p>
 </p>
 
-As the particle effect only triggers once upon an enemy's death, it's set to non-looping, with a duration of 0.5 seconds and particle lifetime of 1.5 seconds for a quick burst of particles. Additionally, the particle's "Color over Lifetime" and "Size over Lifetime" attributes emphasize that it's being absorbed by the player instead of simply fading away, with each particle growing in size and colour while fading in, but not fading out. Each particle also has a trail behind it to contribute to it being a "ball of energy".
+As the particle effect only triggers once upon an enemy's death, it's set to non-looping, with a duration of 0.5 seconds and particle lifetime of 1.5 seconds for a quick burst of particles. Additionally, the particle's "Color over Lifetime" and "Size over Lifetime" attributes emphasise that it's being absorbed by the player instead of simply fading away, with each particle growing in size and colour while fading in, but not fading out. Each particle also has a trail behind it to contribute to it being a "ball of energy".
 
 Randomness is used to modify the number of particles spawned, as well as their position. The "Rate over Time" parameter is randomised between 10 and 20. This can be increased to drop more particles for larger and more difficult enemies, further reinforcing the feeling of absorbing the enemy's energy.
 
