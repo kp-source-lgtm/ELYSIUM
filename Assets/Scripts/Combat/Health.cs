@@ -11,6 +11,8 @@ public class Health : MonoBehaviour
     [Header("Sound")]
     [SerializeField] private AudioClip deathSound;
     [SerializeField] private float deathSoundVolume = 1f;
+    [SerializeField] private AudioClip hurtSound;
+    [SerializeField] private float hurtSoundVolume = 0.8f;
 
     private int currentHealth;
     private bool isDead;
@@ -74,6 +76,7 @@ public class Health : MonoBehaviour
         if (GetComponent<PlayerController>() != null)
         {
             DamageFeedback.Play();
+            PlayHurtSound();
 
             if (hitFeedback != null)
                 hitFeedback.Flash();
@@ -153,6 +156,19 @@ public class Health : MonoBehaviour
         audioSource.volume = deathSoundVolume;
         audioSource.Play();
         Destroy(soundObject, deathSound.length);
+    }
+
+    private void PlayHurtSound()
+    {
+        if (hurtSound == null)
+            return;
+
+        GameObject soundObject = new GameObject("HurtSound");
+        AudioSource audioSource = soundObject.AddComponent<AudioSource>();
+        audioSource.clip = hurtSound;
+        audioSource.volume = hurtSoundVolume;
+        audioSource.Play();
+        Destroy(soundObject, hurtSound.length);
     }
 
     private void SpawnDeathParticles()

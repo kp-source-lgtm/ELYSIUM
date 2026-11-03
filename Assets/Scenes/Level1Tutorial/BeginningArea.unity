@@ -23460,6 +23460,8 @@ MonoBehaviour:
   corpseLifetime: 3
   deathSound: {fileID: 0}
   deathSoundVolume: 0.6
+  hurtSound: {fileID: 8300000, guid: 72477f7610134847856a7ec041908df8, type: 3}
+  hurtSoundVolume: 0.8
 --- !u!114 &1734838188
 MonoBehaviour:
   m_ObjectHideFlags: 0

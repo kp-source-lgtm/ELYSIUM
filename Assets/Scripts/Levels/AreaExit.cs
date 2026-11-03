@@ -9,6 +9,8 @@ public class AreaExit : MonoBehaviour
     [SerializeField] private string fallbackScene;
     [SerializeField] private bool finishesRun;
 
+    private bool leaving;
+
     private void Reset()
     {
         GetComponent<Collider>().isTrigger = true;
@@ -16,7 +18,7 @@ public class AreaExit : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.GetComponent<PlayerController>() == null)
+        if (leaving || other.GetComponent<PlayerController>() == null)
             return;
 
         if (finishesRun)
@@ -24,12 +26,19 @@ public class AreaExit : MonoBehaviour
             if (RunEndCard.Playing)
                 return;
 
+            leaving = true;
             GameProgress.FinishRun();
             RunEndCard.Play(GameProgress.LastRunSeconds, Leave);
             return;
         }
 
+        leaving = true;
         Leave();
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        OnTriggerEnter(other);
     }
 
     private void Leave()

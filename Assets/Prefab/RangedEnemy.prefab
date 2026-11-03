@@ -139,7 +139,7 @@ MonoBehaviour:
   HealingOnDeath: 20
   maximumHealth: 100
   corpseLifetime: 3
-  deathSound: {fileID: 8300000, guid: 38689dab6bef4ba2b95dcb201136b29c, type: 3}
+  deathSound: {fileID: 8300000, guid: 4e52105d160445cc89bef8ad13193169, type: 3}
   deathSoundVolume: 0.5
 --- !u!195 &8053009750544835502
 NavMeshAgent:
