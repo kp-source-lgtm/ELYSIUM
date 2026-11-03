@@ -29346,7 +29346,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb1caea512d9e164d8e3712421a4fa48, type: 2}
+  - {fileID: 2100000, guid: 5c6b6e45c5b5b2742a04fe3cb2f89dd1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -30284,7 +30284,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb1caea512d9e164d8e3712421a4fa48, type: 2}
+  - {fileID: 2100000, guid: 5c6b6e45c5b5b2742a04fe3cb2f89dd1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -50774,7 +50774,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Postprocessing.Runtime::UnityEngine.Rendering.PostProcessing.PostProcessVolume
-  sharedProfile: {fileID: 11400000, guid: bf02f4ea3d174164b99cf781c4be99db, type: 2}
+  sharedProfile: {fileID: 11400000, guid: 466df5fa14e494f42815633e03a8f724, type: 2}
   isGlobal: 1
   blendDistance: 0
   weight: 1
@@ -85918,7 +85918,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb1caea512d9e164d8e3712421a4fa48, type: 2}
+  - {fileID: 2100000, guid: 5c6b6e45c5b5b2742a04fe3cb2f89dd1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

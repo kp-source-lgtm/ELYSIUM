@@ -99,6 +99,15 @@ public class Health : MonoBehaviour
     }
 
 
+    public void SetCurrentHealth(int value)
+    {
+        if (isDead)
+            return;
+
+        currentHealth = Mathf.Clamp(value, 1, maximumHealth);
+        NotifyHealthChanged();
+    }
+
     public void Heal(int amount)
     {
         if (isDead || currentHealth <= 0 || amount <= 0)

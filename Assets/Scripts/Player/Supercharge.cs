@@ -100,6 +100,12 @@ public class Supercharge : MonoBehaviour
             FlashChargedVignette();
     }
 
+    public void SetCharge(float value)
+    {
+        currentCharge = Mathf.Clamp(value, 0f, damageToCharge);
+        NotifyChargeChanged();
+    }
+
     private void FlashChargedVignette()
     {
         if (parry != null)

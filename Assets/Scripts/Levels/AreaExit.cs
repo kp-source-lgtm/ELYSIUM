@@ -48,16 +48,24 @@ public class AreaExit : MonoBehaviour
             if (!string.IsNullOrEmpty(fallbackScene) && !Application.CanStreamedLevelBeLoaded(sceneName))
             {
                 GameProgress.SetDestination(sceneName, spawnId);
+                CarryPlayerStats();
                 GameProgress.Travel(fallbackScene, null, EntryReason.Menu);
                 return;
             }
 
+            CarryPlayerStats();
             GameProgress.Travel(sceneName, spawnId, EntryReason.NewArea);
             return;
         }
 
         if (!GameProgress.Continue())
             GameProgress.Travel(sceneName, spawnId, EntryReason.Menu);
+    }
+
+    private void CarryPlayerStats()
+    {
+        if (!finishesRun)
+            GameProgress.CarryPlayerStats(FindAnyObjectByType<PlayerController>());
     }
 
 #if UNITY_EDITOR

@@ -14,6 +14,7 @@ public enum EntryReason
 public static class GameProgress
 {
     public const int NoCheckpoint = -1;
+    private const int NoCarry = -1;
 
     private const string FileName = "progress.json";
 
@@ -31,6 +32,8 @@ public static class GameProgress
         public bool runFinished;
         public float lastRunSeconds;
         public float bestRunSeconds;
+        public int carriedHealth = NoCarry;
+        public float carriedCharge = NoCarry;
     }
 
     private const int CurrentLayout = 3;
@@ -38,6 +41,7 @@ public static class GameProgress
 
     private static SaveData data = new SaveData { layout = CurrentLayout };
     private static bool travelled;
+    private static bool carryPending;
 
     public static EntryReason Entry { get; private set; } = EntryReason.NewArea;
 
@@ -63,7 +67,10 @@ public static class GameProgress
     {
         Entry = EntryReason.NewArea;
         travelled = false;
+        carryPending = false;
         Load();
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     public static void Travel(string scene, string spawnId, EntryReason reason)
@@ -82,8 +89,12 @@ public static class GameProgress
             data.currentScene = scene;
             data.spawnId = spawnId;
             data.checkpoint = NoCheckpoint;
+            if (!carryPending)
+                ClearCarriedStats();
             Save();
         }
+
+        carryPending = false;
 
         SceneFader.FadeToScene(scene);
     }
@@ -125,6 +136,7 @@ public static class GameProgress
         {
             data.currentScene = scene.path;
             data.spawnId = null;
+            ClearCarriedStats();
         }
 
         data.checkpoint = checkpoint;
@@ -143,7 +155,47 @@ public static class GameProgress
         data.currentScene = scene;
         data.spawnId = spawnId;
         data.checkpoint = NoCheckpoint;
+        ClearCarriedStats();
         Save();
+    }
+
+    public static void CarryPlayerStats(PlayerController player)
+    {
+        ClearCarriedStats();
+        carryPending = true;
+
+        if (player == null)
+            return;
+
+        if (player.TryGetComponent(out Health health) && !health.IsDead && health.CurrentHealth > 0)
+            data.carriedHealth = health.CurrentHealth;
+
+        if (player.TryGetComponent(out Supercharge supercharge))
+            data.carriedCharge = supercharge.CurrentCharge;
+
+        Save();
+    }
+
+    private static void ClearCarriedStats()
+    {
+        data.carriedHealth = NoCarry;
+        data.carriedCharge = NoCarry;
+    }
+
+    private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (!travelled || Entry == EntryReason.Menu || !IsCurrent(scene))
+            return;
+
+        PlayerController player = UnityEngine.Object.FindAnyObjectByType<PlayerController>();
+        if (player == null)
+            return;
+
+        if (Entry != EntryReason.Retry && data.carriedHealth > 0 && player.TryGetComponent(out Health health))
+            health.SetCurrentHealth(data.carriedHealth);
+
+        if (data.carriedCharge >= 0f && player.TryGetComponent(out Supercharge supercharge))
+            supercharge.SetCharge(data.carriedCharge);
     }
 
     public static void StartRun()
