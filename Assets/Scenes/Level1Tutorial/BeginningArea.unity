@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: c726fc87931190c4bbb0864cd81ac536, type: 2}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 5c18a0c92aa02d54c9b26790ec56c259, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -250,6 +250,7 @@ GameObject:
   - component: {fileID: 11194814}
   - component: {fileID: 11194821}
   - component: {fileID: 11194822}
+  - component: {fileID: 11194823}
   m_Layer: 0
   m_Name: IntroCamera
   m_TagString: Untagged
@@ -415,7 +416,7 @@ Camera:
   m_TargetDisplay: 0
   m_TargetEye: 3
   m_HDR: 1
-  m_AllowMSAA: 1
+  m_AllowMSAA: 0
   m_AllowDynamicResolution: 0
   m_ForceIntoRT: 0
   m_OcclusionCulling: 1
@@ -451,6 +452,86 @@ MonoBehaviour:
   introCamera: {fileID: 11194819}
   mainCamera: {fileID: 330585545}
   transitionDuration: 2
+--- !u!114 &11194822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 11194813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Postprocessing.Runtime::UnityEngine.Rendering.PostProcessing.PostProcessLayer
+  volumeTrigger: {fileID: 330585546}
+  volumeLayer:
+    serializedVersion: 2
+    m_Bits: 1
+  stopNaNPropagation: 1
+  finalBlitToCameraTarget: 0
+  antialiasingMode: 1
+  temporalAntialiasing:
+    jitterSpread: 0.75
+    sharpness: 0.25
+    stationaryBlending: 0.95
+    motionBlending: 0.85
+  subpixelMorphologicalAntialiasing:
+    quality: 2
+  fastApproximateAntialiasing:
+    fastMode: 0
+    keepAlpha: 0
+  fog:
+    enabled: 1
+    excludeSkybox: 1
+  debugLayer:
+    lightMeter:
+      width: 512
+      height: 256
+      showCurves: 1
+    histogram:
+      width: 512
+      height: 256
+      channel: 3
+    waveform:
+      exposure: 0.12
+      height: 256
+    vectorscope:
+      size: 256
+      exposure: 0.12
+    overlaySettings:
+      linearDepth: 0
+      motionColorIntensity: 4
+      motionGridSize: 64
+      colorBlindnessType: 0
+      colorBlindnessStrength: 1
+  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
+  m_ShowToolkit: 0
+  m_ShowCustomSorter: 0
+  breakBeforeColorGrading: 0
+  m_BeforeTransparentBundles: []
+  m_BeforeStackBundles: []
+  m_AfterStackBundles: []
+--- !u!114 &11194823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 11194813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fb648d7112b28d43a48ecea52ed18a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CloudShadows
+  cloudShader: {fileID: 4800000, guid: b43a2700d58033748ad94fea41c72279, type: 3}
+  shadowColor: {r: 0.62, g: 0.64, b: 0.72, a: 1}
+  cloudScale: 16
+  coverage: 0.52
+  softness: 0.05
+  strength: 1
+  shadeProtection: 5
+  windVelocity: {x: 1.4, y: 0.6}
 --- !u!1001 &12039534
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8536,7 +8617,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb1caea512d9e164d8e3712421a4fa48, type: 2}
+  - {fileID: 2100000, guid: 5c6b6e45c5b5b2742a04fe3cb2f89dd1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -8716,6 +8797,7 @@ GameObject:
   - component: {fileID: 910000700}
   - component: {fileID: 941000901}
   - component: {fileID: 1774555290}
+  - component: {fileID: 1774555291}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -8776,7 +8858,7 @@ Camera:
   m_TargetDisplay: 0
   m_TargetEye: 3
   m_HDR: 1
-  m_AllowMSAA: 1
+  m_AllowMSAA: 0
   m_AllowDynamicResolution: 0
   m_ForceIntoRT: 0
   m_OcclusionCulling: 1
@@ -11266,6 +11348,7 @@ MonoBehaviour:
   leafWind: []
   bushes: []
   moss: []
+  removedChunks: []
 --- !u!1 &517235951
 GameObject:
   m_ObjectHideFlags: 0
@@ -15138,6 +15221,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AreaExit
   sceneName: Area2
   spawnId: FromBeginningArea
+  continueSavedProgress: 0
+  fallbackScene: 
+  finishesRun: 0
 --- !u!1 &910000200
 GameObject:
   m_ObjectHideFlags: 0
@@ -15229,6 +15315,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AreaState
   mode: 1
+--- !u!114 &910000504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910000500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca31e9b229854752aea307b1a4e073dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmbientLoop
+  clip: {fileID: 8300000, guid: ba421820eb2f45c494e7188c926160e6, type: 3}
+  volume: 0.35
+  fadeInDuration: 2
+  spatialBlend: 0
+  minDistance: 4
+  maxDistance: 30
+  stopWhenCombatStarts: 0
+  fadeOutDuration: 3
 --- !u!1 &910000600
 GameObject:
   m_ObjectHideFlags: 0
@@ -18028,6 +18134,7 @@ MonoBehaviour:
   - {x: 27.553127, y: 0.05, z: -22.150858, w: 0.7687564}
   - {x: 4.5612097, y: 0.05, z: 31.679226, w: 0.72498137}
   - {x: -2.888443, y: 0.05, z: 27.484507, w: 0.4176277}
+  removedChunks: []
 --- !u!1001 &1174485086
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23353,6 +23460,8 @@ MonoBehaviour:
   dashDistance: 5
   dashDuration: 0.18
   dashCooldown: 0.3
+  dodgeBufferTime: 0.15
+  dashGraceTime: 0.1
   dashSound: {fileID: 8300000, guid: e080e24024874689bf5d35e3427004f4, type: 3}
   dashSoundVolume: 0.5
   mainCamera: {fileID: 330585545}
@@ -23531,6 +23640,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHack
   mainCamera: {fileID: 0}
+  selectionTimeScale: 0.2
+  hackCooldown: 3
 --- !u!114 &1734838191
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24101,6 +24212,26 @@ MonoBehaviour:
   fastMultiplier: 3
   lookSensitivity: 0.15
   player: {fileID: 0}
+--- !u!114 &1774555291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fb648d7112b28d43a48ecea52ed18a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CloudShadows
+  cloudShader: {fileID: 4800000, guid: b43a2700d58033748ad94fea41c72279, type: 3}
+  shadowColor: {r: 0.62, g: 0.64, b: 0.72, a: 1}
+  cloudScale: 16
+  coverage: 0.52
+  softness: 0.05
+  strength: 1
+  shadeProtection: 5
+  windVelocity: {x: 1.4, y: 0.6}
 --- !u!1001 &1792075991
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24716,7 +24847,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Postprocessing.Runtime::UnityEngine.Rendering.PostProcessing.PostProcessVolume
-  sharedProfile: {fileID: 11400000, guid: bf02f4ea3d174164b99cf781c4be99db, type: 2}
+  sharedProfile: {fileID: 11400000, guid: 466df5fa14e494f42815633e03a8f724, type: 2}
   isGlobal: 1
   blendDistance: 0
   weight: 1
@@ -26469,7 +26600,7 @@ Transform:
   m_GameObject: {fileID: 2030223839}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.15, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -27466,26 +27597,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5925433674301824424, guid: f593bc20677ebf14abd27a4853408c68, type: 3}
   m_PrefabInstance: {fileID: 2145677882}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &910000504
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 910000500}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca31e9b229854752aea307b1a4e073dc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AmbientLoop
-  clip: {fileID: 8300000, guid: ba421820eb2f45c494e7188c926160e6, type: 3}
-  volume: 0.35
-  fadeInDuration: 2
-  spatialBlend: 0
-  minDistance: 4
-  maxDistance: 30
-  stopWhenCombatStarts: 0
-  fadeOutDuration: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -27698,63 +27809,3 @@ SceneRoots:
   - {fileID: 1248615646}
   - {fileID: 687794413}
   - {fileID: 11194820}
---- !u!114 &11194822
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 11194813}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Postprocessing.Runtime::UnityEngine.Rendering.PostProcessing.PostProcessLayer
-  volumeTrigger: {fileID: 330585546}
-  volumeLayer:
-    serializedVersion: 2
-    m_Bits: 1
-  stopNaNPropagation: 1
-  finalBlitToCameraTarget: 0
-  antialiasingMode: 1
-  temporalAntialiasing:
-    jitterSpread: 0.75
-    sharpness: 0.25
-    stationaryBlending: 0.95
-    motionBlending: 0.85
-  subpixelMorphologicalAntialiasing:
-    quality: 2
-  fastApproximateAntialiasing:
-    fastMode: 0
-    keepAlpha: 0
-  fog:
-    enabled: 1
-    excludeSkybox: 1
-  debugLayer:
-    lightMeter:
-      width: 512
-      height: 256
-      showCurves: 1
-    histogram:
-      width: 512
-      height: 256
-      channel: 3
-    waveform:
-      exposure: 0.12
-      height: 256
-    vectorscope:
-      size: 256
-      exposure: 0.12
-    overlaySettings:
-      linearDepth: 0
-      motionColorIntensity: 4
-      motionGridSize: 64
-      colorBlindnessType: 0
-      colorBlindnessStrength: 1
-  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
-  m_ShowToolkit: 0
-  m_ShowCustomSorter: 0
-  breakBeforeColorGrading: 0
-  m_BeforeTransparentBundles: []
-  m_BeforeStackBundles: []
-  m_AfterStackBundles: []

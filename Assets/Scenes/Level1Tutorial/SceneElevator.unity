@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 3
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 5c18a0c92aa02d54c9b26790ec56c259, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -196,7 +196,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -687,7 +687,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -957,7 +957,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -24437,7 +24437,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1100001029}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.04977, y: 0.30859, z: -0.01617, w: 0.94975}
+  m_LocalRotation: {x: 0.049770217, y: 0.30859134, z: -0.016170071, w: 0.9497541}
   m_LocalPosition: {x: -1, y: 1.45, z: -1.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -29416,8 +29416,13 @@ MonoBehaviour:
   gameSceneName: Scenes/Level1Tutorial/BeginningArea
   discordUrl: https://discord.gg/nd8M4VHPn
   returningPlayerScene: 
+  runStartScene: Assets/Scenes/Level1Tutorial/Battlefield1.unity
+  runStartSpawnId: FromArea3
   continueButton: {fileID: 62340070}
   disabledLabelColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.6}
+  replayTutorialLabel: REPLAY TUTORIAL
+  labelPadding: 28
+  labelHeightFill: 0.8
 --- !u!4 &1333328791
 Transform:
   m_ObjectHideFlags: 0
@@ -29512,7 +29517,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2

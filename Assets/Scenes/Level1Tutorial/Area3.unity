@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: c726fc87931190c4bbb0864cd81ac536, type: 2}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 5c18a0c92aa02d54c9b26790ec56c259, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -18576,6 +18576,7 @@ GameObject:
   - component: {fileID: 910000700}
   - component: {fileID: 941000901}
   - component: {fileID: 1106212440}
+  - component: {fileID: 1106212441}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -18636,7 +18637,7 @@ Camera:
   m_TargetDisplay: 0
   m_TargetEye: 3
   m_HDR: 1
-  m_AllowMSAA: 1
+  m_AllowMSAA: 0
   m_AllowDynamicResolution: 0
   m_ForceIntoRT: 0
   m_OcclusionCulling: 1
@@ -23047,7 +23048,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Postprocessing.Runtime::UnityEngine.Rendering.PostProcessing.PostProcessVolume
-  sharedProfile: {fileID: 11400000, guid: bf02f4ea3d174164b99cf781c4be99db, type: 2}
+  sharedProfile: {fileID: 11400000, guid: 466df5fa14e494f42815633e03a8f724, type: 2}
   isGlobal: 1
   blendDistance: 0
   weight: 1
@@ -30090,6 +30091,26 @@ MonoBehaviour:
   fastMultiplier: 3
   lookSensitivity: 0.15
   player: {fileID: 0}
+--- !u!114 &1106212441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fb648d7112b28d43a48ecea52ed18a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CloudShadows
+  cloudShader: {fileID: 4800000, guid: b43a2700d58033748ad94fea41c72279, type: 3}
+  shadowColor: {r: 0.62, g: 0.64, b: 0.72, a: 1}
+  cloudScale: 16
+  coverage: 0.52
+  softness: 0.05
+  strength: 1
+  shadeProtection: 3
+  windVelocity: {x: 1.4, y: 0.6}
 --- !u!4 &1118989527 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6251920492078742113, guid: 6cdd667aa0034cd4dadc8d58a65fb098, type: 3}
@@ -44531,7 +44552,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb1caea512d9e164d8e3712421a4fa48, type: 2}
+  - {fileID: 2100000, guid: 5c6b6e45c5b5b2742a04fe3cb2f89dd1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

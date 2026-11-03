@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: c726fc87931190c4bbb0864cd81ac536, type: 2}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 5c18a0c92aa02d54c9b26790ec56c259, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -23824,6 +23824,7 @@ GameObject:
   - component: {fileID: 910000700}
   - component: {fileID: 941000901}
   - component: {fileID: 1106212440}
+  - component: {fileID: 1106212441}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -97361,6 +97362,26 @@ MonoBehaviour:
   fastMultiplier: 3
   lookSensitivity: 0.15
   player: {fileID: 0}
+--- !u!114 &1106212441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fb648d7112b28d43a48ecea52ed18a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CloudShadows
+  cloudShader: {fileID: 4800000, guid: b43a2700d58033748ad94fea41c72279, type: 3}
+  shadowColor: {r: 0.62, g: 0.64, b: 0.72, a: 1}
+  cloudScale: 16
+  coverage: 0.52
+  softness: 0.05
+  strength: 1
+  shadeProtection: 3
+  windVelocity: {x: 1.4, y: 0.6}
 --- !u!1 &1106591642
 GameObject:
   m_ObjectHideFlags: 0

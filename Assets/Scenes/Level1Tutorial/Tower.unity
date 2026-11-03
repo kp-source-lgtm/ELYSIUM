@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 5c18a0c92aa02d54c9b26790ec56c259, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -14234,6 +14234,8 @@ MonoBehaviour:
   dashDistance: 5
   dashDuration: 0.18
   dashCooldown: 0.3
+  dodgeBufferTime: 0.15
+  dashGraceTime: 0.1
   dashSound: {fileID: 8300000, guid: e080e24024874689bf5d35e3427004f4, type: 3}
   dashSoundVolume: 0.5
   mainCamera: {fileID: 0}
@@ -21694,6 +21696,7 @@ MonoBehaviour:
   leafWind: []
   bushes: []
   moss: []
+  removedChunks: []
 --- !u!1 &597791257
 GameObject:
   m_ObjectHideFlags: 0
@@ -78143,6 +78146,7 @@ MonoBehaviour:
   - {x: 23.565937, y: -0.12, z: -6.9210825, w: 0.5380452}
   - {x: 2.7393427, y: 0.24000001, z: -0.7229155, w: 0.5117601}
   - {x: -4.6812444, y: 0.16, z: 15.954865, w: 0.6}
+  removedChunks: []
 --- !u!1001 &1385491703
 PrefabInstance:
   m_ObjectHideFlags: 0
