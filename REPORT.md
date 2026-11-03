@@ -363,9 +363,14 @@ Link to shader source file: [Assets/Shaders/RollingCore.shader](Assets/Shaders/R
 
 Related scripts: [SuperOrb.cs](Assets/Scripts/Player/SuperOrb.cs) (builds the mesh, moves the ball and drives the shader), [Supercharge.cs](Assets/Scripts/Player/Supercharge.cs) (fires the superorb)
 
+<p align="center">
+  <img src="Images/rollingCoreGameplay.gif" width="60%">
+  <p align="center"><em>The rolling core assembling, rolling through the battlefield and bursting.</em></p>
+</p>
+
 ##### What the shader is
 
-The RollingCore shader draws the player's super attack. It is a ball that looks like an ancient war-machine core. It has dark, low-poly armour plates held together by glowing amber seams, with molten energy visible through the cracks between them. We designed it to match the rest of the game, which uses dark, flat-shaded low-poly shapes lit by amber light strips.
+The RollingCore shader draws the player's super attack. It is a ball that looks like an ancient war-machine core. It has dark, low-poly armour plates, with molten energy visible through the cracks between them. We designed it to match the rest of the game, which uses dark, flat-shaded low-poly shapes.
 
 Previously in project 1, we implemented a basic laser for the super using Gaussian lighting logic. However, we found several issues that made us want to rework it. First, the laser's effect did not match the art style of the game. Second, the laser didn't feel satisfying to use. Hence the switch to the metallic rolling ball with an explosion at the end.
 
@@ -382,7 +387,12 @@ The ball gives the super a clear visual identity that matches the yellow energy 
 
 ##### What the shader does
 
-The shader draws the same mesh in multiple passes. 
+The shader draws the same mesh in multiple passes. I think just for the sake of understanding, it is also important to show what the ball looks like without the shader.
+
+<p align="center">
+  <img src="Images/rollingCoreNoShader.gif" width="60%">
+  <p align="center"><em>The same super with Unity's Standard shader instead of RollingCore: a plain sphere with no plates, seams, core, assembly or burst.</em></p>
+</p>
 
 **The Core:** One might notice that the plates are not part of the core but rather sit on top of it. Therefore, the core is separate to the plates. The shader draws a sphere shrunk to \~86% (randomly chosen, this seemed to work well) of its size, so it sits inside the plates. Its colour comes from three sine waves (one per axis) multiplied together, which creates moving blobs of heat. Because the pattern uses object-space position, it rolls with the ball. Surfaces facing the camera are made hotter so the core reads as a glowing sphere. The result is then snapped into three hard colour bands (dark orange, amber and white) rather than a smooth gradient.
 
@@ -393,14 +403,6 @@ The shader draws the same mesh in multiple passes. 
 **Fragment stage:** the plates are lit with the same wrapped diffuse and ambient lighting as our enemy shader (`RetroLitEnemy`), so the ball reacts to each level's lighting in the same way. An amber rim light is added at the silhouette. The glowing seams are found from barycentric coordinates (refer to appendix): each pixel checks how close it is to the nearest edge of its triangle, and pixels near an edge are coloured amber. This means the seams need no texture and stay sharp at any size.
 
 To fit the game's PS1-inspired style, the shader also uses three retro techniques. Time advances in steps of 1/12 of a second, so the animation runs at a low frame rate (the same approach as `RetroLitEnemy`). Vertices snap to a grid in view space (the same approach as `RetroLit`). When the ball disappears, pixels are removed in an ordered **Bayer dither** pattern instead of fading out smoothly, which is how older consoles faked transparency.
-
-<p align="center">
-
-  <img src="Images/rollingCoreGameplay.gif" width="60%">
-
-  <p align="center"><em>The rolling core assembling, rolling through the battlefield and bursting.</em></p>
-
-</p>
 
 <p align="center">
 
