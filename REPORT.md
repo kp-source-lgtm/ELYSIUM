@@ -29,7 +29,7 @@ We will recruit participants by casting a wide net and asking as many people as 
 
 Each participant will be sorted into three categories according to their weekly hours spent playing video games:
 
-- A casual player: Less than 6hours per week playing games
+- A casual player: Less than 6 hours per week playing games
   - An individual that plays video games infrequently or not at all
 - An average player: 6 to 10 hours per week playing games
   - An individual that plays games frequently
@@ -237,15 +237,102 @@ We will divide the remaining work fairly based on what needs to be improved and 
 
 ## Evaluation Report
 
-TODO - see specification for details
+### Evaluation Technique 1: Querying - Questionaire
+
+6 participants were recruited for this technique, with 1 casual player, 2 average players, and 3 seasoned players. The results are summarised below:
+
+| Question | Mean | Median | Standard Deviation |
+| --- | --- | --- | --- |
+| The music matched the pace and intensity of the combat. | 4.5 | 5 | 0.84 |
+| The music made me feel more engaged in the fight. | 4.67 | 5 | 0.52 |
+| The music fit the setting of the game (an overgrown, post-war world of machines). | 3.83 | 4 | 1.17 |
+| The music became repetitive or annoying over time. (reverse-scored) | 3.83 | 4.5 | 1.47 |
+| The sound effects made attacks and parries feel satisfying. | 4.17 | 4.5 | 0.98 |
+| I could tell from sound alone when I hit an enemy or got hit. | 3.17 | 3 | 1.17 |
+| The music and sound effects were well balanced (neither drowned the other out). | 3.33 | 3 | 0.52 |
+| I felt absorbed in the game while playing. | 4.5 | 4.5 | 0.55 |
+| The audio made me feel like I was "dancing with death". | 4.33 | 4 | 0.52 |
+
+The questions pertaining to music generally received high scores. While two questions received an average score below 4 ("music fit the setting" and "music became repetitive"), they still had a high median score, along with a high standard deviation, indicating a possibility that participants were divided in their opinion. As most participants rated the music highly, with only some disliking the music, we decided that changing the music was not necessary.
+
+The main issues identified were related to the sound effects, with an average score of 3.17 for "sound effects for hits" and 3.33 for "balance between music and sound effects". Hence, we needed to make changes to the sound effects to increase their clarity. Combined with the data from Technique 3, we identified that the issue was caused by sound effects being too loud.
+
+Using these results, we adjusted the balance of the music and sound effects, and added more audio and visual feedback for when the player or an enemy is hit.
+
+### Evaluation Technique 2: Querying - Interview
+
+### Evaluation Technique 3: Observational - Think Aloud
+
+### Evaluation Technique 4: Observational - Cooperative Evaluation
 
 ## Shaders and Special Effects
 
 TODO - see specification for details
 
+details pasted here too for convenience. delete this later
+
+> Your shader report should include one subsection for each shader, for a total of two subsections. Each subsection should include:
+>
+> - A direct link to the shader source file.
+> - A clear explanation of what the shader does.
+> - An explanation of how the shader is used in your game.
+> - GIFs demonstrating the shader effect in action during gameplay.
+> - A description of any setup required for the shader to function correctly. For example:
+>   - If the shader uses uniform parameters that are set from a C# script, explain what these parameters control, how and why they are set, and provide a direct link to the relevant script.
+>   - If the shader is configured through one or more materials, explain how the materials parameterise the shader, where they are applied in the project, and how they are used.
+> - Details of any external resources consulted, where applicable.
+
+> [!IMPORTANT]
+> You may notice that this report asks for slightly different information from the Project 1 shader report.
+>
+> Even if you plan to reuse or extend a shader from Project 1, make sure you do not simply copy the previous report. Your discussion here should address the requirements of this project specifically.
+
+### Shader Report
+
+#### Shader 1: NAME OF SHADER
+
+Link to shader source file:
+
+#### Shader 2: NAME OF SHADER
+
+Link to shader source file:
+
+### Particle System Report
+
+Link to prefab: https://github.com/feit-comp30019/2026s2-project-2-late-bloomers/blob/main/Assets/Prefab/Resources/EnemyDeathParticle.prefab
+
+This particle system triggers upon killing an enemy. When an enemy dies, its model ragdolls, while some yellow particles representing balls of energy are spawned in its place. These energy balls briefly float in place before flying to and being absorbed by the player, providing a visual indicator for charging up the Cannon Mode special attack. In this way, players are able to see that killing enemies charges the special attack, reminding them of it and hence encouraging them to use the special attack more often.
+
+<p align="center">
+  <img src="Images/oneEnemyMove.gif" width="50%">
+  <p align="center"><em>An enemy's energy being absorbed.</em></p>
+</p>
+
+As the particle effect only triggers once upon an enemy's death, it's set to non-looping, with a duration of 0.5 seconds and particle lifetime of 1.5 seconds for a quick burst of particles. Additionally, the particle's "Color over Lifetime" and "Size over Lifetime" attributes emphasise that it's being absorbed by the player instead of simply fading away, with each particle growing in size and colour while fading in, but not fading out. Each particle also has a trail behind it to contribute to it being a "ball of energy".
+
+Randomness is used to modify the number of particles spawned, as well as their position. The "Rate over Time" parameter is randomised between 10 and 20. This can be increased to drop more particles for larger and more difficult enemies, further reinforcing the feeling of absorbing the enemy's energy.
+
+However, modifying the attributes alone wasn't enough to achieve the desired effects. To have the particles float in place then fly towards the player, we wrote a script, which can be found [here](https://github.com/feit-comp30019/2026s2-project-2-late-bloomers/blob/main/Assets/Scripts/Enemies/EnemyDeathParticleMovement.cs). This script moves the particles towards the player based on the particle's remaining lifetime, so that they always reach the player at the end of their lifetime and don't need to be destroyed by the script itself. For each particle, the script uses the following equation to determine where to move it to on each frame:
+
+$$
+\text{New position} = \text{Old position} + \left( \frac{\text{Player position} - \text{Old position}}{\text{Remaining lifetime}} \times deltaTime \right)
+$$
+
+This equation first calculates the distance between the particle and the player, giving the remaining distance the particle must travel (as a negative value). After, it divides that by the particle's remaining lifetime to get its distance per second, then by the time since the previous frame to get its distance per frame. Finally, that distance is added to the particle's old position to get its new position for the frame.
+
+<p align="center">
+  <img src="Images/multipleEnemies.gif" width="32%">
+  <img src="Images/multipleEnemiesMove.gif" width="40%">
+  <p align="center"><em>Multiple enemies spawning particles upon death.</em></p>
+</p>
+
+
 ## Summary of Contributions
 
-TODO - see specification for details
+- Jack Kooaroon: Level design, Environment design, UI design, Enemies, Evaluation plan (Participants, Data analysis), Data collection (Technique 3), Evaluation report (Technique 3), Gameplay video (Recordings)
+- Felix Huang: Repository setup, Environment design (Old), Evaluation plan (Evaluation techniques, Data collection, proofreading), Data collection (Technique 1), Evaluation report (Technique 1), Gameplay video (Recordings, video editing), Particle system, Particle report, Submission
+- Kayson Wang: Sound, Evaluation plan (Evaluation techniques, Data collection, Timeline), Data collection (Technique 2), Evaluation report (Technique 2), Gameplay video (Recordings), Shader, Shader report
+- Aadi Jain: Enemy models, Evaluation plan (Responsibilities), Data collection (Technique 4), Evaluation report (Technique 4), Gameplay video (Recordings), Shader, Shader report
 
 ## References and External Resources
 
