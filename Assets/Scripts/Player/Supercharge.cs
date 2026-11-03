@@ -9,6 +9,8 @@ public class Supercharge : MonoBehaviour
     [SerializeField] private float damageToCharge = 400f;
 
     [Header("Cannon")]
+    [Tooltip("On: fire the rolling core. Off: fire the original laser beam.")]
+    [SerializeField] private bool useRollingCore = true;
     [SerializeField] private GameObject laserPrefab;
     [SerializeField] private Transform muzzle;
     [SerializeField] private float muzzleForwardOffset = 1.15f;
@@ -40,6 +42,9 @@ public class Supercharge : MonoBehaviour
 
     public bool SuperchargeUnlocked { get; set; } = true;
 
+    // Set by film mode: keeps the super topped up and usable outside of combat.
+    public bool AlwaysAvailable { get; set; }
+
     public event Action<float, float> ChargeChanged;
     public event Action Fired;
 
@@ -66,13 +71,20 @@ public class Supercharge : MonoBehaviour
 
     private void Update()
     {
+        // Refill silently (no "charged" vignette) once the previous shot has finished.
+        if (AlwaysAvailable && !IsFullyCharged && !IsFiring)
+        {
+            currentCharge = damageToCharge;
+            NotifyChargeChanged();
+        }
+
         if (playerController != null && playerController.IsStunned)
             return;
 
-        if (playerController != null && !playerController.InCombat)
+        if (playerController != null && !playerController.InCombat && !AlwaysAvailable)
             return;
 
-        if (SuperchargeUnlocked && WasSuperPressed())
+        if ((SuperchargeUnlocked || AlwaysAvailable) && WasSuperPressed())
             TryFire();
     }
 
@@ -138,6 +150,12 @@ public class Supercharge : MonoBehaviour
 
     private void FireLaser()
     {
+        if (useRollingCore)
+        {
+            FireRollingCore();
+            return;
+        }
+
         GameObject laserObject = laserPrefab != null
             ? Instantiate(laserPrefab)
             : new GameObject("SuperLaser");
@@ -161,6 +179,38 @@ public class Supercharge : MonoBehaviour
         }
 
         laser.Initialize(this, ownerHealth);
+    }
+
+    private void FireRollingCore()
+    {
+        // borrow the laser prefab's sound and burn effect so the two supers stay consistent
+        SuperLaser laserAsset = laserPrefab != null ? laserPrefab.GetComponent<SuperLaser>() : null;
+
+        GameObject orbObject = new GameObject("RollingCore");
+        SuperOrb orb = orbObject.AddComponent<SuperOrb>();
+
+        firingEndTime = Time.time + orb.LockDuration;
+
+        if (playerController != null)
+        {
+            playerController.LockMovement(orb.LockDuration);
+            playerController.FaceAim(orb.LockDuration);
+        }
+
+        if (animator != null)
+        {
+            animator.ResetTrigger("CannonFire");
+            animator.SetTrigger("CannonCharge");
+        }
+
+        orb.Initialize(
+            this,
+            ownerHealth,
+            laserAsset != null ? laserAsset.LaserSound : null,
+            laserAsset != null ? laserAsset.LaserSoundBlastTime : 0f,
+            laserAsset != null ? laserAsset.LaserSoundVolume : 0.6f,
+            laserAsset != null ? laserAsset.BurnEffectPrefab : null
+        );
     }
 
     public void OnLaserFired(Vector3 direction)

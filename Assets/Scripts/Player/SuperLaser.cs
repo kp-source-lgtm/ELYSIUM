@@ -49,6 +49,12 @@ public class SuperLaser : MonoBehaviour
     public float ChargeDuration => chargeDuration;
     public float TotalDuration => chargeDuration + beamDuration + snapDuration;
 
+    // shared with SuperOrb so both supers use the same sound and burn effect
+    public AudioClip LaserSound => laserSound;
+    public float LaserSoundBlastTime => laserSoundBlastTime;
+    public float LaserSoundVolume => laserSoundVolume;
+    public GameObject BurnEffectPrefab => burnEffectPrefab;
+
     private void Awake()
     {
         if (hitLayers.value == 0)
@@ -200,6 +206,11 @@ public class SuperLaser : MonoBehaviour
 
     private void Ignite(GameObject target)
     {
+        Ignite(target, burnEffectPrefab);
+    }
+
+    public static void Ignite(GameObject target, GameObject burnEffectPrefab)
+    {
         if (burnEffectPrefab == null)
             return;
 
@@ -217,7 +228,7 @@ public class SuperLaser : MonoBehaviour
             Instantiate(burnEffectPrefab, target.transform.position, burnEffectPrefab.transform.rotation, target.transform);
     }
 
-    private static void Blacken(GameObject target)
+    public static void Blacken(GameObject target)
     {
         MaterialPropertyBlock block = new MaterialPropertyBlock();
 

@@ -285,6 +285,10 @@ Using these results, we adjusted the balance of the music and sound effects, and
 
 
 
+
+&nbsp;
+
+
 | Group            | Mean difficulty |
 | ---------------- | --------------- |
 | Casual (n = 1)   | 5.0             |
@@ -353,9 +357,95 @@ details pasted here too for convenience. delete this later
 
 ### Shader Report
 
-#### Shader 1: NAME OF SHADER
+#### Shader 1: RollingCore
 
-Link to shader source file:
+Link to shader source file: [Assets/Shaders/RollingCore.shader](Assets/Shaders/RollingCore.shader)
+
+Related scripts: [SuperOrb.cs](Assets/Scripts/Player/SuperOrb.cs) (builds the mesh, moves the ball and drives the shader), [Supercharge.cs](Assets/Scripts/Player/Supercharge.cs) (fires the superorb)
+
+<p align="center">
+  <img src="Images/rollingCoreGameplay.gif" width="60%">
+  <p align="center"><em>The rolling core assembling, rolling through the battlefield and bursting.</em></p>
+</p>
+
+##### What the shader is
+
+The RollingCore shader draws the player's super attack. It is a ball that looks like an ancient war-machine core. It has dark, low-poly armour plates, with molten energy visible through the cracks between them. We designed it to match the rest of the game, which uses dark, flat-shaded low-poly shapes.
+
+Previously in project 1, we implemented a basic laser for the super using Gaussian lighting logic. However, we found several issues that made us want to rework it. First, the laser's effect did not match the art style of the game. Second, the laser didn't feel satisfying to use. Hence the switch to the metallic rolling ball with an explosion at the end.
+
+##### How the shader is used in the game
+
+When the super is fully charged, pressing it spawns the rolling core in front of the player. The attack happens in four stages, and each stage is shown through the shader:
+
+1. **Assemble (0.3s):** the plates start blown apart and fly inward to lock together, while the ball grows to full size. This reuses the burst effect played in reverse.
+2. **Launch:** the camera shakes and the player recoils.
+3. **Roll:** the ball rolls forward and kills every enemy it touches. On a kill, the shell flashes amber and the camera shakes.
+4. **Burst:** when the ball hits a wall or reaches its maximum distance, it explodes and deals area damage, throwing its plates outward in the process.
+
+The ball gives the super a clear visual identity that matches the yellow energy particles which charge it (see the [Particle System Report](#particle-system-report)). It also makes the player's most powerful attack the most visually striking moment in combat.
+
+##### What the shader does
+
+The shader draws the same mesh in multiple passes. I think just for the sake of understanding, it is also important to show what the ball looks like without the shader.
+
+<p align="center">
+  <img src="Images/rollingCoreNoShader.gif" width="60%">
+  <p align="center"><em>The same super with Unity's Standard shader instead of RollingCore: a plain sphere with no plates, seams, core, assembly or burst.</em></p>
+</p>
+
+**The Core:** One might notice that the plates are not part of the core but rather sit on top of it. Therefore, the core is separate to the plates. The shader draws a sphere shrunk to \~86% (randomly chosen, this seemed to work well) of its size, so it sits inside the plates. Its colour comes from three sine waves (one per axis) multiplied together, which creates moving blobs of heat. Because the pattern uses object-space position, it rolls with the ball. Surfaces facing the camera are made hotter so the core reads as a glowing sphere. The result is then snapped into three hard colour bands (dark orange, amber and white) rather than a smooth gradient.
+
+**The Shell:** draws the armour plates.
+
+**Vertex stage:** each triangle is treated as a separate plate. It is shrunk toward its own centre, which opens the gaps that reveal the core, and it can be pushed outward along its normal. Each plate "breathes" (its gap opens and closes on a sine wave), and a per-plate random value puts the plates out of sync so the shell has a pulsing effect. For the final explosion, the `_Burst` uniform widens the gaps and throws the plates outward (creating the effect of the plates "flying out).
+
+**Fragment stage:** the plates are lit with the same wrapped diffuse and ambient lighting as our enemy shader (`RetroLitEnemy`), so the ball reacts to each level's lighting in the same way. An amber rim light is added at the silhouette. The glowing seams are found from barycentric coordinates (refer to appendix): each pixel checks how close it is to the nearest edge of its triangle, and pixels near an edge are coloured amber. This means the seams need no texture and stay sharp at any size.
+
+To fit the game's PS1-inspired style, the shader also uses three retro techniques. Time advances in steps of 1/12 of a second, so the animation runs at a low frame rate (the same approach as `RetroLitEnemy`). Vertices snap to a grid in view space (the same approach as `RetroLit`). When the ball disappears, pixels are removed in an ordered **Bayer dither** pattern instead of fading out smoothly, which is how older consoles faked transparency.
+
+<p align="center">
+
+  <img src="Images/rollingCoreOverShoulder.gif" width="60%">
+
+  <p align="center"><em>Close-up of the rolling core's plates, seams and molten core.</em></p>
+
+</p>
+
+##### Setup
+
+The shader works with a specially built mesh, which [SuperOrb.cs](Assets/Scripts/Player/SuperOrb.cs) generates at runtime (`BuildPlatedSphere`). It starts from an icosahedron and subdivides it, giving 80 triangles. Every triangle gets its own three vertices (allows for independent movement, otherwise would move together with the vertices).
+
+
+| Data                                            | Stored in   | Used for                                                                          |
+| ----------------------------------------------- | ----------- | --------------------------------------------------------------------------------- |
+| Plate centre                                    | `TEXCOORD1` | The point each plate shrinks toward, and the seed for its random breathing timing |
+| Barycentric corner, (1,0,0), (0,1,0) or (0,0,1) | `COLOR`     | Finding plate edges to draw the glowing seams                                     |
+
+
+[SuperOrb.cs](Assets/Scripts/Player/SuperOrb.cs) does not draw anything itself. It drives the shader through these uniforms on its own copy of the material:
+
+
+| Uniform          | What it controls                                  | How and when it is set                                                                              |
+| ---------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `_Burst`         | 0 = plates locked together, 1 = fully blown apart | Goes from 1 to 0 while assembling, and from 0 to 1 during the final burst (eased)                   |
+| `_Fade`          | 0 = fully visible, 1 = fully dithered away        | Goes from 0 to 1 during the burst                                                                   |
+| `_HitFlash`      | How strongly the ball flashes amber               | Set to 1 when an enemy is killed, then fades back to 0                                              |
+| `_BurstDistance` | How far the plates fly out                        | Raised from its material value before the final burst, so the explosion is bigger than the assembly |
+
+
+The shader is configured through [Assets/Materials/Resources/RollingCore.mat](Assets/Materials/Resources/RollingCore.mat). `SuperOrb.cs` loads it. The material exposes the look of the effect so it can be tuned in the Inspector without changing code:
+
+- **Shell:** plate colour, ambient strength, light wrap, seam colour and width, rim colour and power.
+- **Plates:** base gap size, breathing amount and rate, burst distance.
+- **Core:** core scale, the three HDR core colours, pattern scale and number of colour bands.
+- **Retro:** animation steps per second and vertex snap grid size.
+
+##### External resources
+
+- Our own `RetroLit` and `RetroLitEnemy` shaders, for the vertex snapping, stepped time and wrapped diffuse lighting.
+- Unity Manual, [Vertex and fragment shader examples](https://docs.unity3d.com/Manual/SL-VertexFragmentShaderExamples.html), for the lighting and shadow caster passes.
+- Catlike Coding, [Flat and Wireframe Shading](https://catlikecoding.com/unity/tutorials/advanced-rendering/flat-and-wireframe-shading/), for using barycentric coordinates to find triangle edges.
 
 #### Shader 2: NAME OF SHADER
 
