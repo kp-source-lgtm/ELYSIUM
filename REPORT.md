@@ -55,7 +55,7 @@ Our preferred target audience is a casual player or a seasoned player. We will i
   - Key Question: Is the game fun?
 - [Evaluation Technique 4: Observational - Cooperative Evaluation](#evaluation-technique-4-observational---cooperative-evaluation)
   - Focus: Controls
-  - Key Question: Are the controls intuitive? 
+  - Key Question: Are the controls intuitive?
 
 ### Evaluation Technique 1: Querying - Questionaire
 
@@ -112,17 +112,19 @@ Participants will answer the interview questions after playing (around 6 minutes
 - Difficulty rating: We calculate the average for each group. Target: Casual players average between 2.5 and 3.5. Above 3.5 means the game is too hard for our main audience, and below 2.5 means it's too easy.
 - Replay intent: the share of seasoned players answering "Yes". Target: at least half.
 - Open answers: grouped into themes (for example "boss too long" or "didn't see the attack coming"). A theme mentioned by 3 or more participants goes on the "to be changed" list.
-- Logged deaths (from Technique 1) are compared with the answers. If a sub-area has many deaths but players call it "fair", we keep it. If it has many deaths and players call it "unfair", we change it.
+- Observed deaths (counted by the interviewer during the session) are compared with the answers. If a sub-area has many deaths but players call it "fair", we keep it. If it has many deaths and players call it "unfair", we change it.
 
 <b>Sample data:</b>
 
-| Participant | Rating | Unfair? | Replay? | Deaths | Key themes |
-| --- | --- | --- | --- | --- | --- |
-| Casual Player 1 | 3 | No | Maybe | Area 1: 0<br>Area 2: 3 | The ranged enemies' bullet was hard to dodge |
-| Seasoned Player 1 | 2 | No | Yes | Area 1: 0<br>Area 2: 1 | Too easy until area 2 |
-| Casual Player 2 | 5 | Yes | No | Area 1: 2<br>Area 2: 7 | "I didn't know the bullet was coming" |
 
-<b>Sample analysis:</b> Casual average is 4.0 (above target). Both casual players brought up the ranged enemies' bullet, and one called it unfair. In this case, we should try a clearer audio and visual warning before the laser fires.
+| Participant       | Rating | Unfair? | Replay? | Deaths                 | Key themes                                   |
+| ----------------- | ------ | ------- | ------- | ---------------------- | -------------------------------------------- |
+| Casual Player 1   | 3      | No      | Maybe   | Area 1: 0<br>Area 2: 3 | The ranged enemies' bullet was hard to dodge |
+| Seasoned Player 1 | 2      | No      | Yes     | Area 1: 0<br>Area 2: 1 | Too easy until area 2                        |
+| Casual Player 2   | 5      | Yes     | No      | Area 1: 2<br>Area 2: 7 | "I didn't know the bullet was coming"        |
+
+
+<b>Sample analysis:</b> Casual average is 4.0 (above target). Both casual players brought up the ranged enemies' bullet, and one called it unfair. In this case, we should try a clearer audio and visual warning before the bullet fires.
 
 ### Evaluation Technique 3: Observational - Think Aloud
 
@@ -150,11 +152,13 @@ Each comment is coded as positive, negative, or other, and tagged with a game el
 
 <b>Sample data:</b>
 
-| Participant | Time Taken | Positive comments | Negative comments | Other comments | Kept playing? | Observations |
-| --- | --- | --- | --- | --- | --- | --- |
-| Casual Player 1 | 401s | "Dashing through enemies feels so good" (combat)<br>"These aftereffects are cool" (combat) | "Long walk to the next area" (level) | None | Yes | Player enjoyed dashing towards enemies to use basic attack on them.<br>Player only used basic attack, without using super or parry.<br>Died often at first but became much better at the game in time. |
-| Seasoned Player 1 | 233s | "Wow, parrying that laser is satisfying" (combat) | "Every enemy fights the same way" (combat)<br>"These enemies die so easily" (combat) | "I think I can do better on another run" | Yes | Player progressed to second area smoothly when fog faded away.<br>Player laughed when they parried two attacks at once. |
-| Casual Player 2 | 937s | "Slow-mo hack is cool" (hacking) | "Not sure where to go after clearing the room" (level) | None | No | Player struggled to complete the first area. |
+
+| Participant       | Time Taken | Positive comments                                                                          | Negative comments                                                                    | Other comments                           | Kept playing? | Observations                                                                                                                                                                                           |
+| ----------------- | ---------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ---------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Casual Player 1   | 401s       | "Dashing through enemies feels so good" (combat)<br>"These aftereffects are cool" (combat) | "Long walk to the next area" (level)                                                 | None                                     | Yes           | Player enjoyed dashing towards enemies to use basic attack on them.<br>Player only used basic attack, without using super or parry.<br>Died often at first but became much better at the game in time. |
+| Seasoned Player 1 | 233s       | "Wow, parrying that laser is satisfying" (combat)                                          | "Every enemy fights the same way" (combat)<br>"These enemies die so easily" (combat) | "I think I can do better on another run" | Yes           | Player progressed to second area smoothly when fog faded away.<br>Player laughed when they parried two attacks at once.                                                                                |
+| Casual Player 2   | 937s       | "Slow-mo hack is cool" (hacking)                                                           | "Not sure where to go after clearing the room" (level)                               | None                                     | No            | Player struggled to complete the first area.                                                                                                                                                           |
+
 
 <b>Sample analysis:</b> 2 of 3 participants were negative about the level, both about getting between areas. We should look into shortening the walk between areas and make the path forward clearer when the trees part. Only the seasoned player commented on combat difficulty, but the casual players still had fun, so we can look into ways to better cater to the experienced audience while maintaining what made the game fun for casual players.
 
@@ -191,14 +195,16 @@ Additionally, we will look at the frequency of each control use after area 1 to 
 
 <b>Sample analysis:</b>
 
-| Move | Unaided use | First use (median) | Common issues | Possible changes |
-| --- | --- | --- | --- | --- |
-| WASD | 10/10 | 2s | None | None |
-| Attack (Left click) | 10/10 | 5s | None | None |
-| Parry (Right click) | 6/10 | 45s | Unsure when to parry<br>"I keep parrying too early"<br>"How did I not parry that?" | More feedback on enemy attacks<br>Tutorial |
-| Dash (Space) | 8/10 | 40s | Didn't notice they were invulnerable while dashing | Parry effect while dashing<br>Tutorial |
-| Hack (Q) | 4/10 | 89s | Didn't know the ability existed | UI prompt<br>Tutorial |
-| Laser (LShift) | 5/10 | 110s | Didn't understand the charge meter | Clearer visuals |
+
+| Move                | Unaided use | First use (median) | Common issues                                                                      | Possible changes                           |
+| ------------------- | ----------- | ------------------ | ---------------------------------------------------------------------------------- | ------------------------------------------ |
+| WASD                | 10/10       | 2s                 | None                                                                               | None                                       |
+| Attack (Left click) | 10/10       | 5s                 | None                                                                               | None                                       |
+| Parry (Right click) | 6/10        | 45s                | Unsure when to parry<br>"I keep parrying too early"<br>"How did I not parry that?" | More feedback on enemy attacks<br>Tutorial |
+| Dash (Space)        | 8/10        | 40s                | Didn't notice they were invulnerable while dashing                                 | Parry effect while dashing<br>Tutorial     |
+| Hack (Q)            | 4/10        | 89s                | Didn't know the ability existed                                                    | UI prompt<br>Tutorial                      |
+| Laser (LShift)      | 5/10        | 110s               | Didn't understand the charge meter                                                 | Clearer visuals                            |
+
 
 - Since hack, parry, and laser miss the 7/10 target, we need to make them clearer. This could be done through a tutorial or clearer visuals.
 - Participants that did figure out how to hack, parry, and use the laser, were adept at using them beyond area 1. We don't need to make any changes to the attacks or controls themselves.
@@ -241,17 +247,19 @@ We will divide the remaining work fairly based on what needs to be improved and 
 
 6 participants were recruited for this technique, with 1 casual player, 2 average players, and 3 seasoned players. The results are summarised below:
 
-| Question | Mean | Median | Standard Deviation |
-| --- | --- | --- | --- |
-| The music matched the pace and intensity of the combat. | 4.5 | 5 | 0.84 |
-| The music made me feel more engaged in the fight. | 4.67 | 5 | 0.52 |
-| The music fit the setting of the game (an overgrown, post-war world of machines). | 3.83 | 4 | 1.17 |
-| The music became repetitive or annoying over time. (reverse-scored) | 3.83 | 4.5 | 1.47 |
-| The sound effects made attacks and parries feel satisfying. | 4.17 | 4.5 | 0.98 |
-| I could tell from sound alone when I hit an enemy or got hit. | 3.17 | 3 | 1.17 |
-| The music and sound effects were well balanced (neither drowned the other out). | 3.33 | 3 | 0.52 |
-| I felt absorbed in the game while playing. | 4.5 | 4.5 | 0.55 |
-| The audio made me feel like I was "dancing with death". | 4.33 | 4 | 0.52 |
+
+| Question                                                                          | Mean | Median | Standard Deviation |
+| --------------------------------------------------------------------------------- | ---- | ------ | ------------------ |
+| The music matched the pace and intensity of the combat.                           | 4.5  | 5      | 0.84               |
+| The music made me feel more engaged in the fight.                                 | 4.67 | 5      | 0.52               |
+| The music fit the setting of the game (an overgrown, post-war world of machines). | 3.83 | 4      | 1.17               |
+| The music became repetitive or annoying over time. (reverse-scored)               | 3.83 | 4.5    | 1.47               |
+| The sound effects made attacks and parries feel satisfying.                       | 4.17 | 4.5    | 0.98               |
+| I could tell from sound alone when I hit an enemy or got hit.                     | 3.17 | 3      | 1.17               |
+| The music and sound effects were well balanced (neither drowned the other out).   | 3.33 | 3      | 0.52               |
+| I felt absorbed in the game while playing.                                        | 4.5  | 4.5    | 0.55               |
+| The audio made me feel like I was "dancing with death".                           | 4.33 | 4      | 0.52               |
+
 
 The questions pertaining to music generally received high scores. While two questions received an average score below 4 ("music fit the setting" and "music became repetitive"), they still had a high median score, along with a high standard deviation, indicating a possibility that participants were divided in their opinion. As most participants rated the music highly, with only some disliking the music, we decided that changing the music was not necessary.
 
@@ -260,6 +268,62 @@ The main issues identified were related to the sound effects, with an average sc
 Using these results, we adjusted the balance of the music and sound effects, and added more audio and visual feedback for when the player or an enemy is hit.
 
 ### Evaluation Technique 2: Querying - Interview
+
+6 participants were recruited for this technique, with 1 casual player, 2 average players, and 3 seasoned players. The results are summarised below: 
+
+#### Closed questions
+
+
+| Participant | Difficulty (1–5) | Felt unfair? | Replayed to beat it? |
+| ----------- | ---------------- | ------------ | -------------------- |
+| Casual 1    | 5                | Yes          | No                   |
+| Average 1   | 4.5              | Yes          | Yes                  |
+| Average 2   | 4                | Yes          | Yes                  |
+| Seasoned 1  | 4                | Yes          | Yes                  |
+| Seasoned 2  | 3                | Yes          | Yes                  |
+| Seasoned 3  | 4                | Yes          | Yes                  |
+
+
+
+| Group            | Mean difficulty |
+| ---------------- | --------------- |
+| Casual (n = 1)   | 5.0             |
+| Average (n = 2)  | 4.25            |
+| Seasoned (n = 3) | 3.67            |
+| **All (n = 6)**  | **4.08**        |
+
+
+Difficulty: The casual participant rated the game 5, well above our 2.5–3.5 target band. This is our most important result, because casual players are a core part of our target audience. Average players also found the game hard (mean 4.25), and even seasoned players, who should find it challenging, came in slightly above the band (mean 3.67). Only one seasoned participant rated the difficulty as about right (3). Across all groups, the game was too difficult.
+
+Unfairness: All 6 participants said at least one part of the game felt unfair. This shows that there was some core mechanics that had no counterplay, that players felt they had no answer to (see themes below).
+
+Replayability: All 3 seasoned players and 2 average players kept replaying until they beat the level, which clears our target of at least half. The casual player did not replay, which may indicate the game's learning curve is too steep to the point of being demotivating for casual players.
+
+#### Themes from open questions
+
+
+| Theme                                 | Raised by | Description                                                                                                                                           |
+| ------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Time-to-kill on the player is too low | 4 / 6     | Players were "instantly popped" with no chance to react or counter. Enemies dealt too much damage relative to the player's health.                    |
+| AoE attack is too punishing           | 6 / 6     | Being caught by the controller enemy's AoE stunned the player, which nearly always led to death, with no way out once hit.                            |
+| Parry timing is too difficult         | 3 / 6     | Players struggled to time the parry correctly.                                                                                                        |
+| Laser is hard to fire                 | 3 / 6     | The charge-up before the laser fired made it hard to aim and time. It felt like a tool to master rather than a reward for kills (which it should be!) |
+
+
+#### Analysis
+
+Under our plan, a theme raised by 3 or more participants goes on the "to be changed" list, so all four themes qualify. The AoE attack was the only theme raised by every participant, which makes it the highest priority.
+
+The interviews point to one main issue, a steep learning curve with little room for error. Seasoned and average players were willing to push through it, and the replay results show the game is rewarding once mastered. Casual players were overwhelmed before they could learn the mechanics, which goes against the GDD's goal of a game that is "easy to pick up and learn".
+
+#### Changes made
+
+- Laser fires almost instantly: The laser's charge time was reduced from 1.5s to 0.3s ([SuperLaser.cs](Assets/Scripts/Player/SuperLaser.cs)). The laser now feels like a reward for collecting charge from kills, rather than another weapon that has to be timed precisely.
+- Clearer feedback when hit: A sound effect and stronger visual feedback were added for when the player takes damage ([DamageFeedback.cs](Assets/Scripts/Combat/DamageFeedback.cs), [Health.cs](Assets/Scripts/Combat/Health.cs)). Players now notice that they are being hit before their health is gone.
+- Fewer enemies: The number of enemies was reduced across the game's scenes. This lowers the chance of being overwhelmed and gives players, especially casual players, more room to learn the mechanics.
+- Reduce enemy damage so the player survives more hits.
+- Shorten the AoE stun so the player has a chance to escape after being caught.
+- Make parrying more forgiving, with a wider parry window.
 
 ### Evaluation Technique 3: Observational - Think Aloud
 
@@ -282,7 +346,7 @@ details pasted here too for convenience. delete this later
 >   - If the shader is configured through one or more materials, explain how the materials parameterise the shader, where they are applied in the project, and how they are used.
 > - Details of any external resources consulted, where applicable.
 
-> [!IMPORTANT]
+> \[!IMPORTANT\]
 > You may notice that this report asks for slightly different information from the Project 1 shader report.
 >
 > Even if you plan to reuse or extend a shader from Project 1, make sure you do not simply copy the previous report. Your discussion here should address the requirements of this project specifically.
@@ -299,13 +363,16 @@ Link to shader source file:
 
 ### Particle System Report
 
-Link to prefab: https://github.com/feit-comp30019/2026s2-project-2-late-bloomers/blob/main/Assets/Prefab/Resources/EnemyDeathParticle.prefab
+Link to prefab: [https://github.com/feit-comp30019/2026s2-project-2-late-bloomers/blob/main/Assets/Prefab/Resources/EnemyDeathParticle.prefab](https://github.com/feit-comp30019/2026s2-project-2-late-bloomers/blob/main/Assets/Prefab/Resources/EnemyDeathParticle.prefab)
 
 This particle system triggers upon killing an enemy. When an enemy dies, its model ragdolls, while some yellow particles representing balls of energy are spawned in its place. These energy balls briefly float in place before flying to and being absorbed by the player, providing a visual indicator for charging up the Cannon Mode special attack. In this way, players are able to see that killing enemies charges the special attack, reminding them of it and hence encouraging them to use the special attack more often.
 
 <p align="center">
+
   <img src="Images/oneEnemyMove.gif" width="50%">
+
   <p align="center"><em>An enemy's energy being absorbed.</em></p>
+
 </p>
 
 As the particle effect only triggers once upon an enemy's death, it's set to non-looping, with a duration of 0.5 seconds and particle lifetime of 1.5 seconds for a quick burst of particles. Additionally, the particle's "Color over Lifetime" and "Size over Lifetime" attributes emphasise that it's being absorbed by the player instead of simply fading away, with each particle growing in size and colour while fading in, but not fading out. Each particle also has a trail behind it to contribute to it being a "ball of energy".
@@ -321,11 +388,14 @@ $$
 This equation first calculates the distance between the particle and the player, giving the remaining distance the particle must travel (as a negative value). After, it divides that by the particle's remaining lifetime to get its distance per second, then by the time since the previous frame to get its distance per frame. Finally, that distance is added to the particle's old position to get its new position for the frame.
 
 <p align="center">
-  <img src="Images/multipleEnemies.gif" width="32%">
-  <img src="Images/multipleEnemiesMove.gif" width="40%">
-  <p align="center"><em>Multiple enemies spawning particles upon death.</em></p>
-</p>
 
+  <img src="Images/multipleEnemies.gif" width="32%">
+
+  <img src="Images/multipleEnemiesMove.gif" width="40%">
+
+  <p align="center"><em>Multiple enemies spawning particles upon death.</em></p>
+
+</p>
 
 ## Summary of Contributions
 
