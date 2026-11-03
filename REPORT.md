@@ -243,6 +243,34 @@ TODO - see specification for details
 
 TODO - see specification for details
 
+details pasted here too for convenience. delete this later
+
+> Your shader report should include one subsection for each shader, for a total of two subsections. Each subsection should include:
+>
+> - A direct link to the shader source file.
+> - A clear explanation of what the shader does.
+> - An explanation of how the shader is used in your game.
+> - GIFs demonstrating the shader effect in action during gameplay.
+> - A description of any setup required for the shader to function correctly. For example:
+>   - If the shader uses uniform parameters that are set from a C# script, explain what these parameters control, how and why they are set, and provide a direct link to the relevant script.
+>   - If the shader is configured through one or more materials, explain how the materials parameterise the shader, where they are applied in the project, and how they are used.
+> - Details of any external resources consulted, where applicable.
+
+> [!IMPORTANT]
+> You may notice that this report asks for slightly different information from the Project 1 shader report.
+>
+> Even if you plan to reuse or extend a shader from Project 1, make sure you do not simply copy the previous report. Your discussion here should address the requirements of this project specifically.
+
+### Shader Report
+
+#### First Shader
+
+Link to shader source file:
+
+#### Second Shader
+
+Link to shader source file:
+
 ### Particle System Report
 
 Link to prefab: https://github.com/feit-comp30019/2026s2-project-2-late-bloomers/blob/main/Assets/Prefab/Resources/EnemyDeathParticle.prefab
@@ -275,7 +303,10 @@ This equation first calculates the distance between the particle and the player,
 
 ## Summary of Contributions
 
-TODO - see specification for details
+- Jack Kooaroon: Level design, Environment design, UI design, Enemies, Evaluation plan (Participants, Data analysis), Data collection (Technique 3), Evaluation report (Technique 3), Gameplay Video (Recordings)
+- Felix Huang: Repository setup, Environment design (Old), Evaluation plan (Evaluation techniques, Data collection, proofreading), Data collection (Technique 1), Evaluation report (Technique 1), Gameplay Video (Recordings, video editing), Particle system, Particle report, Submission
+- Kayson Wang: Sound, Evaluation plan (Evaluation techniques, Data collection, Timeline), Data collection (Technique 2), Evaluation report (Technique 2), Gameplay Video (Recordings), Shader, Shader report
+- Aadi Jain: Enemy models, Evaluation plan (Responsibilities), Data collection (Technique 4), Evaluation report (Technique 4), Gameplay Video (Recordings), Shader, Shader report
 
 ## References and External Resources
 
