@@ -91,6 +91,8 @@ public class FilmDirector : MonoBehaviour
     private Vector3 tripodPosition;
 
     private bool invincible;
+    private bool infiniteSuper;
+    private Supercharge playerSupercharge;
 
     private bool hudHidden;
     private float nextHudScanTime;
@@ -158,6 +160,7 @@ public class FilmDirector : MonoBehaviour
         settingsCopiedFrom = null;
         player = null;
         playerHealth = null;
+        playerSupercharge = null;
         hiddenCanvases.Clear();
         snapNextFrame = true;
     }
@@ -181,6 +184,12 @@ public class FilmDirector : MonoBehaviour
         {
             invincible = !invincible;
             ShowToast(invincible ? "Invincible ON" : "Invincible OFF");
+        }
+
+        if (keyboard.f11Key.wasPressedThisFrame)
+        {
+            infiniteSuper = !infiniteSuper;
+            ShowToast(infiniteSuper ? "Infinite super ON" : "Infinite super OFF");
         }
 
         if (keyboard.f5Key.wasPressedThisFrame)
@@ -231,11 +240,14 @@ public class FilmDirector : MonoBehaviour
             player = FindPlayer();
             playerHealth = player != null ? player.GetComponent<Health>() : null;
             playerController = player != null ? player.GetComponent<CharacterController>() : null;
+            playerSupercharge = player != null ? player.GetComponent<Supercharge>() : null;
         }
 
         // Re-applied every frame so it survives scene loads and respawned players.
         if (playerHealth != null)
             playerHealth.Invincible = invincible;
+        if (playerSupercharge != null)
+            playerSupercharge.AlwaysAvailable = infiniteSuper;
 
         bool recordingGameView = IsRecording && !RecordFilmCamera;
         bool needFilm = gameplayCamera != null && !recordingGameView
@@ -515,6 +527,8 @@ public class FilmDirector : MonoBehaviour
         string source = RecordFilmCamera ? "film cam" : "game view";
         string time = frozen ? "FROZEN" : Mathf.Approximately(Time.timeScale, 1f) ? "1x" : $"{Time.timeScale:0.##}x";
         string god = invincible ? "   <color=#ffd84a><b>INVINCIBLE</b></color>" : "";
+        if (infiniteSuper)
+            god += "   <color=#ffb347><b>INFINITE SUPER</b></color>";
 
         string status = $"{record}{god}   shot <b>{shotIndex + 1} {CurrentShotName}</b>   rec source <b>{source}</b>   time <b>{time}</b>   HUD <b>{(hudHidden ? "off" : "on")}</b>";
         if (!IsRecording && !string.IsNullOrEmpty(LastSavedClip))
@@ -524,7 +538,7 @@ public class FilmDirector : MonoBehaviour
         {
             status += "\n1-8 shots: Gameplay, Over shoulder, Hero front, Side tracking, Worm's-eye, Close orbit, Tripod, High close" +
                       "\n(press 3 / 4 again to re-aim them off the player's current facing)   V preview corner/full/off" +
-                      "\nF1 free cam (then 7 = tripod there)   F2 invincible   F5 HUD   F6 / hold Ctrl slow-mo   F7 slow amount   F8 freeze" +
+                      "\nF1 free cam (then 7 = tripod there)   F2 invincible   F11 infinite super   F5 HUD   F6 / hold Ctrl slow-mo   F7 slow amount   F8 freeze" +
                       "\nF9 record start/stop   F10 rec source   F12 hide this help";
         }
 
