@@ -239,10 +239,6 @@ We will divide the remaining work fairly based on what needs to be improved and 
 
 ### Evaluation Technique 1: Querying - Questionaire
 
-- How many participants were recruited and their demographics
-- The results of your data analysis and identified issues
-- How your team used this data to inform improvements in your finished game
-
 6 participants were recruited for this technique, with 1 casual player, 2 average players, and 3 seasoned players. The results are summarised below:
 
 | Question | Mean | Median | Standard Deviation |
