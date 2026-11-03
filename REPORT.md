@@ -237,7 +237,37 @@ We will divide the remaining work fairly based on what needs to be improved and 
 
 ## Evaluation Report
 
-TODO - see specification for details
+### Evaluation Technique 1: Querying - Questionaire
+
+- How many participants were recruited and their demographics
+- The results of your data analysis and identified issues
+- How your team used this data to inform improvements in your finished game
+
+6 participants were recruited for this technique, with 1 casual player, 2 average players, and 3 seasoned players. The results are summarised below:
+
+| Question | Mean | Median | Standard Deviation |
+| --- | --- | --- | --- |
+| The music matched the pace and intensity of the combat. | 4.5 | 5 | 0.84 |
+| The music made me feel more engaged in the fight. | 4.67 | 5 | 0.52 |
+| The music fit the setting of the game (an overgrown, post-war world of machines). | 3.83 | 4 | 1.17 |
+| The music became repetitive or annoying over time. (reverse-scored) | 3.83 | 4.5 | 1.47 |
+| The sound effects made attacks and parries feel satisfying. | 4.17 | 4.5 | 0.98 |
+| I could tell from sound alone when I hit an enemy or got hit. | 3.17 | 3 | 1.17 |
+| The music and sound effects were well balanced (neither drowned the other out). | 3.33 | 3 | 0.52 |
+| I felt absorbed in the game while playing. | 4.5 | 4.5 | 0.55 |
+| The audio made me feel like I was "dancing with death". | 4.33 | 4 | 0.52 |
+
+The questions pertaining to music generally received high scores. While two questions received an average score below 4 ("music fit the setting" and "music became repetitive"), they still had a high median score, along with a high standard deviation, indicating a possibility that participants were divided in their opinion. As most participants rated the music highly, with only some disliking the music, we decided that changing the music was not necessary.
+
+The main issues identified were related to the sound effects, with an average score of 3.17 for "sound effects for hits" and 3.33 for "balance between music and sound effects". Hence, we needed to make changes to the sound effects to increase their clarity. Combined with the data from Technique 3, we identified that the issue was caused by sound effects being too loud.
+
+Using these results, we adjusted the balance of the music and sound effects, and added more audio and visual feedback for when the player or an enemy is hit.
+
+### Evaluation Technique 2: Querying - Interview
+
+### Evaluation Technique 3: Observational - Think Aloud
+
+### Evaluation Technique 4: Observational - Cooperative Evaluation
 
 ## Shaders and Special Effects
 
@@ -263,11 +293,11 @@ details pasted here too for convenience. delete this later
 
 ### Shader Report
 
-#### First Shader
+#### Shader 1: NAME OF SHADER
 
 Link to shader source file:
 
-#### Second Shader
+#### Shader 2: NAME OF SHADER
 
 Link to shader source file:
 
@@ -303,10 +333,10 @@ This equation first calculates the distance between the particle and the player,
 
 ## Summary of Contributions
 
-- Jack Kooaroon: Level design, Environment design, UI design, Enemies, Evaluation plan (Participants, Data analysis), Data collection (Technique 3), Evaluation report (Technique 3), Gameplay Video (Recordings)
-- Felix Huang: Repository setup, Environment design (Old), Evaluation plan (Evaluation techniques, Data collection, proofreading), Data collection (Technique 1), Evaluation report (Technique 1), Gameplay Video (Recordings, video editing), Particle system, Particle report, Submission
-- Kayson Wang: Sound, Evaluation plan (Evaluation techniques, Data collection, Timeline), Data collection (Technique 2), Evaluation report (Technique 2), Gameplay Video (Recordings), Shader, Shader report
-- Aadi Jain: Enemy models, Evaluation plan (Responsibilities), Data collection (Technique 4), Evaluation report (Technique 4), Gameplay Video (Recordings), Shader, Shader report
+- Jack Kooaroon: Level design, Environment design, UI design, Enemies, Evaluation plan (Participants, Data analysis), Data collection (Technique 3), Evaluation report (Technique 3), Gameplay video (Recordings)
+- Felix Huang: Repository setup, Environment design (Old), Evaluation plan (Evaluation techniques, Data collection, proofreading), Data collection (Technique 1), Evaluation report (Technique 1), Gameplay video (Recordings, video editing), Particle system, Particle report, Submission
+- Kayson Wang: Sound, Evaluation plan (Evaluation techniques, Data collection, Timeline), Data collection (Technique 2), Evaluation report (Technique 2), Gameplay video (Recordings), Shader, Shader report
+- Aadi Jain: Enemy models, Evaluation plan (Responsibilities), Data collection (Technique 4), Evaluation report (Technique 4), Gameplay video (Recordings), Shader, Shader report
 
 ## References and External Resources
 
