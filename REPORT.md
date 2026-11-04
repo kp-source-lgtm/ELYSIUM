@@ -587,7 +587,7 @@ As the particle effect only triggers once upon an enemy's death, it's set to non
 
 Randomness is used to modify the number of particles spawned, as well as their position. The "Rate over Time" parameter is randomised between 10 and 20.
 
-For the boss, the particle system's colour is changed to red, and its size, duration, lifetime, and emission rate are all increased. This gave the visual effect of dropping more particles for the larger and more difficult boss enemy, further reinforcing the feeling of absorbing the enemy's energy.
+For the boss, the particle system's colour is changed to red, and its size, duration, lifetime, shape radius, and emission rate are all increased. This gave the visual effect of dropping more particles for the larger and more difficult boss enemy, further reinforcing the feeling of absorbing the enemy's energy.
 
 <p align="center">
   <img src="Images/bossParticle.gif" width="65%">
