@@ -10,9 +10,14 @@
         // Relative height also follows renderer translation after the hack starts.
         float4 _HackBounds;
 
+        // One explicit game-time clock shared with the CPU start timestamp.
+        // Built-in _Time can restart across scenes; Time.time does not.
+        float _LBHackTime, _LBHackClockReady;
+
         float HackAge()
         {
-            return max(0.0, _Time.y - max(_HackStartTime, 0.0));
+            float now = _LBHackClockReady > 0.5 ? _LBHackTime : _Time.y;
+            return max(0.0, now - max(_HackStartTime, 0.0));
         }
 
         float HackBurst(float age)
