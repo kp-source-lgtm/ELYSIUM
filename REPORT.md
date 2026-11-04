@@ -398,6 +398,62 @@ From the data gained in this technique, we’ve identified a few key changes tha
 
 ### Evaluation Technique 4: Observational - Cooperative Evaluation
 
+For this analysis, we recorded evaluation results for 5 participants: 1 casual, 2 average, 2 seasoned players. The table below presents the results of whether participants could successfully use each control without assistance:
+
+Key: Y = Without help, H = With help, N = Not completed.
+
+| Control | Seasoned 1 | Seasoned 2 | Average 1 | Average 2 | Casual 1 |
+|---|---|---|---|---|---|
+| WASD (Movement) | Y | Y | Y | Y | Y |
+| Left Click (Attack) | Y | Y | Y | Y | Y |
+| Right Click (Parry) | Y | Y | H | H | H |
+| Space (Dash) | Y | Y | Y | H | H |
+| Q (Hack) | Y | H | H | H | N |
+| Left Shift (Laser) | Y | Y | H | H | N |
+| Proceed to Area 2 | Y | H | H | H | H |
+
+Results Summary:
+
+| Control | Unaided Success | Median First Use | Common Issues |
+|---|---|---|---|
+| WASD | 5/5 (100%) | 3s | No significant issues |
+| Attack | 5/5 (100%) | 8s | Some difficulty combining attacks with dodging |
+| Parry | 2/5 (40%) | 48s | Unclear timing and attack indicators |
+| Dash | 3/5 (60%) | 32s | Some participants forgot the control |
+| Hack | 1/5 (20%) | 95s | Confusing slowdown mechanic |
+| Laser | 2/5 (40%) | 112s | Unclear charge-up and activation |
+| Area Progression | 1/5 (20%) | N/A | Players became lost and needed prompting |
+
+Data Analysis:
+
+According to our evaluation plan, we aimed for at least 70% of participants to successfully use each control without assistance. Only movement and basic attacking met this target, both achieving 100% unaided success.
+
+The remaining mechanics performed considerably worse. Parrying achieved 40% unaided success, with participants struggling to identify the correct timing for incoming attacks.
+
+Dashing performed slightly better at 60%. While players generally found the mechanic enjoyable, some forgot how to dash during combat.
+
+Hacking had the lowest unaided success rate at 20%. Most participants required assistance to understand the slowdown mechanic, and some struggled to use it effectively during combat. The laser also performed poorly at 40%, primarily because players did not understand its charge-up behaviour and found it difficult to activate at the intended moment.
+
+Another significant issue was area progression, with only 20% completing the navigation task without assistance. Participants frequently became confused about where to proceed after defeating enemies, particularly in the forest and waterfall areas. 
+
+Overall, the results suggest that the basic controls were intuitive, but the more advanced mechanics were not introduced or communicated effectively. The primary issue identified was the lack of clear instructions, visual feedback, and reinforcement throughout gameplay.
+
+Changes Made:
+
+Based on these findings, we made several improvements to address the controls and gameplay issues.
+
+Improved tutorial: Reworked the tutorial to provide clearer explanations of the controls and a more structured introduction to each mechanic.
+
+Laser improvements: Reduced the laser charge time from 1.5 seconds to 0.3 seconds, allowing players to fire it more responsively during combat.
+
+Combat feedback: Added damage numbers and player damage sound effects to provide clearer feedback during combat.
+
+Navigation improvements: Added illuminated floor indicators to guide players towards the next area without requiring assistance.
+
+Camera adjustments: Zoomed the camera closer to the player to improve visibility during combat and exploration.
+
+Environmental fixes: Added invisible walls to prevent players from accidentally leaving the playable area.
+
 ## Shaders and Special Effects
 
 TODO - see specification for details
