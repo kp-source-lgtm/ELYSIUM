@@ -39,6 +39,8 @@ public class HackableEnemy : MonoBehaviour
 
     public event System.Action Hacked;
 
+    public bool StayHacked { get; set; }
+
     private void Awake()
     {
         // find references if they were not assigned in the Inspector
@@ -120,6 +122,9 @@ public class HackableEnemy : MonoBehaviour
 
         yield return new WaitForSeconds(Mathf.Max(0f, hackDuration - glitchFadeDuration));
         yield return FadeOutGlitchSound();
+
+        while (StayHacked)
+            yield return null;
 
         // turn distortion off again
         SetShaderValue("_HackAmount", 0f);

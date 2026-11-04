@@ -18,11 +18,15 @@ public class PickupCallout : MonoBehaviour
     private const float UnderlineExtra = 16f;
     private const float PulseSpeed = 3f;
     private const float PulseAmount = 6f;
+    private const float EdgeMargin = 80f;
+    private const float EdgeTopMargin = 150f;
 
-    private static readonly Color AccentColor = new Color(0.82f, 0.1f, 0.1f, 1f);
+    private static readonly Color AccentColor = Color.white;
     private static readonly Color ShadowColor = new Color(0f, 0f, 0f, 0.6f);
 
     private Transform target;
+    private RectTransform uiTarget;
+    private CanvasGroup uiTargetGroup;
     private Camera viewCamera;
     private RectTransform root;
     private CanvasGroup group;
@@ -31,21 +35,45 @@ public class PickupCallout : MonoBehaviour
     private RectTransform underline;
     private TextMeshProUGUI labelText;
     private RectTransform labelShadow;
+    private TextMeshProUGUI subLabelText;
+    private RectTransform subLabelShadow;
     private Renderer[] targetRenderers;
     private TMP_FontAsset labelFont;
     private Coroutine fadeRoutine;
     private bool hiding;
 
+    public bool KeepOnScreen { get; set; }
+
     private static readonly Dictionary<Font, TMP_FontAsset> FontAssets = new Dictionary<Font, TMP_FontAsset>();
 
     public static PickupCallout Create(Transform target, string label, Font font = null)
+    {
+        return Create(target, label, null, font);
+    }
+
+    public static PickupCallout Create(Transform target, string label, string subLabel, Font font = null)
     {
         var calloutObject = new GameObject("PickupCallout");
         var callout = calloutObject.AddComponent<PickupCallout>();
         callout.target = target;
         callout.targetRenderers = target != null ? target.GetComponentsInChildren<Renderer>() : new Renderer[0];
         callout.labelFont = font != null ? GetFontAsset(font) : GameFont.Gameplay;
-        callout.Build(label);
+        callout.Build(label, subLabel);
+        callout.fadeRoutine = callout.StartCoroutine(callout.Fade(1f));
+        return callout;
+    }
+
+    public static PickupCallout CreateForUi(RectTransform uiTarget, string label, string subLabel, Font font = null)
+    {
+        var calloutObject = new GameObject("UiCallout");
+        var callout = calloutObject.AddComponent<PickupCallout>();
+        callout.uiTarget = uiTarget;
+        callout.uiTargetGroup = uiTarget != null ? uiTarget.GetComponentInParent<CanvasGroup>() : null;
+        callout.target = uiTarget;
+        callout.targetRenderers = new Renderer[0];
+        callout.labelFont = font != null ? GetFontAsset(font) : GameFont.Gameplay;
+        callout.Build(label, subLabel);
+        callout.GetComponent<Canvas>().sortingOrder = 110;
         callout.fadeRoutine = callout.StartCoroutine(callout.Fade(1f));
         return callout;
     }
@@ -68,13 +96,31 @@ public class PickupCallout : MonoBehaviour
         if (viewCamera == null)
             viewCamera = Camera.main;
 
+        if (uiTarget != null)
+        {
+            bool shown = uiTarget.gameObject.activeInHierarchy && (uiTargetGroup == null || uiTargetGroup.alpha > 0.05f);
+            root.gameObject.SetActive(shown);
+
+            if (shown)
+            {
+                GetUiRect(out Vector2 uiMin, out Vector2 uiMax);
+                Layout(uiMin, uiMax);
+            }
+
+            return;
+        }
+
         if (target == null || !target.gameObject.activeInHierarchy || viewCamera == null)
         {
             root.gameObject.SetActive(false);
             return;
         }
 
-        if (!TryGetScreenRect(out Vector2 min, out Vector2 max))
+        Vector2 min;
+        Vector2 max;
+        bool placed = KeepOnScreen ? TryGetPinnedRect(out min, out max) : TryGetScreenRect(out min, out max);
+
+        if (!placed)
         {
             root.gameObject.SetActive(false);
             return;
@@ -82,6 +128,72 @@ public class PickupCallout : MonoBehaviour
 
         root.gameObject.SetActive(true);
         Layout(min, max);
+    }
+
+    private void GetUiRect(out Vector2 min, out Vector2 max)
+    {
+        Vector3[] corners = new Vector3[4];
+        uiTarget.GetWorldCorners(corners);
+
+        min = new Vector2(float.MaxValue, float.MaxValue);
+        max = new Vector2(float.MinValue, float.MinValue);
+
+        foreach (Vector3 corner in corners)
+        {
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(root, corner, null, out Vector2 local);
+            min = Vector2.Min(min, local);
+            max = Vector2.Max(max, local);
+        }
+
+        TMP_Text text = uiTarget.GetComponent<TMP_Text>();
+        if (text != null)
+        {
+            float scale = (max.x - min.x) / Mathf.Max(1f, uiTarget.rect.width);
+            max.x = Mathf.Min(max.x, min.x + text.preferredWidth * scale);
+        }
+
+        PadRect(ref min, ref max);
+    }
+
+    private bool TryGetPinnedRect(out Vector2 min, out Vector2 max)
+    {
+        Vector3 screenPoint = viewCamera.WorldToScreenPoint(target.position);
+
+        if (screenPoint.z < 0f)
+        {
+            screenPoint.x = Screen.width - screenPoint.x;
+            screenPoint.y = 0f;
+        }
+
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(root, screenPoint, null, out Vector2 local))
+        {
+            min = max = Vector2.zero;
+            return false;
+        }
+
+        Rect area = root.rect;
+        local.x = Mathf.Clamp(local.x, area.xMin + EdgeMargin, area.xMax - EdgeMargin);
+        local.y = Mathf.Clamp(local.y, area.yMin + EdgeMargin, area.yMax - EdgeTopMargin);
+
+        min = local;
+        max = local;
+        PadRect(ref min, ref max);
+        return true;
+    }
+
+    private void PadRect(ref Vector2 min, ref Vector2 max)
+    {
+        float pulse = (Mathf.Sin(Time.unscaledTime * PulseSpeed) * 0.5f + 0.5f) * PulseAmount;
+        Vector2 padding = Vector2.one * (FramePadding + pulse);
+        min -= padding;
+        max += padding;
+
+        Vector2 size = max - min;
+        Vector2 middle = (min + max) * 0.5f;
+        size.x = Mathf.Max(size.x, MinimumFrameSize);
+        size.y = Mathf.Max(size.y, MinimumFrameSize);
+        min = middle - size * 0.5f;
+        max = middle + size * 0.5f;
     }
 
     private bool TryGetScreenRect(out Vector2 min, out Vector2 max)
@@ -130,17 +242,7 @@ public class PickupCallout : MonoBehaviour
             max = Vector2.Max(max, local);
         }
 
-        float pulse = (Mathf.Sin(Time.unscaledTime * PulseSpeed) * 0.5f + 0.5f) * PulseAmount;
-        Vector2 padding = Vector2.one * (FramePadding + pulse);
-        min -= padding;
-        max += padding;
-
-        Vector2 size = max - min;
-        Vector2 middle = (min + max) * 0.5f;
-        size.x = Mathf.Max(size.x, MinimumFrameSize);
-        size.y = Mathf.Max(size.y, MinimumFrameSize);
-        min = middle - size * 0.5f;
-        max = middle + size * 0.5f;
+        PadRect(ref min, ref max);
         return true;
     }
 
@@ -153,7 +255,11 @@ public class PickupCallout : MonoBehaviour
         SetBar(frameEdges[2], min, new Vector2(FrameThickness, size.y));
         SetBar(frameEdges[3], new Vector2(max.x - FrameThickness, min.y), new Vector2(FrameThickness, size.y));
 
-        float underlineWidth = labelText.preferredWidth + UnderlineExtra * 2f;
+        float textWidth = labelText.preferredWidth;
+        if (subLabelText != null)
+            textWidth = Mathf.Max(textWidth, subLabelText.preferredWidth);
+
+        float underlineWidth = textWidth + UnderlineExtra * 2f;
         bool flip = max.x + LeaderRun + underlineWidth > root.rect.xMax;
 
         Vector2 start = new Vector2(flip ? min.x : max.x, min.y + size.y * LeaderStartHeight);
@@ -170,6 +276,13 @@ public class PickupCallout : MonoBehaviour
         Vector2 labelPosition = new Vector2(underlineLeft + UnderlineExtra, elbow.y + LabelGap);
         labelText.rectTransform.anchoredPosition = labelPosition;
         labelShadow.anchoredPosition = labelPosition + new Vector2(2f, -2f);
+
+        if (subLabelText == null)
+            return;
+
+        Vector2 subLabelPosition = new Vector2(underlineLeft + UnderlineExtra, elbow.y - UnderlineThickness * 0.5f - LabelGap);
+        subLabelText.rectTransform.anchoredPosition = subLabelPosition;
+        subLabelShadow.anchoredPosition = subLabelPosition + new Vector2(2f, -2f);
     }
 
     public static TMP_FontAsset GetFontAsset(Font font)
@@ -212,7 +325,7 @@ public class PickupCallout : MonoBehaviour
         Destroy(gameObject);
     }
 
-    private void Build(string label)
+    private void Build(string label, string subLabel)
     {
         var canvas = gameObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -246,6 +359,12 @@ public class PickupCallout : MonoBehaviour
 
         labelShadow = CreateLabel("LabelShadow", label, ShadowColor).rectTransform;
         labelText = CreateLabel("Label", label, AccentColor);
+
+        if (string.IsNullOrEmpty(subLabel))
+            return;
+
+        subLabelShadow = CreateLabel("SubLabelShadow", subLabel, ShadowColor, true).rectTransform;
+        subLabelText = CreateLabel("SubLabel", subLabel, AccentColor, true);
     }
 
     private RectTransform CreateBar(string name, Vector2 pivot)
@@ -263,14 +382,14 @@ public class PickupCallout : MonoBehaviour
         return bar;
     }
 
-    private TextMeshProUGUI CreateLabel(string name, string label, Color color)
+    private TextMeshProUGUI CreateLabel(string name, string label, Color color, bool below = false)
     {
         var textObject = new GameObject(name, typeof(RectTransform));
         var rect = (RectTransform)textObject.transform;
         rect.SetParent(root, false);
         rect.anchorMin = new Vector2(0.5f, 0.5f);
         rect.anchorMax = new Vector2(0.5f, 0.5f);
-        rect.pivot = new Vector2(0f, 0f);
+        rect.pivot = new Vector2(0f, below ? 1f : 0f);
         rect.sizeDelta = new Vector2(400f, 44f);
 
         var text = textObject.AddComponent<TextMeshProUGUI>();
@@ -278,10 +397,10 @@ public class PickupCallout : MonoBehaviour
         if (labelFont != null)
             text.font = labelFont;
 
-        text.fontSize = 32f;
+        text.fontSize = below ? 26f : 32f;
         text.fontStyle = labelFont != null ? FontStyles.Normal : FontStyles.Bold;
         text.color = color;
-        text.alignment = TextAlignmentOptions.BottomLeft;
+        text.alignment = below ? TextAlignmentOptions.TopLeft : TextAlignmentOptions.BottomLeft;
         text.textWrappingMode = TextWrappingModes.NoWrap;
         text.raycastTarget = false;
         return text;

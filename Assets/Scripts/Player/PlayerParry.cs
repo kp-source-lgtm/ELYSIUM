@@ -19,6 +19,7 @@ public class PlayerParry : MonoBehaviour
     public float CooldownRemaining => Mathf.Max(0f, nextParryTime - Time.time);
 
     public event System.Action ParrySucceeded;
+    public event System.Action ParryStarted;
     [SerializeField] private float missedParryCooldown = 3f;
     [SerializeField] private float successfulParryCooldown = 0.5f;
     [SerializeField] private Animator animator;
@@ -104,6 +105,7 @@ public class PlayerParry : MonoBehaviour
         animator.SetTrigger("Parry");
         PlaySound(parrySound, parrySoundVolume);
         ShowShield();
+        ParryStarted?.Invoke();
 
         Color orange = new Color(1f, 0.45f, 0f, 1f);
 
@@ -227,4 +229,4 @@ public class PlayerParry : MonoBehaviour
         EndParry();
     }
 
-}
+}
