@@ -683,7 +683,7 @@ By default, each particle only moves during the final 0.5 seconds of its lifetim
 - Jack Kooaroon: Level design, Environment design, UI design, Enemies, Evaluation plan (Participants, Data analysis), Data collection (Technique 3), Evaluation report (Technique 3), Gameplay video (Recordings)
 - Felix Huang: Repository setup, Environment design (Old), Evaluation plan (Evaluation techniques, Data collection, proofreading), Data collection (Technique 1), Evaluation report (Technique 1), Gameplay video (Recordings, video editing), Particle system, Particle report, Submission
 - Kayson Wang: Sound, Evaluation plan (Evaluation techniques, Data collection, Timeline), Data collection (Technique 2), Evaluation report (Technique 2), Gameplay video (Recordings), Shader (RollingCore), Shader report (RollingCore)
-- Aadi Jain: Enemy models, Evaluation plan (Responsibilities), Data collection (Technique 4), Evaluation report (Technique 4), Gameplay video (Recordings), Shader, Shader report
+- Aadi Jain: Enemy models, Evaluation plan (Responsibilities), Data collection (Technique 4), Evaluation report (Technique 4), Gameplay video (Recordings), Shader(HackedEnemy), Shader report(HackedEnemy)
 
 ## References and External Resources
 
