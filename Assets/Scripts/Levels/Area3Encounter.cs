@@ -42,6 +42,9 @@ public class Area3Encounter : MonoBehaviour
     [SerializeField] private Vector3 navMeshCenter = new Vector3(-1.5f, 0f, 10f);
     [SerializeField] private Vector2 navMeshSize = new Vector2(64f, 59f);
 
+    [Header("BGM")]
+    [SerializeField] private AudioSource bgm;
+
     private PlayerController player;
     private PlayerCombat combat;
     private PlayerParry parry;
@@ -66,6 +69,11 @@ public class Area3Encounter : MonoBehaviour
         {
             if (step.group != null)
                 step.group.SetActive(false);
+        }
+
+        if (bgm == null)
+        {
+            bgm = GetComponent<AudioSource>();
         }
     }
 
@@ -153,6 +161,8 @@ public class Area3Encounter : MonoBehaviour
             if (marker != null)
                 marker.SetActive(false);
         }
+
+        bgm.Play(0);
 
         player.InCombat = true;
     }
