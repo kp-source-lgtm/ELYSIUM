@@ -19,6 +19,9 @@ public class PickupCallout : MonoBehaviour
     private const float PulseSpeed = 3f;
     private const float PulseAmount = 6f;
     private const float EdgeMargin = 80f;
+    private const float UiPadding = 5f;
+    private const float UiPulseAmount = 2f;
+    private const float UiClearance = 48f;
     private const float EdgeTopMargin = 150f;
 
     private static readonly Color AccentColor = Color.white;
@@ -27,6 +30,7 @@ public class PickupCallout : MonoBehaviour
     private Transform target;
     private RectTransform uiTarget;
     private CanvasGroup uiTargetGroup;
+    private RectTransform uiClearOf;
     private Camera viewCamera;
     private RectTransform root;
     private CanvasGroup group;
@@ -63,11 +67,12 @@ public class PickupCallout : MonoBehaviour
         return callout;
     }
 
-    public static PickupCallout CreateForUi(RectTransform uiTarget, string label, string subLabel, Font font = null)
+    public static PickupCallout CreateForUi(RectTransform uiTarget, string label, string subLabel, Font font = null, RectTransform clearOf = null)
     {
         var calloutObject = new GameObject("UiCallout");
         var callout = calloutObject.AddComponent<PickupCallout>();
         callout.uiTarget = uiTarget;
+        callout.uiClearOf = clearOf;
         callout.uiTargetGroup = uiTarget != null ? uiTarget.GetComponentInParent<CanvasGroup>() : null;
         callout.target = uiTarget;
         callout.targetRenderers = new Renderer[0];
@@ -152,7 +157,28 @@ public class PickupCallout : MonoBehaviour
             max.x = Mathf.Min(max.x, min.x + text.preferredWidth * scale);
         }
 
-        PadRect(ref min, ref max);
+        float pulse = (Mathf.Sin(Time.unscaledTime * PulseSpeed) * 0.5f + 0.5f) * UiPulseAmount;
+        Vector2 padding = Vector2.one * (UiPadding + pulse);
+        min -= padding;
+        max += padding;
+    }
+
+    private float ClearRight(float fallback)
+    {
+        if (uiClearOf == null)
+            return fallback;
+
+        Vector3[] corners = new Vector3[4];
+        uiClearOf.GetWorldCorners(corners);
+
+        float right = fallback;
+        foreach (Vector3 corner in corners)
+        {
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(root, corner, null, out Vector2 local))
+                right = Mathf.Max(right, local.x + UiClearance);
+        }
+
+        return right;
     }
 
     private bool TryGetPinnedRect(out Vector2 min, out Vector2 max)
@@ -260,10 +286,16 @@ public class PickupCallout : MonoBehaviour
             textWidth = Mathf.Max(textWidth, subLabelText.preferredWidth);
 
         float underlineWidth = textWidth + UnderlineExtra * 2f;
-        bool flip = max.x + LeaderRun + underlineWidth > root.rect.xMax;
+        bool flip = uiTarget == null && max.x + LeaderRun + underlineWidth > root.rect.xMax;
 
         Vector2 start = new Vector2(flip ? min.x : max.x, min.y + size.y * LeaderStartHeight);
         Vector2 elbow = new Vector2(start.x + (flip ? -LeaderRun : LeaderRun), min.y + size.y * ElbowHeight);
+
+        if (uiTarget != null)
+        {
+            start.y = min.y + size.y * 0.5f;
+            elbow = new Vector2(ClearRight(start.x + LeaderRun), start.y);
+        }
         Vector2 delta = elbow - start;
 
         leader.anchoredPosition = start;

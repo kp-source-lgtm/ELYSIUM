@@ -626,7 +626,7 @@ By default, each particle only moves during the final 0.5 seconds of its lifetim
 
 ## References and External Resources
 
-- Jack Kooaroon:
+- Jack Kooaroon: External Music used: https://www.youtube.com/watch?v=TF2pRuv4iWs, https://www.youtube.com/watch?v=nCQ5_-j6WNA
 - Felix Huang: Unity Documentation [1](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/trailrenderer) [2](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/trailrenderer/time) [3](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/audiosource/play) [4](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/particlesystem/particle) [5](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/particlesystem) [6](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/resources/load), Unity discussions [1](https://discussions.unity.com/t/solved-particle-system-move-to-player/643082) [2](https://discussions.unity.com/t/i-am-trying-to-implement-a-magnetic-field-with-particle-system/143159) [3](https://discussions.unity.com/t/optimizing-moving-particles-towards-destination-point/706497) [4](https://discussions.unity.com/t/how-can-i-play-a-particle-effect-after-my-gameobject-has-been-destroyed/765714) (used for troubleshooting)
 - Kayson Wang:
 - Aadi Jain:

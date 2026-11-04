@@ -1,18 +1,44 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class MusicControl : MonoBehaviour
 {
-    void Awake()
-    {
-        GameObject[] bgmList = GameObject.FindGameObjectsWithTag("bgm");
+    private static MusicControl current;
 
-        if (bgmList.Length > 1)
+    public static AudioSource Playing => current != null ? current.source : null;
+
+    private AudioSource source;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetOnPlay()
+    {
+        current = null;
+    }
+
+    public static void Stop()
+    {
+        if (current != null)
+            Destroy(current.gameObject);
+
+        current = null;
+    }
+
+    private void Awake()
+    {
+        source = GetComponent<AudioSource>();
+
+        if (current != null && current != this)
         {
-            Destroy(this.gameObject);
+            if (current.source != null && source != null && current.source.resource == source.resource)
+            {
+                gameObject.SetActive(false);
+                Destroy(gameObject);
+                return;
+            }
+
+            Destroy(current.gameObject);
         }
 
-        DontDestroyOnLoad(this.gameObject);
+        current = this;
+        DontDestroyOnLoad(gameObject);
     }
 }

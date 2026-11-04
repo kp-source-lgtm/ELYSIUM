@@ -189,7 +189,9 @@ public class Area3Encounter : MonoBehaviour
                 marker.SetActive(false);
         }
 
-        bgm.Play(0);
+        AudioSource music = MusicControl.Playing != null ? MusicControl.Playing : bgm;
+        if (music != null && !music.isPlaying)
+            music.Play();
 
         player.InCombat = true;
     }
@@ -628,7 +630,7 @@ public class Area3Encounter : MonoBehaviour
         supercharge.ModeChanged += onSwap;
         hud.ForceModeVisible = true;
 
-        PickupCallout hint = PickupCallout.CreateForUi(hud.ModeLabel, swapHintTop, swapHintBottom, Resources.Load<Font>(swordCalloutFont));
+        PickupCallout hint = PickupCallout.CreateForUi(hud.ModeLabel, swapHintTop, swapHintBottom, Resources.Load<Font>(swordCalloutFont), hud.Column);
 
         for (float t = 0f; t < swapHintDuration && !swapped && hud != null; t += Time.unscaledDeltaTime)
             yield return null;

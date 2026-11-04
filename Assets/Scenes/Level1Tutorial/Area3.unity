@@ -19267,7 +19267,7 @@ MonoBehaviour:
   continueSavedProgress: 1
   fallbackScene: 
   finishesRun: 0
-  destroysBgm: 1
+  destroysBgm: 0
 --- !u!65 &373440377
 BoxCollider:
   m_ObjectHideFlags: 0

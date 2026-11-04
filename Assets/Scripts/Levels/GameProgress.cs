@@ -96,6 +96,9 @@ public static class GameProgress
 
         carryPending = false;
 
+        if (reason == EntryReason.Menu)
+            MusicControl.Stop();
+
         SceneFader.FadeToScene(scene);
     }
 

@@ -32,6 +32,7 @@ public class BossOctahedron : MonoBehaviour
 
     [Header("Player Healing")]
     [SerializeField] private int healPerHit = 20;
+    [SerializeField] private float musicFadeDuration = 4f;
 
     [Header("Sequence")]
     [SerializeField] private float startDelay = 3f;
@@ -947,6 +948,42 @@ public class BossOctahedron : MonoBehaviour
 
         Explode();
         StartCoroutine(DeathSlowMotion());
+        StartCoroutine(FadeOutMusic());
+    }
+
+    private IEnumerator FadeOutMusic()
+    {
+        List<AudioSource> sources = new List<AudioSource>();
+        List<float> startVolumes = new List<float>();
+        foreach (GameObject bgm in GameObject.FindGameObjectsWithTag("bgm"))
+        {
+            AudioSource source = bgm.GetComponent<AudioSource>();
+            if (source == null)
+                continue;
+
+            sources.Add(source);
+            startVolumes.Add(source.volume);
+        }
+
+        for (float t = 0f; t < musicFadeDuration; )
+        {
+            if (!PauseMenu.IsPaused)
+                t += Time.unscaledDeltaTime;
+
+            float k = Mathf.Clamp01(1f - t / musicFadeDuration);
+            for (int i = 0; i < sources.Count; i++)
+            {
+                if (sources[i] != null)
+                    sources[i].volume = startVolumes[i] * k;
+            }
+            yield return null;
+        }
+
+        foreach (AudioSource source in sources)
+        {
+            if (source != null)
+                source.Stop();
+        }
     }
 
     private IEnumerator DeathSlowMotion()

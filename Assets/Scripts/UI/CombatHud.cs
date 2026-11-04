@@ -86,6 +86,7 @@ public class CombatHud : MonoBehaviour
 
     public bool ForceModeVisible { get; set; }
     public RectTransform ModeLabel => modeRow != null ? modeRow.label.rectTransform : null;
+    public RectTransform Column => column;
 
     private void Awake()
     {

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -8,8 +9,8 @@ using UnityEngine.UI;
 // Usage: SceneFader.FadeToScene("StartScene");
 public class SceneFader : MonoBehaviour
 {
-    private const float FadeOutTime = 0.8f;
-    private const float FadeInTime = 0.6f;
+    private const float FadeOutTime = 0.35f;
+    private const float FadeInTime = 0.3f;
 
     private static SceneFader instance;
 
@@ -49,20 +50,31 @@ public class SceneFader : MonoBehaviour
 
     private IEnumerator Transition(string sceneName)
     {
-        float startVolume = AudioListener.volume;
+        List<AudioSource> sources = new List<AudioSource>();
+        List<float> startVolumes = new List<float>();
+        foreach (AudioSource source in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
+        {
+            if (source.gameObject.scene.buildIndex == -1)
+                continue;
 
-        // Fade to black and fade the music out together.
+            sources.Add(source);
+            startVolumes.Add(source.volume);
+        }
+
         for (float t = 0f; t < FadeOutTime; t += Time.unscaledDeltaTime)
         {
             float k = t / FadeOutTime;
             group.alpha = k;
-            AudioListener.volume = startVolume * (1f - k);
+            for (int i = 0; i < sources.Count; i++)
+            {
+                if (sources[i] != null)
+                    sources[i].volume = startVolumes[i] * (1f - k);
+            }
             yield return null;
         }
         group.alpha = 1f;
 
         yield return SceneManager.LoadSceneAsync(sceneName);
-        AudioListener.volume = startVolume;
 
         // Fade back in on the new scene.
         for (float t = 0f; t < FadeInTime; t += Time.unscaledDeltaTime)
