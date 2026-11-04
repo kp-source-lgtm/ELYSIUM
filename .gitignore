@@ -102,3 +102,9 @@ InitTestScene*.unity*
 .vscode/
 .idea/
 UpgradeLog*.htm
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+UpgradeLog*.htm
+_workspace/

@@ -44,15 +44,6 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/StartScene.unity
     guid: 9885df3e569e87946b677fe60cef4eb4
-  - enabled: 0
-    path: Assets/StartSceneOld.unity
-    guid: 1ad8f92cff48f8346bda381b51329278
-  - enabled: 0
-    path: Assets/GameScene.unity
-    guid: fd47a1be86f5b024898515ceb8a8ae7d
-  - enabled: 0
-    path: Assets/Scenes/Level1Tutorial/Battlefield.unity
-    guid: 0373a2e12abbd754bbc6e53582409875
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
