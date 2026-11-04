@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Water_Fall
-  m_Shader: {fileID: 4800000, guid: 8448ad4c0157d4a9bb1b667e294baad5, type: 3}
+  m_Shader: {fileID: 4800000, guid: 0113e86ef65384d229a98ce55d66df84, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -35,6 +35,7 @@ Material:
     - _FoamHeight: 0.16
     - _FoamStrength: 0.25
     - _StreakCount: 20
+    - _StreakScale: 16
     - _StreakStrength: 0.18
     - _TilingX: 1
     - _TilingY: 4
