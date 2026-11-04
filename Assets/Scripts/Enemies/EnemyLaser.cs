@@ -27,12 +27,18 @@ public class EnemyLaser : MonoBehaviour
 
     public void Initialize(Vector3 origin, Vector3 direction, Health ignoredHealth)
     {
-        StartCoroutine(FireAfterDelay(origin, direction.normalized, ignoredHealth));
+        Initialize(origin, direction, ignoredHealth, fireDelay);
     }
 
-    private IEnumerator FireAfterDelay(Vector3 origin, Vector3 direction, Health ignoredHealth)
+    public void Initialize(Vector3 origin, Vector3 direction, Health ignoredHealth, float delay)
     {
-        yield return new WaitForSeconds(fireDelay);
+        StartCoroutine(FireAfterDelay(origin, direction.normalized, ignoredHealth, delay));
+    }
+
+    private IEnumerator FireAfterDelay(Vector3 origin, Vector3 direction, Health ignoredHealth, float delay)
+    {
+        if (delay > 0f)
+            yield return new WaitForSeconds(delay);
 
         PlayLaserSound();
 

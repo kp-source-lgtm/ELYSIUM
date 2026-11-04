@@ -84,6 +84,9 @@ public class CombatHud : MonoBehaviour
     private bool wasInCombat;
     private float modeSwappedAt = -100f;
 
+    public bool ForceModeVisible { get; set; }
+    public RectTransform ModeLabel => modeRow != null ? modeRow.label.rectTransform : null;
+
     private void Awake()
     {
         if (health == null)
@@ -252,7 +255,7 @@ public class CombatHud : MonoBehaviour
             modeRow.label.rectTransform.localScale = new Vector3(scale, scale, 1f);
         }
 
-        Fade(modeRow, available && (healthVisible || justSwapped), deltaTime);
+        Fade(modeRow, available && (healthVisible || justSwapped || ForceModeVisible), deltaTime);
     }
 
     private void HandleModeChanged()

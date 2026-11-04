@@ -24,6 +24,55 @@ public class RangedEnemy : EnemyBase
             rangedAnimation = GetComponent<RangedEnemyAnimation>();
     }
 
+    public void ShowReady(Transform target)
+    {
+        FaceTarget(target);
+
+        if (attackGlare != null)
+            attackGlare.SetProgress(1f);
+    }
+
+    public void FireAt(Transform target, float delay)
+    {
+        if (projectilePrefab == null || muzzle == null || target == null)
+            return;
+
+        FaceTarget(target);
+        HideAttackGlare();
+
+        if (rangedAnimation != null)
+            rangedAnimation.PlayAttack();
+
+        Vector3 direction = target.position - muzzle.position;
+        direction = direction.sqrMagnitude < 0.0001f ? muzzle.forward : direction.normalized;
+
+        EnemyLaser beam = projectilePrefab.GetComponent<EnemyLaser>();
+
+        if (beam != null)
+        {
+            Instantiate(beam).Initialize(muzzle.position, direction, GetComponent<Health>(), delay);
+            return;
+        }
+
+        GameObject projectileObject = Instantiate(projectilePrefab, muzzle.position, Quaternion.LookRotation(direction));
+        EnemyProjectile projectile = projectileObject.GetComponent<EnemyProjectile>();
+
+        if (projectile != null)
+            projectile.Initialize(direction);
+    }
+
+    private void FaceTarget(Transform target)
+    {
+        if (target == null)
+            return;
+
+        Vector3 facing = target.position - transform.position;
+        facing.y = 0f;
+
+        if (facing.sqrMagnitude > 0.01f)
+            transform.rotation = Quaternion.LookRotation(facing);
+    }
+
     protected override void PerformAttack()
     {
         if (projectilePrefab == null || muzzle == null || player == null)
@@ -96,4 +145,4 @@ public class RangedEnemy : EnemyBase
 
         base.OnDrawGizmosSelected();
     }
-}
+}

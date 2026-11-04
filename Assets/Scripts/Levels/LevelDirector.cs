@@ -18,6 +18,8 @@ public class LevelDirector : MonoBehaviour
     private PlayerController player;
     private TutorialPrompt prompt;
 
+    public bool IsFinished { get; private set; }
+
     private void Awake()
     {
         if (navigation != null)
@@ -104,6 +106,8 @@ public class LevelDirector : MonoBehaviour
 
     private IEnumerator Finish()
     {
+        IsFinished = true;
+
         if (finishedExit != null)
             finishedExit.SetActive(true);
 

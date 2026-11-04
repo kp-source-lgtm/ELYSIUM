@@ -117,6 +117,14 @@ public abstract class EnemyBase : MonoBehaviour
     }
 
     private bool ignoreAreaProgress;
+    private bool skipSpawnStun;
+
+    public void WakeUp()
+    {
+        ignoreAreaProgress = true;
+        skipSpawnStun = true;
+        enabled = true;
+    }
 
     // Lets an enemy spawned mid-encounter wake up regardless of the kill tracker's area and wave.
     public void IgnoreAreaProgress()
@@ -142,6 +150,14 @@ public abstract class EnemyBase : MonoBehaviour
 
         FacePlayerImmediately();
         OnSpawned();
+
+        if (skipSpawnStun)
+        {
+            isStartingActive = false;
+            BeginChasing();
+            yield break;
+        }
+
         SetShaderValue("_HackAmount", 1f);
         yield return new WaitForSeconds(Mathf.Max(activeAfterSeconds, MinimumSpawnStun));
         SetShaderValue("_HackAmount", 0f);

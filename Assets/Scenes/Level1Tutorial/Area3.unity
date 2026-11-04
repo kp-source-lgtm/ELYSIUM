@@ -26972,114 +26972,165 @@ MonoBehaviour:
   objectiveMarkers:
   - {fileID: 941000300}
   pickupRadius: 2.5
-  swordTitle: Rearm
-  swordInstruction: Take the sword from the clearing.
   swordCallout: Pick Up Sword
   swordCalloutFont: Fonts/Audiowide-Regular
   steps:
-  - title: Attack
-    key: Left Click
-    instruction: Strike the dormant machines until they fall.
+  - title: Eradicate
+    key: 
+    instruction: 
     unlocks: 1
     fillSupercharge: 0
     rootPlayer: 0
-    goal: 0
+    goal: 6
     goalCount: 1
     protectEnemiesUntilGoal: 0
     endWhenGoalMet: 0
     group: {fileID: 0}
     spawns:
     - prefab: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
-      position: {x: -2.5, y: 1, z: 8}
-      dormant: 1
-    - prefab: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
-      position: {x: 4, y: 1, z: 8}
-      dormant: 1
-  - title: Dodge
-    key: Space
-    instruction: Dodge in any direction. Nothing can hurt you mid-dodge.
-    unlocks: 2
-    fillSupercharge: 0
-    rootPlayer: 0
-    goal: 1
-    goalCount: 3
-    protectEnemiesUntilGoal: 0
-    endWhenGoalMet: 0
-    group: {fileID: 0}
-    spawns: []
-  - title: Read the attack
-    key: Space
-    instruction: When a machine flares red, dodge through its lunge. Then cut it
-      down.
-    unlocks: 0
-    fillSupercharge: 0
-    rootPlayer: 0
-    goal: 0
-    goalCount: 1
-    protectEnemiesUntilGoal: 0
-    endWhenGoalMet: 0
-    group: {fileID: 0}
-    spawns:
-    - prefab: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
-      position: {x: 1, y: 1, z: 12}
+      position: {x: 1, y: 1, z: 10}
       dormant: 0
+    slowMotion: 1
+    slowMotionDelay: 0
+    slowMotionRange: 3.5
+    calloutTop: ERADICATE
+    calloutBottom: LMB TO KILL
+    spawnNearPlayer: 7
+    spawnHealthFraction: 0.5
+    holdFireUntilParry: 0
+    holdFireUntilDodge: 0
+    wakeAfterShot: 0
+    calloutIndex: 0
+    spawnArc: 0
+    stayHacked: 0
+    keepEnemiesForNextStep: 0
+    finishDelay: 0
   - title: Parry
-    key: Right Click
-    instruction: Raise your guard just before a shot lands to deflect it. A missed
-      parry leaves you open.
+    key: 
+    instruction: 
     unlocks: 4
     fillSupercharge: 0
     rootPlayer: 0
     goal: 3
-    goalCount: 2
+    goalCount: 1
     protectEnemiesUntilGoal: 1
     endWhenGoalMet: 1
     group: {fileID: 0}
     spawns:
     - prefab: {fileID: 3259778929262393633, guid: 7e17474f329d30b43951fabe640b41b1, type: 3}
       position: {x: 1, y: 1, z: 14}
-      dormant: 0
+      dormant: 1
+    slowMotion: 1
+    slowMotionDelay: 0.5
+    slowMotionRange: 0
+    calloutTop: PARRY
+    calloutBottom: RMB TO SURVIVE
+    spawnNearPlayer: 7
+    spawnHealthFraction: 1
+    holdFireUntilParry: 1
+    holdFireUntilDodge: 0
+    wakeAfterShot: 0
+    calloutIndex: 0
+    spawnArc: 0
+    stayHacked: 0
+    keepEnemiesForNextStep: 0
+    finishDelay: 0
   - title: Hack
-    key: Q then Q
-    instruction: You are pinned in place. Press Q to target, hover the controller,
-      then press Q again to hack it before its field lands.
+    key: 
+    instruction: 
     unlocks: 8
     fillSupercharge: 0
-    rootPlayer: 1
+    rootPlayer: 0
     goal: 4
     goalCount: 1
     protectEnemiesUntilGoal: 1
-    endWhenGoalMet: 1
+    endWhenGoalMet: 0
     group: {fileID: 0}
     spawns:
     - prefab: {fileID: 3273865109458553288, guid: 44e26776fce1d5b42b0dc07c6e319653, type: 3}
       position: {x: 1, y: 1, z: 12}
-      dormant: 0
-  - title: Supercharge
-    key: Left Shift
-    instruction: Your core is charged. Line them up and fire. Dealing damage recharges
-      it.
+      dormant: 1
+    slowMotion: 1
+    slowMotionDelay: 0.5
+    slowMotionRange: 0
+    calloutTop: HACK
+    calloutBottom: Q TO BLIND THEM
+    spawnNearPlayer: 6
+    spawnHealthFraction: 1
+    holdFireUntilParry: 0
+    holdFireUntilDodge: 0
+    wakeAfterShot: 0
+    calloutIndex: 0
+    spawnArc: 0
+    stayHacked: 1
+    keepEnemiesForNextStep: 1
+    finishDelay: 0
+  - title: Annihilate
+    key: 
+    instruction: 
     unlocks: 16
     fillSupercharge: 1
     rootPlayer: 0
     goal: 5
     goalCount: 1
+    protectEnemiesUntilGoal: 1
+    endWhenGoalMet: 1
+    group: {fileID: 0}
+    spawns: []
+    slowMotion: 1
+    slowMotionDelay: 0.3
+    slowMotionRange: 0
+    calloutTop: ANNIHILATE
+    calloutBottom: LEFT SHIFT TO JUDGE THEM ALL
+    spawnNearPlayer: 0
+    spawnHealthFraction: 1
+    holdFireUntilParry: 0
+    holdFireUntilDodge: 0
+    wakeAfterShot: 0
+    calloutIndex: 0
+    spawnArc: 0
+    stayHacked: 0
+    keepEnemiesForNextStep: 0
+    finishDelay: 1
+  - title: Evade
+    key: 
+    instruction: 
+    unlocks: 2
+    fillSupercharge: 0
+    rootPlayer: 0
+    goal: 1
+    goalCount: 1
     protectEnemiesUntilGoal: 0
     endWhenGoalMet: 0
     group: {fileID: 0}
     spawns:
-    - prefab: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
-      position: {x: 0.9, y: 1, z: 9}
+    - prefab: {fileID: 3259778929262393633, guid: 7e17474f329d30b43951fabe640b41b1, type: 3}
+      position: {x: -3, y: 1, z: 14}
       dormant: 1
-    - prefab: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
-      position: {x: 0.9, y: 1, z: 12}
+    - prefab: {fileID: 3259778929262393633, guid: 7e17474f329d30b43951fabe640b41b1, type: 3}
+      position: {x: 1, y: 1, z: 15}
       dormant: 1
-    - prefab: {fileID: 3158844051838964877, guid: 88b8b2cbb28b4793835352e173d458f6, type: 3}
-      position: {x: 0.9, y: 1, z: 15}
+    - prefab: {fileID: 3259778929262393633, guid: 7e17474f329d30b43951fabe640b41b1, type: 3}
+      position: {x: 5, y: 1, z: 14}
       dormant: 1
+    slowMotion: 1
+    slowMotionDelay: 0.4
+    slowMotionRange: 0
+    calloutTop: SPEED IS KEY
+    calloutBottom: SPACE TO EVADE
+    spawnNearPlayer: 8
+    spawnHealthFraction: 1
+    holdFireUntilParry: 0
+    holdFireUntilDodge: 1
+    wakeAfterShot: 1
+    calloutIndex: 1
+    spawnArc: 35
+    stayHacked: 0
+    keepEnemiesForNextStep: 0
+    finishDelay: 0
   - title: Final test
     key: 
-    instruction: Use everything you have learned. Destroy every machine.
+    instruction: 
     unlocks: 0
     fillSupercharge: 0
     rootPlayer: 0
@@ -27089,9 +27140,24 @@ MonoBehaviour:
     endWhenGoalMet: 0
     group: {fileID: 930000200}
     spawns: []
+    slowMotion: 0
+    slowMotionDelay: 0
+    slowMotionRange: 0
+    calloutTop: 
+    calloutBottom: 
+    spawnNearPlayer: 0
+    spawnHealthFraction: 1
+    holdFireUntilParry: 0
+    holdFireUntilDodge: 0
+    wakeAfterShot: 0
+    calloutIndex: 0
+    spawnArc: 0
+    stayHacked: 0
+    keepEnemiesForNextStep: 0
+    finishDelay: 0
   - title: Final test
     key: 
-    instruction: Use everything you have learned. Destroy every machine.
+    instruction: 
     unlocks: 0
     fillSupercharge: 0
     rootPlayer: 0
@@ -27101,10 +27167,32 @@ MonoBehaviour:
     endWhenGoalMet: 0
     group: {fileID: 930000300}
     spawns: []
+    slowMotion: 0
+    slowMotionDelay: 0
+    slowMotionRange: 0
+    calloutTop: 
+    calloutBottom: 
+    spawnNearPlayer: 0
+    spawnHealthFraction: 1
+    holdFireUntilParry: 0
+    holdFireUntilDodge: 0
+    wakeAfterShot: 0
+    calloutIndex: 0
+    spawnArc: 0
+    stayHacked: 0
+    keepEnemiesForNextStep: 0
+    finishDelay: 0
   delayBetweenSteps: 1.5
-  finishedTitle: Combat routines restored
-  finishedInstruction: Rerouting to the front line...
   finishedPromptDuration: 2.5
+  carriedStepDelay: 0.4
+  swapHintTop: PRESS E
+  swapHintBottom: TO SWAP BETWEEN SUPERS
+  swapHintDuration: 10
+  slowMotionScale: 0.15
+  slowMotionBlend: 0.2
+  parryShotDelay: 0.1
+  dodgeShotDelay: 0.05
+  parryFallbackTime: 0.6
   nextScene: Assets/Scenes/Level1Tutorial/Battlefield1.unity
   nextSpawnId: FromArea3
   menuScene: Assets/Scenes/Level1Tutorial/SceneElevator.unity
@@ -48212,6 +48300,7 @@ MonoBehaviour:
   HealingOnDeath: 0
   maximumHealth: 100
   corpseLifetime: 3
+  isBoss: 0
   deathSound: {fileID: 0}
   deathSoundVolume: 0.6
   hurtSound: {fileID: 8300000, guid: 72477f7610134847856a7ec041908df8, type: 3}
@@ -49211,7 +49300,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1801011947}
   m_Layer: 0
-  m_Name: Dawn Battlefield (generated)
+  m_Name: Dawn Battlefield
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

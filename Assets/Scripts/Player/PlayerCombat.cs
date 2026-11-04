@@ -84,6 +84,8 @@ public class PlayerCombat : MonoBehaviour
 
     public bool AttackUnlocked { get; set; } = true;
 
+    public event System.Action Attacked;
+
     private void Awake()
     {
         playerInput = GetComponent<PlayerInput>();
@@ -159,6 +161,7 @@ public class PlayerCombat : MonoBehaviour
             playerController.StartLunge(transform.forward, lungeDistance, lungeDuration, stun);
 
         attackRoutine = StartCoroutine(AttackSequence());
+        Attacked?.Invoke();
     }
 
     private IEnumerator AttackSequence()
