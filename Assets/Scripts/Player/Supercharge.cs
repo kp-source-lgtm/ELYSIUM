@@ -31,6 +31,8 @@ public class Supercharge : MonoBehaviour
     private float currentCharge;
     private float firingEndTime;
 
+    private const string ModePrefKey = "SuperMode";
+
     public float CurrentCharge => currentCharge;
     public float MaximumCharge => damageToCharge;
     public bool IsFullyCharged => currentCharge >= damageToCharge;
@@ -42,11 +44,15 @@ public class Supercharge : MonoBehaviour
 
     public bool SuperchargeUnlocked { get; set; } = true;
 
+    public bool UsingBall => useRollingCore;
+    public string ModeName => useRollingCore ? "BALL" : "CANNON";
+
     // Set by film mode: keeps the super topped up and usable outside of combat.
     public bool AlwaysAvailable { get; set; }
 
     public event Action<float, float> ChargeChanged;
     public event Action Fired;
+    public event Action ModeChanged;
 
     private void Awake()
     {
@@ -65,6 +71,9 @@ public class Supercharge : MonoBehaviour
         if (muzzle == null)
             CreateMuzzle();
 
+        if (PlayerPrefs.HasKey(ModePrefKey))
+            useRollingCore = PlayerPrefs.GetInt(ModePrefKey) == 1;
+
         currentCharge = 0f;
         NotifyChargeChanged();
     }
@@ -77,6 +86,9 @@ public class Supercharge : MonoBehaviour
             currentCharge = damageToCharge;
             NotifyChargeChanged();
         }
+
+        if (WasSwapPressed())
+            ToggleMode();
 
         if (playerController != null && playerController.IsStunned)
             return;
@@ -121,6 +133,37 @@ public class Supercharge : MonoBehaviour
 
         Keyboard keyboard = Keyboard.current;
         return keyboard != null && keyboard.leftShiftKey.wasPressedThisFrame;
+    }
+
+    private bool WasSwapPressed()
+    {
+        if (!SuperchargeUnlocked && !AlwaysAvailable)
+            return false;
+
+        if (Time.timeScale <= 0f || PauseMenu.IsPaused || IsFiring)
+            return false;
+
+        if (playerInput != null && !playerInput.inputIsActive)
+            return false;
+
+        Keyboard keyboard = Keyboard.current;
+        return keyboard != null && keyboard.eKey.wasPressedThisFrame;
+    }
+
+    public void ToggleMode()
+    {
+        SetMode(!useRollingCore);
+    }
+
+    public void SetMode(bool useBall)
+    {
+        if (useRollingCore == useBall)
+            return;
+
+        useRollingCore = useBall;
+        PlayerPrefs.SetInt(ModePrefKey, useBall ? 1 : 0);
+        PlayerPrefs.Save();
+        ModeChanged?.Invoke();
     }
 
     private void TryFire()

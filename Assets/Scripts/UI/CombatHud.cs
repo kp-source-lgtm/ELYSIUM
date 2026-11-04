@@ -43,6 +43,11 @@ public class CombatHud : MonoBehaviour
     [SerializeField] private float trailDelay = 0.4f;
     [SerializeField] private float trailSpeed = 0.8f;
 
+    [Header("Super Mode")]
+    [SerializeField] private float modeTextSize = 17f;
+    [SerializeField] private float modeSwapLinger = 2f;
+    [SerializeField] private float modeFlashDuration = 0.45f;
+
     private class Row
     {
         public RectTransform root;
@@ -60,6 +65,7 @@ public class CombatHud : MonoBehaviour
     private Row healthRow;
     private Row superRow;
     private Row parryRow;
+    private Row modeRow;
     private RectTransform column;
     private Canvas canvas;
     private Sprite whiteSprite;
@@ -76,6 +82,7 @@ public class CombatHud : MonoBehaviour
     private float engagedUntil;
     private float superActiveUntil;
     private bool wasInCombat;
+    private float modeSwappedAt = -100f;
 
     private void Awake()
     {
@@ -104,6 +111,8 @@ public class CombatHud : MonoBehaviour
         {
             supercharge.ChargeChanged += HandleChargeChanged;
             HandleChargeChanged(supercharge.CurrentCharge, supercharge.MaximumCharge);
+            supercharge.ModeChanged += HandleModeChanged;
+            RefreshModeText();
         }
 
         if (playerController != null)
@@ -119,7 +128,10 @@ public class CombatHud : MonoBehaviour
             health.HealthChanged -= HandleHealthChanged;
 
         if (supercharge != null)
+        {
             supercharge.ChargeChanged -= HandleChargeChanged;
+            supercharge.ModeChanged -= HandleModeChanged;
+        }
 
         if (playerController != null)
             playerController.Dashed -= Engage;
@@ -157,11 +169,14 @@ public class CombatHud : MonoBehaviour
             deltaTime);
 
         bool othersShown = superRow.alpha > 0f || parryRow.alpha > 0f;
-        UpdateHealthRow(inCombat && (engaged || lowHealth || shakeTimer > 0f || othersShown), lowHealth, deltaTime);
+        bool healthVisible = inCombat && (engaged || lowHealth || shakeTimer > 0f || othersShown);
+        UpdateHealthRow(healthVisible, lowHealth, deltaTime);
+        UpdateModeRow(healthVisible, deltaTime);
 
         LayoutRows();
 
-        bool anyVisible = healthRow.alpha > 0.001f || superRow.alpha > 0.001f || parryRow.alpha > 0.001f;
+        bool anyVisible = healthRow.alpha > 0.001f || superRow.alpha > 0.001f || parryRow.alpha > 0.001f
+            || modeRow.alpha > 0.001f;
 
         if (canvas.enabled != anyVisible)
             canvas.enabled = anyVisible;
@@ -220,6 +235,38 @@ public class CombatHud : MonoBehaviour
         Fade(superRow, visible, deltaTime);
     }
 
+    private void UpdateModeRow(bool healthVisible, float deltaTime)
+    {
+        bool available = supercharge != null && (supercharge.SuperchargeUnlocked || supercharge.AlwaysAvailable);
+        float sinceSwap = Time.unscaledTime - modeSwappedAt;
+        bool justSwapped = sinceSwap < modeSwapLinger;
+
+        if (available)
+        {
+            if (modeRow.label.text != supercharge.ModeName)
+                modeRow.label.text = supercharge.ModeName;
+
+            float flash = modeFlashDuration > 0f ? 1f - Mathf.Clamp01(sinceSwap / modeFlashDuration) : 0f;
+            modeRow.label.color = Color.Lerp(labelColor, superReadyColor, flash);
+            float scale = 1f + 0.18f * flash;
+            modeRow.label.rectTransform.localScale = new Vector3(scale, scale, 1f);
+        }
+
+        Fade(modeRow, available && (healthVisible || justSwapped), deltaTime);
+    }
+
+    private void HandleModeChanged()
+    {
+        modeSwappedAt = Time.unscaledTime;
+        RefreshModeText();
+    }
+
+    private void RefreshModeText()
+    {
+        if (modeRow != null && supercharge != null)
+            modeRow.label.text = supercharge.ModeName;
+    }
+
     private void UpdateCooldownRow(Row row, bool available, float remaining, float duration, float deltaTime)
     {
         bool coolingDown = remaining > 0f;
@@ -268,6 +315,7 @@ public class CombatHud : MonoBehaviour
 
         float y = 0f;
         y = PlaceRow(healthRow, y, shake);
+        y = PlaceRow(modeRow, y, shake);
         y = PlaceRow(superRow, y, Vector2.zero);
         PlaceRow(parryRow, y, Vector2.zero);
     }
@@ -359,6 +407,36 @@ public class CombatHud : MonoBehaviour
         parryRow = CreateRow("Parry", "PARRY", secondaryWidth, cooldownThickness, false);
 
         superRow.fill.fillAmount = 0f;
+
+        modeRow = CreateTextRow("SuperMode", secondaryWidth, modeTextSize);
+    }
+
+    private Row CreateTextRow(string rowName, float width, float size)
+    {
+        Row row = new Row();
+
+        GameObject rootObject = new GameObject(rowName, typeof(RectTransform), typeof(CanvasGroup));
+        rootObject.transform.SetParent(column, false);
+        row.root = rootObject.GetComponent<RectTransform>();
+        row.height = size + 4f;
+        row.root.anchorMin = new Vector2(0f, 1f);
+        row.root.anchorMax = new Vector2(0f, 1f);
+        row.root.pivot = new Vector2(0f, 1f);
+        row.root.sizeDelta = new Vector2(width, row.height);
+        row.root.anchoredPosition = Vector2.zero;
+
+        row.group = rootObject.GetComponent<CanvasGroup>();
+        row.group.alpha = 0f;
+        row.group.interactable = false;
+        row.group.blocksRaycasts = false;
+
+        row.label = CreateText("Label", row.root, string.Empty, size, labelColor, TextAlignmentOptions.TopLeft);
+        SetTopStrip(row.label.rectTransform, row.height);
+        row.label.rectTransform.pivot = new Vector2(0f, 1f);
+        row.label.characterSpacing = 8f;
+        AddOutline(row.label);
+
+        return row;
     }
 
     private Row CreateRow(string rowName, string labelText, float width, float thickness, bool withTrail)
