@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Water_Fall
-  m_Shader: {fileID: 4800000, guid: 0113e86ef65384d229a98ce55d66df84, type: 3}
+  m_Shader: {fileID: 4800000, guid: 3b76792d592943988c6bda1387a12054, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -29,9 +29,13 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _FogStrength: 0
+    - _Ambient: 1
+    - _Opacity: 1
+    - _RimStrength: 0.06
     - _Brightness: 0.85
     - _Distortion: 0.06
-    - _FlowSpeed: 1.5
+    - _FlowSpeed: 0.45
     - _FoamHeight: 0.16
     - _FoamStrength: 0.25
     - _StreakCount: 20
@@ -40,8 +44,10 @@ Material:
     - _TilingX: 1
     - _TilingY: 4
     m_Colors:
+    - _DeepColor: {r: 0.10, g: 0.36, b: 0.56, a: 1}
+    - _ShallowColor: {r: 0.24, g: 0.51, b: 0.70, a: 1}
     - _Color: {r: 0.62, g: 0.76, b: 0.86, a: 1}
-    - _FoamColor: {r: 0.85, g: 0.97, b: 1, a: 1}
+    - _FoamColor: {r: 0.60, g: 0.78, b: 0.88, a: 1}
     - _ScrollA: {r: 0, g: 0.35, b: 0, a: 0}
     - _ScrollB: {r: 0.02, g: 0.5, b: 0, a: 0}
   m_BuildTextureStacks: []

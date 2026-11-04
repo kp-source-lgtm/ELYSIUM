@@ -20,9 +20,16 @@ Shader "LateBloomers/RetroLitEnemy"
 
         _HackAmount ("Hack Amount", Range(0, 1)) = 0
 
-        _GhostColor ("Ghost Color", Color) = (0, 1, 1, 0.4)
-        _GhostOffset ("Ghost Offset", Range(0, 0.2)) = 0.04
-        _GhostSpeed ("Ghost Speed", Float) = 12
+        // Timed energy envelope, restarted by the existing enemy state setters.
+        [HDR] _HackEnergyColor ("Hack Energy Colour", Color) = (0.04,0.72,1,1)
+        _HackEnergy ("Hack Energy Strength", Range(0,3)) = 1.15
+        _HackSurfaceColor ("Hacked Surface Tint", Color) = (0.62,0.13,0.15,1)
+        _HackSurfaceBlend ("Hacked Texture Suppression", Range(0,1)) = 0.85
+        _HackSweepRate ("Energy Sweeps Per Second", Range(0.2,3)) = 0.85
+        _HackBurstRate ("Echo Bursts Per Second", Range(0.2,3)) = 1.25
+        [HideInInspector] _HackStartTime ("Hack Start Time", Float) = -1
+        [HideInInspector] _HackBounds ("Height Bounds Relative To Renderer", Vector) = (-1,1,0,0)
+
 
         _FlashColor ("Flash Color", Color) = (0.9, 1, 1, 1)
         _FlashStrength ("Flash Strength", Range(0, 1)) = 0.85
@@ -98,10 +105,12 @@ Shader "LateBloomers/RetroLitEnemy"
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile_fwdbase
+            #pragma target 3.0
             #pragma multi_compile_fog
 
             #include "UnityCG.cginc"
             #include "Lighting.cginc"
+            #include "HackEnergy.cginc"
             #include "AutoLight.cginc"
 
             sampler2D _MainTex;
@@ -161,17 +170,18 @@ Shader "LateBloomers/RetroLitEnemy"
                 return lerp(colour.rgb, _HoverColor.rgb, _HoverAmount);
             }
 
-            fixed4 frag(v2f i) : SV_Target
+            half4 frag(v2f i) : SV_Target
             {
                 float3 normalDirection = normalize(i.worldNormal);
                 UNITY_LIGHT_ATTENUATION(attenuation, i, i.worldPosition);
                 float3 lighting = ShadeSH9(float4(normalDirection, 1)) + WrapDiffuse(normalDirection, i.worldPosition) * attenuation;
 
-                fixed4 colour = fixed4(BaseColour(i) * lighting, 1);
+                half4 colour = half4(BaseColour(i) * lighting, 1);
 
-                float flashPattern = sin(_Time.y * _FlashSpeed) * sin(_Time.y * _FlashSpeed * 2.7);
-                float flash = step(0.45, flashPattern);
-                colour.rgb = lerp(colour.rgb, _FlashColor.rgb, flash * _FlashStrength * _HackAmount);
+                float height = i.worldPosition.y - unity_ObjectToWorld._m13;
+                float3 viewDirection = normalize(_WorldSpaceCameraPos - i.worldPosition);
+                colour.rgb = ApplyHackEnergy(colour.rgb, height, normalDirection, viewDirection,
+                    _HackSurfaceColor.rgb * lighting, _HackAmount, _FlashStrength, _FlashColor.rgb);
                 colour.rgb = lerp(colour.rgb, _HitFlashColor.rgb, _HitFlash);
 
                 UNITY_APPLY_FOG(i.fogCoord, colour);
@@ -261,124 +271,10 @@ Shader "LateBloomers/RetroLitEnemy"
             {
                 float3 normalDirection = normalize(i.worldNormal);
                 UNITY_LIGHT_ATTENUATION(attenuation, i, i.worldPosition);
-                float keep = (1 - _HitFlash) * (1 - _HackAmount * _FlashStrength * 0.5);
+                float keep = (1 - _HitFlash) * (1 - saturate(_HackAmount));
                 fixed4 colour = fixed4(BaseColour(i) * WrapDiffuse(normalDirection, i.worldPosition) * attenuation * keep, 0);
                 UNITY_APPLY_FOG_COLOR(i.fogCoord, colour, fixed4(0, 0, 0, 0));
                 return colour;
-            }
-
-            ENDCG
-        }
-
-        Pass
-        {
-            Cull Back
-            ZWrite Off
-
-            Blend SrcAlpha OneMinusSrcAlpha
-
-            CGPROGRAM
-
-            #pragma vertex ghostVert
-            #pragma fragment ghostFrag
-
-            #include "UnityCG.cginc"
-
-            struct appdata
-            {
-                float4 vertex : POSITION;
-            };
-
-            struct v2f
-            {
-                float4 vertex : SV_POSITION;
-            };
-
-            float _HackAmount;
-
-            fixed4 _GhostColor;
-            float _GhostOffset;
-            float _GhostSpeed;
-
-            v2f ghostVert(appdata v)
-            {
-                v2f o;
-
-                o.vertex = UnityObjectToClipPos(v.vertex);
-
-                float ghostStep = floor(_Time.y * _GhostSpeed);
-
-                float ghostX = sin(ghostStep * 2.3) * sin(ghostStep * 5.1);
-                float ghostY = sin(ghostStep * 1.7) * sin(ghostStep * 4.3);
-
-                o.vertex.x += ghostX * _GhostOffset * _HackAmount * o.vertex.w;
-                o.vertex.y += ghostY * _GhostOffset * 0.25 * _HackAmount * o.vertex.w;
-
-                return o;
-            }
-
-            fixed4 ghostFrag(v2f i) : SV_Target
-            {
-                clip(_HackAmount - 0.01);
-
-                return _GhostColor;
-            }
-
-            ENDCG
-        }
-
-        Pass
-        {
-            Cull Back
-            ZWrite Off
-
-            Blend SrcAlpha OneMinusSrcAlpha
-
-            CGPROGRAM
-
-            #pragma vertex ghostTwoVert
-            #pragma fragment ghostTwoFrag
-
-            #include "UnityCG.cginc"
-
-            struct appdata
-            {
-                float4 vertex : POSITION;
-            };
-
-            struct v2f
-            {
-                float4 vertex : SV_POSITION;
-            };
-
-            float _HackAmount;
-
-            fixed4 _GhostColor;
-            float _GhostOffset;
-            float _GhostSpeed;
-
-            v2f ghostTwoVert(appdata v)
-            {
-                v2f o;
-
-                o.vertex = UnityObjectToClipPos(v.vertex);
-
-                float ghostStep = floor(_Time.y * (_GhostSpeed * 1.3));
-
-                float ghostX = sin(ghostStep * 3.7) * sin(ghostStep * 1.9);
-                float ghostY = sin(ghostStep * 2.9) * sin(ghostStep * 4.7);
-
-                o.vertex.x += ghostX * _GhostOffset * 1.25 * _HackAmount * o.vertex.w;
-                o.vertex.y += ghostY * _GhostOffset * 0.2 * _HackAmount * o.vertex.w;
-
-                return o;
-            }
-
-            fixed4 ghostTwoFrag(v2f i) : SV_Target
-            {
-                clip(_HackAmount - 0.01);
-
-                return fixed4(_GhostColor.rgb, _GhostColor.a * 0.5);
             }
 
             ENDCG

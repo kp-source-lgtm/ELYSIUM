@@ -45,6 +45,7 @@ public abstract class EnemyBase : MonoBehaviour
     private PlayerKillTracker playerKillTracker;
     //private Renderer bodyRenderer;
     private MaterialPropertyBlock propertyBlock;
+    private Renderer[] hackRenderers;
     private Vector3 origPosition;
 
     protected NavMeshAgent agent;
@@ -63,6 +64,7 @@ public abstract class EnemyBase : MonoBehaviour
         if (bodyRenderer == null)
             bodyRenderer = FindBodyRenderer();
         propertyBlock = new MaterialPropertyBlock();
+        hackRenderers = EnemyHackVisuals.Collect(transform);
     }
 
     protected virtual void Start()
@@ -163,11 +165,7 @@ public abstract class EnemyBase : MonoBehaviour
     // stole this from HackableEnemy, thanks aadi
     private void SetShaderValue(string propertyName, float value)
     {
-        if (bodyRenderer == null)
-            return;
-        bodyRenderer.GetPropertyBlock(propertyBlock);
-        propertyBlock.SetFloat(propertyName, value);
-        bodyRenderer.SetPropertyBlock(propertyBlock);
+        EnemyHackVisuals.Set(hackRenderers, propertyBlock, propertyName, value);
     }
 
     protected virtual void OnSpawned()

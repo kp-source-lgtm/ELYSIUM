@@ -23,10 +23,15 @@ Shader "Custom/HackedEnemy"
         // hacked state
         _HackAmount ("Hack Amount", Range(0, 1)) = 0
 
-        // hacked digital ghosts
-        _GhostColor ("Ghost Color", Color) = (0, 1, 1, 0.4)
-        _GhostOffset ("Ghost Offset", Range(0, 0.2)) = 0.04
-        _GhostSpeed ("Ghost Speed", Float) = 12
+        // Timed energy envelope, restarted by the existing enemy state setters.
+        [HDR] _HackEnergyColor ("Hack Energy Colour", Color) = (0.04,0.72,1,1)
+        _HackEnergy ("Hack Energy Strength", Range(0,3)) = 1.15
+        _HackSurfaceColor ("Hacked Surface Tint", Color) = (0.62,0.13,0.15,1)
+        _HackSurfaceBlend ("Hacked Texture Suppression", Range(0,1)) = 0.85
+        _HackSweepRate ("Energy Sweeps Per Second", Range(0.2,3)) = 0.85
+        _HackBurstRate ("Echo Bursts Per Second", Range(0.2,3)) = 1.25
+        [HideInInspector] _HackStartTime ("Hack Start Time", Float) = -1
+        [HideInInspector] _HackBounds ("Height Bounds Relative To Renderer", Vector) = (-1,1,0,0)
 
         // electronic flash
         _FlashColor ("Flash Color", Color) = (0.9, 1, 1, 1)
@@ -108,9 +113,11 @@ Shader "Custom/HackedEnemy"
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile_fwdbase
+            #pragma target 3.0
 
             #include "UnityCG.cginc"
             #include "Lighting.cginc"
+            #include "HackEnergy.cginc"
 
             struct appdata
             {
@@ -125,6 +132,7 @@ Shader "Custom/HackedEnemy"
                 float2 uv : TEXCOORD0;
                 float3 worldNormal : TEXCOORD1;
                 float3 worldPosition : TEXCOORD2;
+                float localHeight : TEXCOORD3;
             };
 
             sampler2D _MainTex;
@@ -157,14 +165,15 @@ Shader "Custom/HackedEnemy"
                 o.uv = TRANSFORM_TEX(v.uv, _MainTex);
                 o.worldNormal = UnityObjectToWorldNormal(v.normal);
                 o.worldPosition = mul(unity_ObjectToWorld, v.vertex).xyz;
+                o.localHeight = mul(unity_ObjectToWorld, v.vertex).y - unity_ObjectToWorld._m13;
 
                 return o;
             }
 
-            fixed4 frag(v2f i) : SV_Target
+            half4 frag(v2f i) : SV_Target
             {
                 // get the normal enemy colour
-                fixed4 colour = tex2D(_MainTex, i.uv);
+                half4 colour = tex2D(_MainTex, i.uv);
 
                 colour *= _Color;
 
@@ -196,12 +205,10 @@ Shader "Custom/HackedEnemy"
                 // specular highlight
                 colour.rgb += _LightColor0.rgb * specular * _SpecularStrength;
 
-                // electronic flash while hacked
-                float flashPattern = sin(_Time.y * _FlashSpeed) * sin(_Time.y * _FlashSpeed * 2.7);
-
-                float flash = step(0.45, flashPattern);
-
-                colour.rgb = lerp(colour.rgb, _FlashColor.rgb, flash * _FlashStrength * _HackAmount);
+                // Layer energy over the original surface, keeping its form readable.
+                colour.rgb = ApplyHackEnergy(colour.rgb, i.localHeight, normalDirection, viewDirection,
+                    _HackSurfaceColor.rgb * lighting + _LightColor0.rgb * specular * _SpecularStrength,
+                    _HackAmount, _FlashStrength, _FlashColor.rgb);
 
                 colour.rgb = lerp(colour.rgb, _HitFlashColor.rgb, _HitFlash);
 
@@ -212,130 +219,5 @@ Shader "Custom/HackedEnemy"
         }
 
 
-        // third pass draws the first digital ghost
-        Pass
-        {
-            Cull Back
-            ZWrite Off
-
-            Blend SrcAlpha OneMinusSrcAlpha
-
-            CGPROGRAM
-
-            #pragma vertex ghostVert
-            #pragma fragment ghostFrag
-
-            #include "UnityCG.cginc"
-
-            struct appdata
-            {
-                float4 vertex : POSITION;
-            };
-
-            struct v2f
-            {
-                float4 vertex : SV_POSITION;
-            };
-
-            float _HackAmount;
-
-            fixed4 _GhostColor;
-            float _GhostOffset;
-            float _GhostSpeed;
-
-            v2f ghostVert(appdata v)
-            {
-                v2f o;
-
-                o.vertex = UnityObjectToClipPos(v.vertex);
-
-                // divide time into quick steps
-                float ghostStep = floor(_Time.y * _GhostSpeed);
-
-                // different position every step
-                float ghostX = sin(ghostStep * 2.3) * sin(ghostStep * 5.1);
-                float ghostY = sin(ghostStep * 1.7) * sin(ghostStep * 4.3);
-
-                // move ghost close to the real body
-                o.vertex.x += ghostX * _GhostOffset * _HackAmount * o.vertex.w;
-                o.vertex.y += ghostY * _GhostOffset * 0.25 * _HackAmount * o.vertex.w;
-
-                return o;
-            }
-
-            fixed4 ghostFrag(v2f i) : SV_Target
-            {
-                // ghost only exists while hacked
-                clip(_HackAmount - 0.01);
-
-                return _GhostColor;
-            }
-
-            ENDCG
-        }
-
-
-        // fourth pass draws the second digital ghost
-        Pass
-        {
-            Cull Back
-            ZWrite Off
-
-            Blend SrcAlpha OneMinusSrcAlpha
-
-            CGPROGRAM
-
-            #pragma vertex ghostTwoVert
-            #pragma fragment ghostTwoFrag
-
-            #include "UnityCG.cginc"
-
-            struct appdata
-            {
-                float4 vertex : POSITION;
-            };
-
-            struct v2f
-            {
-                float4 vertex : SV_POSITION;
-            };
-
-            float _HackAmount;
-
-            fixed4 _GhostColor;
-            float _GhostOffset;
-            float _GhostSpeed;
-
-            v2f ghostTwoVert(appdata v)
-            {
-                v2f o;
-
-                o.vertex = UnityObjectToClipPos(v.vertex);
-
-                // slightly faster timing than the first ghost
-                float ghostStep = floor(_Time.y * (_GhostSpeed * 1.3));
-
-                // use different patterns so the ghosts do not move together
-                float ghostX = sin(ghostStep * 3.7) * sin(ghostStep * 1.9);
-                float ghostY = sin(ghostStep * 2.9) * sin(ghostStep * 4.7);
-
-                // second ghost moves slightly differently
-                o.vertex.x += ghostX * _GhostOffset * 1.25 * _HackAmount * o.vertex.w;
-                o.vertex.y += ghostY * _GhostOffset * 0.2 * _HackAmount * o.vertex.w;
-
-                return o;
-            }
-
-            fixed4 ghostTwoFrag(v2f i) : SV_Target
-            {
-                // ghost only exists while hacked
-                clip(_HackAmount - 0.01);
-
-                // second ghost is more transparent
-                return fixed4(_GhostColor.rgb, _GhostColor.a * 0.5);
-            }
-
-            ENDCG
-        }
     }
 }

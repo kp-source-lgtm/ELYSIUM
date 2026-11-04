@@ -31,6 +31,7 @@ public class HackableEnemy : MonoBehaviour
     [SerializeField] private float glitchFadeDuration = 0.25f;
 
     private MaterialPropertyBlock propertyBlock;
+    private Renderer[] hackRenderers;
     private bool isHacked;
     private AudioSource glitchSource;
     private Coroutine freezeRoutine;
@@ -54,6 +55,7 @@ public class HackableEnemy : MonoBehaviour
             animator = GetComponentInChildren<Animator>();
 
         propertyBlock = new MaterialPropertyBlock();
+        hackRenderers = EnemyHackVisuals.Collect(transform);
 
         // start with all effects turned off
         SetShaderValue("_SelectionAmount", 0f);
@@ -232,13 +234,6 @@ public class HackableEnemy : MonoBehaviour
 
     private void SetShaderValue(string propertyName, float value)
     {
-        if (bodyRenderer == null)
-            return;
-
-        bodyRenderer.GetPropertyBlock(propertyBlock);
-
-        propertyBlock.SetFloat(propertyName, value);
-
-        bodyRenderer.SetPropertyBlock(propertyBlock);
+        EnemyHackVisuals.Set(hackRenderers, propertyBlock, propertyName, value);
     }
 }
