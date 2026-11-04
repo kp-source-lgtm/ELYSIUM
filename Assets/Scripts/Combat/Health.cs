@@ -7,6 +7,7 @@ public class Health : MonoBehaviour
     [SerializeField] private int HealingOnDeath = 0;
     [SerializeField] private int maximumHealth = 100;
     [SerializeField] private float corpseLifetime = 3f;
+    [SerializeField] private bool isBoss = false;
 
     [Header("Sound")]
     [SerializeField] private AudioClip deathSound;
@@ -182,7 +183,14 @@ public class Health : MonoBehaviour
 
     private void SpawnDeathParticles()
     {
-        Instantiate(Resources.Load<GameObject>("EnemyDeathParticle"), gameObject.transform.position, Quaternion.identity);
+        if (isBoss)
+        {
+            Instantiate(Resources.Load<GameObject>("BossDeathParticle"), gameObject.transform.position, Quaternion.identity);
+        }
+        else
+        {
+            Instantiate(Resources.Load<GameObject>("EnemyDeathParticle"), gameObject.transform.position, Quaternion.identity);
+        }
     }
 
     private void LaunchCorpse(Vector3 knockback)

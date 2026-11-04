@@ -7,7 +7,7 @@ public class EnemyDeathParticleMovement : MonoBehaviour
     [SerializeField] private float moveDuration = 0.3f;
 
     private ParticleSystem deathParticleSystem;
-    private ParticleSystem.Particle[] deathParticles = new ParticleSystem.Particle[30];
+    private ParticleSystem.Particle[] deathParticles = new ParticleSystem.Particle[1000];
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
