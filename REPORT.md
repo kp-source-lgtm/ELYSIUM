@@ -341,7 +341,7 @@ The interviews point to one main issue, a steep learning curve with little room 
 |  | 🟩 Doesn't look like palworld, like artstyle | 🟥 Dodge cancel melee attacks, said its clunky | 🟪 Kept getting stuck on debris |  |  |  |
 |  |  | 🟨 SFX too loud | 🟦 Fell out the map and complained about it |  |  |  |
 |  |  | 🟩🟧 Tree and catwalk obscures enemies | 🟥🟧 Died multiple times on the parry tutorial. |  |  |  |
-|  |  | 🟥 Said cannon should be instant |  |  |  |  |
+|  |  | 🟥 Said super should be instant |  |  |  |  |
 |  |  | 🟧 Complained that they had to do the tutorial twice |  |  |  |  |
 |  |  | 🟧 Said camera is not good, confusing, and would prefer third person |  |  |  |  |
 |  |  | 🟦🟧 Got confused multiple times. Said game is buggy |  |  |  |  |
@@ -350,14 +350,14 @@ The interviews point to one main issue, a steep learning curve with little room 
 |  | 🟥 Liked blocking the most | 🟨 Combat SFX too loud | 🟧 Player kept getting lost in forest area |  |  |  |
 |  | 🟥 Player enjoyed parrying | 🟥 Player said game was too hard | 🟦🟧 Player went out of bounds and got lost |  |  |  |
 |  | 🟥 Player enjoyed the combat generally | 🟥 Player said controls suck, needs more damage indicators | 🟧 Player kept getting lost in forest area and asked where the next area was |  |  |  |
-|  |  | 🟩🟧 Said the tree should be see-through | 🟦 Player bugged out by using hack and cannon together |  |  |  |
+|  |  | 🟩🟧 Said the tree should be see-through | 🟦 Player bugged out by using hack and super together |  |  |  |
 |  |  | 🟥 Liked everything combat wise the least |  |  |  |  |
 |  |  | 🟥 Player damage indicator is not present enough |  |  |  |  |
 | **Average Player 3** | 🟩 Liked art direction of the three last scenes. | 🟧 Tutorial is not indepth enough/good enough | 🟦 Fell out the map often |  | Completed game in 6:04 | Would replay |
 |  | 🟩 Player liked the art direction (of the tower scenes) | 🟨 SFX too loud | 🟥 Died often at the last level |  |  |  |
 |  | 🟩 Player loved the main character design | 🟥 Said there was a parry latency so parrying feels bad | Player was relaxed and talking throughout the entire experience |  |  |  |
 |  | 🟥 Liked the parry mechanic the most | 🟩 Did not like art direction of the forest scenes |  |  |  |  |
-|  |  | 🟥 Said cannon mode is not very good since it inhibits movement |  |  |  |  |
+|  |  | 🟥 Said the super firing is not very good since it inhibits movement |  |  |  |  |
 |  |  | 🟨 Said the game needed more SFX |  |  |  |  |
 |  |  | 🟥 Said the game needed better indicators (dash cooldowns, hack cooldowns) |  |  |  |  |
 |  |  | 🟧 Player disliked the tutorial the most |  |  |  |  |
@@ -386,7 +386,7 @@ According to the data, all five play testers hold art and level design as the be
 
 **Negative Elements**
 
-As for the negatives, there were a lot of varied opinions. However, we’ve identified some main components that require attention and changes from the team due to them being noted as subpar at least thrice by our play testers: combat, sound, and gameplay flow. It seems in all 5 cases, of all 3 skill levels, the combat was generally considered to be too hard, unfair, and unintuitive. A main point of contention in combat is the rather long windup of the supercannon, the damage the enemies do, and the limited amount of feedback when you damage an enemy. In addition, the UI was noted to be not sufficient enough, and many players mentioned that they did not know when the parry or dash was off cooldown. The tutorial was a primary source of complaint by all play testers and may have been the source of the “unintuitiveness” of our game, with them considering the tutorial bland, not fit for purpose, and confusing. In addition, most of the players did not know how to proceed to the next area and had to be prompted. The camera was also a point of contention with most play testers, with some mentioning that the camera should either be more zoomed in, or adopt a different perspective entirely. SFX wise, our game needed urgent tuning of the volume or at least a slider to lower the volume, with all of our play testers noting the loudness of the game and mentioning that “they were going deaf”. There were also noted issues bug-wise, and we considered our players falling off the map to be an urgent issue, so it was marked to be fixed.
+As for the negatives, there were a lot of varied opinions. However, we’ve identified some main components that require attention and changes from the team due to them being noted as subpar at least thrice by our play testers: combat, sound, and gameplay flow. It seems in all 5 cases, of all 3 skill levels, the combat was generally considered to be too hard, unfair, and unintuitive. A main point of contention in combat is the rather long windup of the super, the damage the enemies do, and the limited amount of feedback when you damage an enemy. In addition, the UI was noted to be not sufficient enough, and many players mentioned that they did not know when the parry or dash was off cooldown. The tutorial was a primary source of complaint by all play testers and may have been the source of the “unintuitiveness” of our game, with them considering the tutorial bland, not fit for purpose, and confusing. In addition, most of the players did not know how to proceed to the next area and had to be prompted. The camera was also a point of contention with most play testers, with some mentioning that the camera should either be more zoomed in, or adopt a different perspective entirely. SFX wise, our game needed urgent tuning of the volume or at least a slider to lower the volume, with all of our play testers noting the loudness of the game and mentioning that “they were going deaf”. There were also noted issues bug-wise, and we considered our players falling off the map to be an urgent issue, so it was marked to be fixed.
 
 **Other Notes**
 
@@ -394,7 +394,7 @@ All but one of the play testers finished the game, with one replaying it to beat
 
 **Changes**
 
-From the data gained in this technique, we’ve identified a few key changes that could be made to make it more fair and easier regarding the three main issues the players raised. Relating to the combat and difficulty, we’ve added a player damage SFX and damage numbers for better damage feedback for better intuitiveness. We’ve also lowered the supercharge cannon cooldown as well, along with adding a pause menu to allow the players to adjust the volume of the game to their leisure. We’ve also added indicators (specifically the floor lights that light up) to tell the player where to proceed to the next area. We’ve also changed the tutorial to be more in-depth and cohesive. We’ve also added additional invisible walls to make sure our players stay on the map. As for the camera, we’ve zoomed in on the player more.
+From the data gained in this technique, we’ve identified a few key changes that could be made to make it more fair and easier regarding the three main issues the players raised. Relating to the combat and difficulty, we’ve added a player damage SFX and damage numbers for better damage feedback for better intuitiveness. We’ve also lowered the supercharge cooldown as well, along with adding a pause menu to allow the players to adjust the volume of the game to their leisure. We’ve also added indicators (specifically the floor lights that light up) to tell the player where to proceed to the next area. We’ve also changed the tutorial to be more in-depth and cohesive. We’ve also added additional invisible walls to make sure our players stay on the map. As for the camera, we’ve zoomed in on the player more.
 
 ### Evaluation Technique 4: Observational - Cooperative Evaluation
 
