@@ -145919,7 +145919,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   HealingOnDeath: 0
-  maximumHealth: 100
+  maximumHealth: 200
   corpseLifetime: 3
   isBoss: 0
   deathSound: {fileID: 0}
