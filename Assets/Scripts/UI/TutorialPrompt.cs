@@ -16,6 +16,7 @@ public class TutorialPrompt : MonoBehaviour
     private TextMeshProUGUI headerText;
     private TextMeshProUGUI bodyText;
     private TextMeshProUGUI progressText;
+    private TextMeshProUGUI keyText;
     private Coroutine routine;
 
     public static TutorialPrompt Create()
@@ -28,11 +29,9 @@ public class TutorialPrompt : MonoBehaviour
 
     public void Show(string title, string key, string instruction, string progress)
     {
-        string header = string.IsNullOrEmpty(key)
-            ? title.ToUpperInvariant()
-            : $"{title.ToUpperInvariant()}   <color=#FFFFFF>[ {key.ToUpperInvariant()} ]</color>";
+        string keyLabel = string.IsNullOrEmpty(key) ? string.Empty : $"[ {key.ToUpperInvariant()} ]";
 
-        Play(Transition(header, instruction, progress));
+        Play(Transition(title.ToUpperInvariant(), keyLabel, instruction, progress));
     }
 
     public void SetProgress(string progress)
@@ -52,6 +51,7 @@ public class TutorialPrompt : MonoBehaviour
         headerText.text = label;
         headerText.color = CompleteColor;
         progressText.text = string.Empty;
+        keyText.text = string.Empty;
     }
 
     public void Hide()
@@ -67,13 +67,14 @@ public class TutorialPrompt : MonoBehaviour
         routine = StartCoroutine(next);
     }
 
-    private IEnumerator Transition(string header, string instruction, string progress)
+    private IEnumerator Transition(string header, string keyLabel, string instruction, string progress)
     {
         if (group.alpha > 0f)
             yield return Fade(0f);
 
         headerText.text = header;
         headerText.color = AccentColor;
+        keyText.text = keyLabel;
         bodyText.text = instruction;
         progressText.text = progress;
 
@@ -128,7 +129,7 @@ public class TutorialPrompt : MonoBehaviour
         panel.anchorMax = new Vector2(0.5f, 0f);
         panel.pivot = new Vector2(0.5f, 0f);
         panel.anchoredPosition = new Vector2(0f, 80f);
-        panel.sizeDelta = new Vector2(960f, 120f);
+        panel.sizeDelta = new Vector2(960f, 170f);
         panelObject.GetComponent<Image>().color = PanelColor;
 
         var accentBar = new GameObject("Accent", typeof(RectTransform), typeof(Image));
@@ -141,13 +142,17 @@ public class TutorialPrompt : MonoBehaviour
         accentBar.GetComponent<Image>().color = AccentColor;
 
         headerText = CreateText("Header", panel, 22f, AccentColor, TextAlignmentOptions.TopLeft);
-        Place(headerText.rectTransform, new Vector2(32f, 70f), new Vector2(-160f, -14f));
+        Place(headerText.rectTransform, new Vector2(32f, 120f), new Vector2(-160f, -14f));
 
         bodyText = CreateText("Body", panel, 28f, Color.white, TextAlignmentOptions.TopLeft);
-        Place(bodyText.rectTransform, new Vector2(32f, 12f), new Vector2(-160f, -50f));
+        Place(bodyText.rectTransform, new Vector2(32f, 58f), new Vector2(-160f, -50f));
 
         progressText = CreateText("Progress", panel, 36f, AccentColor, TextAlignmentOptions.MidlineRight);
-        Place(progressText.rectTransform, new Vector2(800f, 12f), new Vector2(-28f, -12f));
+        Place(progressText.rectTransform, new Vector2(800f, 58f), new Vector2(-28f, -12f));
+
+        keyText = CreateText("Key", panel, 26f, Color.white, TextAlignmentOptions.Center);
+        keyText.textWrappingMode = TextWrappingModes.NoWrap;
+        Place(keyText.rectTransform, new Vector2(16f, 12f), new Vector2(-16f, -122f));
     }
 
     private static TextMeshProUGUI CreateText(string name, Transform parent, float size, Color color, TextAlignmentOptions alignment)

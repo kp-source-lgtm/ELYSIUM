@@ -26094,27 +26094,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6632267671642786400, guid: e660e7fa953a6dd479943ab323987ec4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.00182727693
+      value: 0.0018272769
       objectReference: {fileID: 0}
     - target: {fileID: 6632267671642786400, guid: e660e7fa953a6dd479943ab323987ec4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.00148652672
+      value: -0.0014865267
       objectReference: {fileID: 0}
     - target: {fileID: 6632267671642786400, guid: e660e7fa953a6dd479943ab323987ec4, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.0426898131
+      value: 0.04268981
       objectReference: {fileID: 0}
     - target: {fileID: 6632267671642786400, guid: e660e7fa953a6dd479943ab323987ec4, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.902245975
+      value: 0.902246
       objectReference: {fileID: 0}
     - target: {fileID: 6632267671642786400, guid: e660e7fa953a6dd479943ab323987ec4, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.0918894359
+      value: -0.09188943
       objectReference: {fileID: 0}
     - target: {fileID: 6632267671642786400, guid: e660e7fa953a6dd479943ab323987ec4, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.419149271
+      value: -0.41914928
       objectReference: {fileID: 0}
     - target: {fileID: 6632267671642786400, guid: e660e7fa953a6dd479943ab323987ec4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -37550,7 +37550,7 @@ Transform:
   m_GameObject: {fileID: 1734838177}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -9.24}
+  m_LocalPosition: {x: 0, y: 0.76, z: -9.24}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -37792,6 +37792,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Supercharge
   damageToCharge: 400
+  useRollingCore: 1
   laserPrefab: {fileID: 4102857192048573921, guid: c8a14e27b5d64f0a9e3c1b8d7a2f5064, type: 3}
   muzzle: {fileID: 0}
   muzzleForwardOffset: 1.15
@@ -44944,7 +44945,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 99.6, y: 9.77, z: 8.67}
-  m_LocalScale: {x: 150, y: 30, z: 1}
+  m_LocalScale: {x: 150, y: 100, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
