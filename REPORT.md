@@ -520,12 +520,10 @@ Link to shader source file:
 
 Link to prefab: [https://github.com/feit-comp30019/2026s2-project-2-late-bloomers/blob/main/Assets/Prefab/Resources/EnemyDeathParticle.prefab](https://github.com/feit-comp30019/2026s2-project-2-late-bloomers/blob/main/Assets/Prefab/Resources/EnemyDeathParticle.prefab)
 
-This particle system triggers upon killing an enemy. When an enemy dies, its model ragdolls, while some yellow particles representing balls of energy are spawned in its place. These energy balls briefly float in place before flying to and being absorbed by the player, providing a visual indicator for charging up the Cannon Mode special attack. In this way, players are able to see that killing enemies charges the special attack, reminding them of it and hence encouraging them to use the special attack more often.
+This particle system triggers upon killing an enemy. When an enemy dies, its model ragdolls, while some yellow particles representing balls of energy are spawned in its place. These energy balls briefly float in place before flying to and being absorbed by the player, providing a visual indicator for charging up the Rolling Core special attack. In this way, players are able to see that killing enemies charges the special attack, reminding them of it and hence encouraging them to use the special attack more often.
 
 <p align="center">
-
   <img src="Images/oneEnemyMove.gif" width="50%">
-
   <p align="center"><em>An enemy's energy being absorbed.</em></p>
 
 </p>
@@ -543,11 +541,8 @@ $$
 This equation first calculates the distance between the particle and the player, giving the remaining distance the particle must travel (as a negative value). After, it divides that by the particle's remaining lifetime to get its distance per second, then by the time since the previous frame to get its distance per frame. Finally, that distance is added to the particle's old position to get its new position for the frame.
 
 <p align="center">
-
   <img src="Images/multipleEnemies.gif" width="32%">
-
   <img src="Images/multipleEnemiesMove.gif" width="40%">
-
   <p align="center"><em>Multiple enemies spawning particles upon death.</em></p>
 
 </p>
@@ -556,7 +551,7 @@ This equation first calculates the distance between the particle and the player,
 
 - Jack Kooaroon: Level design, Environment design, UI design, Enemies, Evaluation plan (Participants, Data analysis), Data collection (Technique 3), Evaluation report (Technique 3), Gameplay video (Recordings)
 - Felix Huang: Repository setup, Environment design (Old), Evaluation plan (Evaluation techniques, Data collection, proofreading), Data collection (Technique 1), Evaluation report (Technique 1), Gameplay video (Recordings, video editing), Particle system, Particle report, Submission
-- Kayson Wang: Sound, Evaluation plan (Evaluation techniques, Data collection, Timeline), Data collection (Technique 2), Evaluation report (Technique 2), Gameplay video (Recordings), Shader, Shader report
+- Kayson Wang: Sound, Evaluation plan (Evaluation techniques, Data collection, Timeline), Data collection (Technique 2), Evaluation report (Technique 2), Gameplay video (Recordings), Shader (RollingCore), Shader report (RollingCore)
 - Aadi Jain: Enemy models, Evaluation plan (Responsibilities), Data collection (Technique 4), Evaluation report (Technique 4), Gameplay video (Recordings), Shader, Shader report
 
 ## References and External Resources
