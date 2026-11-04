@@ -26,7 +26,7 @@ public class MainMenu : MonoBehaviour
 
     private const string ReplayTutorialButtonName = "ReplayTutorialButton";
 
-    private static bool launchChecked;
+    private static bool launchChecked = false;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetLaunchCheck()
@@ -39,11 +39,11 @@ public class MainMenu : MonoBehaviour
         bool firstMenuThisLaunch = !launchChecked;
         launchChecked = true;
 
-        if (firstMenuThisLaunch &&
-            !string.IsNullOrEmpty(returningPlayerScene) &&
-            GameProgress.TutorialComplete &&
-            SceneManager.GetActiveScene().path != returningPlayerScene &&
-            Application.CanStreamedLevelBeLoaded(returningPlayerScene))
+        if ((!firstMenuThisLaunch) &&
+            (!string.IsNullOrEmpty(returningPlayerScene)) &&
+            (GameProgress.TutorialComplete) &&
+            (SceneManager.GetActiveScene().path != returningPlayerScene) &&
+            (Application.CanStreamedLevelBeLoaded(returningPlayerScene)))
         {
             SceneManager.LoadScene(returningPlayerScene, LoadSceneMode.Single);
             return;
