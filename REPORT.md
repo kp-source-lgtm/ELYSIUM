@@ -555,10 +555,91 @@ A reader may be interested to note that the boss applies the same shader to it! 
 - Unity Manual, [Vertex and fragment shader examples](https://docs.unity3d.com/Manual/SL-VertexFragmentShaderExamples.html), for the lighting and shadow caster passes.
 - Catlike Coding, [Flat and Wireframe Shading](https://catlikecoding.com/unity/tutorials/advanced-rendering/flat-and-wireframe-shading/), for using barycentric coordinates to find triangle edges.
 
-#### Shader 2: NAME OF SHADER
 
-Link to shader source file:
+#### Shader 2: HackedEnemy
 
+Link to shader source file: [HackedEnemy.shader](Assets/Shaders/HackedEnemy.shader)
+
+Shared effect implementation: [HackEnergy.cginc](Assets/Shaders/HackEnergy.cginc). The same effect is integrated into [RetroLitEnemy.shader](Assets/Shaders/RetroLitEnemy.shader), which is also used by enemy materials in the project.
+
+Related scripts: [HackableEnemy.cs](Assets/Scripts/Enemies/HackableEnemy.cs), [EnemyHackVisuals.cs](Assets/Scripts/Enemies/EnemyHackVisuals.cs), and [EnemyHackClock.cs](Assets/Scripts/Enemies/EnemyHackClock.cs).
+
+
+<p align="center">
+  <img src="Images/hack2.gif" width="70%">
+</p>
+<p align="center"><em>The hacking effect during combat</em></p>
+
+
+##### What the shader is
+
+The hacking effect was developed to feel satisfying to activate and easy to recognise during combat. The earlier version did not create enough visual change, so the effect was expanded with a brief activation flash, a moving cyan energy band, fine horizontal scan lines and a pulsing rim glow. Together, these make the enemy look electronically disrupted while keeping its shape readable.
+
+The visual direction follows the game's contrast between ancient machines and natural surroundings. Cyan energy gives hacking a clear identity against the darker mechanical surfaces, while the original low-poly silhouette keeps the effect consistent with the rest of the game.
+
+##### How the shader is used in the game
+
+<p align="center">
+  <img src="Images/hack1.gif" width="70%">
+</p>
+<p align="center"><em>The hacking effect in a brighter outdoor environment.</em></p>
+
+Before activation, the enemy can display a cyan hover highlight and selection outline. When the hack starts, the selection indicators clear and the body flashes briefly. A bright band repeatedly travels upwards across the enemy while finer scan lines and rim pulses continue underneath it. When hacking ends, the shader returns to the enemy's ordinary appearance.
+
+`HackableEnemy.cs` controls the gameplay state and sets `_HackAmount` through `EnemyHackVisuals.cs`. The shader provides visual feedback for that state; the script handles disabling and restoring enemy behaviour. The tutorial can hold an enemy in the hacked state using `StayHacked`, allowing the animation to continue until the tutorial releases it. The enemy spawn-stun behaviour also uses this visual state.
+
+This provides two forms of feedback: the initial flash confirms activation, while the continuing scan shows that the enemy remains disabled.
+
+##### What the shader does
+
+<p align="center">
+  <img src="Images/hackedgolem.gif" width="70%">
+</p>
+<p align="center"><em>Isolated Golem shader test showing the travelling scan and pulsing rim glow. Development preview rendered in Unity.</em></p>
+
+**The surface:** the body starts with its normal textured lighting. During hacking, it blends towards a subdued, lit red surface tint and darkens slightly. Reducing texture detail gives the cyan energy more contrast without removing the shading that describes the enemy's shape. Existing hit-flash feedback is applied after the hacking effect so damage remains visible.
+
+**The travelling scan:** the fragment shader normalises each pixel's vertical position using the enemy's height bounds. A repeating time value moves the scan centre from below the feet to above the head. Distance from that centre produces two masks: a narrow bright core and a wider, softer halo. The core receives an additional pale highlight, making the moving band stand out from the surrounding cyan.
+
+The height interval covers all active compatible body renderers, so separate body parts share one scan instead of each restarting it. Height is measured along world vertical relative to each renderer's origin, which also accommodates imported meshes whose local up axis differs from Unity's world Y axis.
+
+**The rim glow:** a view-dependent rim uses `(1 - saturate(dot(normal, view)))²`. The dot product compares the surface normal with the direction towards the camera. Pixels near the silhouette receive more cyan energy than surfaces facing the camera, emphasising the enemy's outline while leaving more surface detail visible in the centre.
+
+**The fine scan lines:** a cosine pattern adds 32 horizontal scan cycles over the normalised height and scrolls them over time. These provide smaller-scale movement beneath the main travelling band. Screen-space derivatives (`fwidth`) soften the bright scan edge and fade fine lines when they become too small to resolve, reducing distant shimmer.
+
+**The timing:** the activation flash decays exponentially as `2^(-12 × age)`. This produces a strong initial response that quickly settles. Afterwards, a repeating squared envelope produces short pulses in the rim and a restrained surface flash. The broad scan, fine lines and pulses run at different rates, creating layered movement without obscuring the model.
+
+An earlier iteration used offset ghost copies of the mesh. Although these added movement, the overlapping silhouettes blurred the effect and made the enemy harder to read. Removing them produced a cleaner result, with the energy attached to one clear silhouette. The final energy effect is calculated in the body fragment shader, with no additional texture samples for the procedural patterns. Removing the ghost passes also avoids drawing those extra copies of the enemy.
+
+The selection outline uses an expanded inverted hull: a separate pass expands the mesh along its normals and draws its back faces to create a border. This outline is hidden during hacking so the animated body effect communicates the active state.
+
+Another issue during testing was that the effect appeared on some enemies but not others. The project uses two enemy shader families, so both now include the same `HackEnergy.cginc` implementation. This include file holds the shared effect calculations, meaning future changes only need to be made in one place. Their underlying lighting remains separate, while the scan, pulse and colour calculations stay consistent. The retro shader also suppresses its additional-light contribution during hacking to preserve the energy overlay's contrast.
+
+##### Setup
+
+Enemy body materials use either `Custom/HackedEnemy` or `LateBloomers/RetroLitEnemy`. Examples include [HackedEnemyMaterial.mat](Assets/Materials/HackedEnemyMaterial.mat) and [Golem_Mat_Retro.mat](Assets/Materials/Enemies/Golem_Mat_Retro.mat). The effect works on mesh and skinned-mesh renderers without requiring a specially generated mesh or scan texture.
+
+`EnemyHackVisuals.cs` collects compatible child renderers and updates them using `MaterialPropertyBlock`. This allows enemies to have individual hacking states while sharing materials. It preserves unrelated property overrides and updates existing per-material blocks, preventing one body part from retaining a different state.
+
+| Uniform | What it controls | How it is set |
+| --- | --- | --- |
+| `_HackAmount` | Enables the hacking overlay | Gameplay sets it to 1 on activation and 0 on release |
+| `_HackStartTime` | Start timestamp for the flash and animation | Recorded when hacking activates |
+| `_HackBounds` | Shared vertical interval for scanning the enemy | Calculated from renderer bounds at activation |
+| `_HackEnergyColor`, `_HackEnergy` | Cyan colour and intensity | Material settings; defaults are `(0.04, 0.72, 1)` and `1.15` |
+| `_HackSurfaceColor`, `_HackSurfaceBlend` | Underlying tint and texture suppression | Material settings; default blend is `0.85` |
+| `_HackSweepRate` | Large scans per second | Material setting; default `0.85` |
+| `_HackBurstRate` | Rim and flash pulses per second | Material setting; default `1.25` |
+| `_FlashColor`, `_FlashStrength` | Activation and pulse-flash appearance | Material settings |
+
+`EnemyHackClock.cs` creates one persistent clock automatically and updates a global shader time once per frame. Activation timestamps and animation time both use scaled game time, preserving pause and slow motion.
+
+Testing across levels revealed that enemies could become white instead of showing the full animation. The cause was a mismatch between the activation timestamp and shader time after a scene change. Using one shared clock fixes this and lets the effect progress past its initial flash. No clock object needs to be placed manually in each scene.
+
+##### External resources
+
+- The project's existing `HackedEnemy` and `RetroLitEnemy` shaders provide the underlying enemy lighting, selection and damage feedback. The shared hacking overlay extends these shaders.
+- Game VFX references informed the visual direction of layered cyan energy and brief activation feedback. The implementation uses procedural scan and rim calculations rather than imported effect assets.
 ### Particle System Report
 
 Link to prefab: [Assets/Prefab/Resources/EnemyDeathParticle.prefab](https://github.com/feit-comp30019/2026s2-project-2-late-bloomers/blob/main/Assets/Prefab/Resources/EnemyDeathParticle.prefab), [Assets/Prefab/Resources/BossDeathParticle.prefab](https://github.com/feit-comp30019/2026s2-project-2-late-bloomers/blob/main/Assets/Prefab/Resources/BossDeathParticle.prefab)
