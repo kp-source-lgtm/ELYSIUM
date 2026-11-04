@@ -9364,6 +9364,7 @@ MonoBehaviour:
   HealingOnDeath: 0
   maximumHealth: 100
   corpseLifetime: 3
+  isBoss: 0
   deathSound: {fileID: 0}
   deathSoundVolume: 0.6
   hurtSound: {fileID: 8300000, guid: 72477f7610134847856a7ec041908df8, type: 3}
@@ -31684,6 +31685,7 @@ MonoBehaviour:
   HealingOnDeath: 0
   maximumHealth: 2000
   corpseLifetime: 3
+  isBoss: 1
   deathSound: {fileID: 8300000, guid: 4e52105d160445cc89bef8ad13193169, type: 3}
   deathSoundVolume: 0.5
   hurtSound: {fileID: 0}

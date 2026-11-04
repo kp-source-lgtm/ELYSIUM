@@ -104,13 +104,13 @@ MonoBehaviour:
     value: 100
   lift:
     overrideState: 1
-    value: {x: 0.97, y: 0.98, z: 1.05, w: 0}
+    value: {x: 0.9238096, y: 0.9333334, z: 1, w: 0}
   gamma:
     overrideState: 0
     value: {x: 1, y: 1, z: 1, w: 0}
   gain:
     overrideState: 1
-    value: {x: 1.05, y: 1, z: 0.94, w: 0}
+    value: {x: 1, y: 0.952381, z: 0.89523816, w: 0}
   masterCurve:
     overrideState: 0
     value:
