@@ -492,7 +492,7 @@ The shader draws the same mesh in multiple passes. I think just for the sake of 
 
 <p align="center">
   <img src="Images/rollingCoreNoShader.gif" width="60%">
-  <p align="center"><em>The same super with Unity's Standard shader instead of RollingCore: a plain sphere with no plates, seams, core, assembly or burst.</em></p>
+  <p align="center"><em>The rolling ball with Unity's standard shader.</em></p>
 </p>
 
 **The Core:** One might notice that the plates are not part of the core but rather sit on top of it. Therefore, the core is separate to the plates. The shader draws a sphere shrunk to \~86% (randomly chosen, this seemed to work well) of its size, so it sits inside the plates. Its colour comes from three sine waves (one per axis) multiplied together, which creates moving blobs of heat. Because the pattern uses object-space position, it rolls with the ball. Surfaces facing the camera are made hotter so the core looks like as a glowing sphere. The result is then snapped into three hard colour bands (dark orange, amber and white).
@@ -509,7 +509,7 @@ To fit the game's PS1-inspired style, the shader also uses three retro (making t
 
   <img src="Images/rollingCoreOverShoulder.gif" width="60%">
 
-  <p align="center"><em>Close-up of the rolling core's plates, seams and molten core.</em></p>
+  <p align="center"><em>Close-up of the rolling core's plates.</em></p>
 
 </p>
 
