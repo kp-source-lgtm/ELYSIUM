@@ -7,7 +7,7 @@ using UnityEngine;
 //   Phase II  (66%  - 33%)  FRACTURE   - shockwave rings with gaps, meteor rain, homing seekers, laser fans.
 //   Phase III (33%  - 0%)   OVERLOAD   - eight-beam sweep under meteor fire, nova bursts, seeker swarms.
 // Crossing a threshold interrupts the current attack and plays a transition: the boss spins up,
-// goes invulnerable, a banner slams in, and a shockwave + bullet nova blasts out from the core.
+// goes invulnerable, and a shockwave + bullet nova blasts out from the core.
 public class BossOctahedron : MonoBehaviour
 {
     [Header("References")]
@@ -380,13 +380,8 @@ public class BossOctahedron : MonoBehaviour
 
         HideGlare();
 
-        // 2. Crack: banner, shockwave, nova.
+        // 2. Crack: flash, shockwave, nova.
         phase = next;
-
-        if (next == 2)
-            BossPhaseBanner.Show("PHASE II", "FRACTURE", phaseTwoColor);
-        else
-            BossPhaseBanner.Show("PHASE III", "OVERLOAD", phaseThreeColor);
 
         DamageFeedback.HitStop();
         DamageFeedback.FlashVignette(PhaseColor, 0.45f, 0.5f);
@@ -948,7 +943,6 @@ public class BossOctahedron : MonoBehaviour
         }
 
         DamageFeedback.FlashVignette(Color.white, 0.6f, 0.6f);
-        BossPhaseBanner.Show("THE HEART", "SHATTERED", phaseOneColor);
         BossShockwave.Spawn(GroundPoint(transform.position), shockwaveRadius * 1.3f, shockwaveSpeed * 2f, 0, 0f, 0f, health);
 
         Explode();

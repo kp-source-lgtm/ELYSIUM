@@ -88,6 +88,15 @@ public class RangedEnemy : EnemyBase
         else
             direction.Normalize();
 
+        // Super ranged: two extra shots fanned out either side of the aimed one.
+        if (IsSuper)
+        {
+            Vector3 flat = new Vector3(direction.x, 0f, direction.z);
+            float rise = direction.y;
+            FireExtra(Quaternion.Euler(0f, -SuperSpreadAngle, 0f) * flat + Vector3.up * rise);
+            FireExtra(Quaternion.Euler(0f, SuperSpreadAngle, 0f) * flat + Vector3.up * rise);
+        }
+
         EnemyLaser beam = projectilePrefab.GetComponent<EnemyLaser>();
 
         if (beam != null)
@@ -124,6 +133,25 @@ public class RangedEnemy : EnemyBase
                 projectileObject
             );
         }
+    }
+
+    private const float SuperSpreadAngle = 14f;
+
+    private void FireExtra(Vector3 direction)
+    {
+        direction.Normalize();
+
+        EnemyLaser beam = projectilePrefab.GetComponent<EnemyLaser>();
+        if (beam != null)
+        {
+            Instantiate(beam).Initialize(muzzle.position, direction, GetComponent<Health>());
+            return;
+        }
+
+        GameObject projectileObject = Instantiate(projectilePrefab, muzzle.position, Quaternion.LookRotation(direction));
+        EnemyProjectile projectile = projectileObject.GetComponent<EnemyProjectile>();
+        if (projectile != null)
+            projectile.Initialize(direction);
     }
 
     private IEnumerator HoldGlare(float duration)

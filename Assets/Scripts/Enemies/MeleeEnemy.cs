@@ -28,6 +28,21 @@ public class MeleeEnemy : EnemyBase
     private float recoveryTimer;
     private Vector3 lungeDirection;
 
+    // Super melee: a heavier hit and a second lunge straight after the first.
+    private const float SuperDamageMultiplier = 1.4f;
+    private const float SuperFollowUpDelay = 0.3f;
+    private bool followUpPending;
+    private bool isFollowUp;
+
+    public override void MakeSuper()
+    {
+        if (IsSuper)
+            return;
+
+        base.MakeSuper();
+        damage = Mathf.RoundToInt(damage * SuperDamageMultiplier);
+    }
+
     protected override void Awake()
     {
         base.Awake();
@@ -116,6 +131,9 @@ public class MeleeEnemy : EnemyBase
         lungeTimer = 0f;
         hasHit = false;
         isLunging = true;
+
+        followUpPending = IsSuper && !isFollowUp;
+        isFollowUp = false;
     }
 
     private void PlayAttackSound()
@@ -286,6 +304,16 @@ public class MeleeEnemy : EnemyBase
         StopMoving(false);
 
         recoveryTimer += Time.deltaTime;
+
+        if (followUpPending && recoveryTimer >= SuperFollowUpDelay && player != null && CanNavigate)
+        {
+            followUpPending = false;
+            isRecovering = false;
+            isFollowUp = true;
+            FacePlayerImmediately();
+            PerformAttack();
+            return;
+        }
 
         if (recoveryTimer < attackCooldown)
             return;

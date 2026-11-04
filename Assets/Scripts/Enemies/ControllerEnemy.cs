@@ -31,6 +31,13 @@ public class ControllerEnemy : EnemyBase
     private CharacterController playerBody;
     private AoeMarker activeMarker;
     private Vector3 aoeCenter;
+
+    // Super controller: a second circle lands where the player is heading (or beside them if standing still).
+    private const float SuperLeadMax = 5f;
+    private const float SuperSideOffset = 3.5f;
+    private AoeMarker secondMarker;
+    private Vector3 secondCenter;
+    private bool hasSecond;
     private bool isChanneling;
     private bool isRecovering;
     private float channelTimer;
@@ -99,6 +106,12 @@ public class ControllerEnemy : EnemyBase
         ClearMarker();
         activeMarker = AoeMarker.Create(aoeCenter, aoeRadius, markerColor, markerMaterial);
 
+        if (IsSuper && TryGetSecondCenter(out secondCenter))
+        {
+            hasSecond = true;
+            secondMarker = AoeMarker.Create(secondCenter, aoeRadius, markerColor, markerMaterial);
+        }
+
         channelTimer = 0f;
         isChanneling = true;
     }
@@ -113,6 +126,9 @@ public class ControllerEnemy : EnemyBase
 
         if (activeMarker != null)
             activeMarker.SetProgress(chargeDuration > 0f ? channelTimer / chargeDuration : 1f);
+
+        if (secondMarker != null)
+            secondMarker.SetProgress(chargeDuration > 0f ? channelTimer / chargeDuration : 1f);
 
         if (channelTimer < chargeDuration)
             return;
@@ -137,15 +153,45 @@ public class ControllerEnemy : EnemyBase
             return;
 
         Vector3 feet = GetPlayerFeet();
-        if (Mathf.Abs(feet.y - aoeCenter.y) > verticalTolerance)
-            return;
-
-        Vector3 offset = feet - aoeCenter;
-        offset.y = 0f;
-        if (offset.sqrMagnitude > aoeRadius * aoeRadius)
+        bool caught = IsInZone(feet, aoeCenter) || (hasSecond && IsInZone(feet, secondCenter));
+        if (!caught)
             return;
 
         playerController.Stun(stunDuration);
+    }
+
+    private bool IsInZone(Vector3 feet, Vector3 center)
+    {
+        if (Mathf.Abs(feet.y - center.y) > verticalTolerance)
+            return false;
+
+        Vector3 offset = feet - center;
+        offset.y = 0f;
+        return offset.sqrMagnitude <= aoeRadius * aoeRadius;
+    }
+
+    private bool TryGetSecondCenter(out Vector3 center)
+    {
+        Vector3 velocity = playerBody != null ? playerBody.velocity : Vector3.zero;
+        velocity.y = 0f;
+
+        Vector3 lead = Vector3.ClampMagnitude(velocity * chargeDuration, SuperLeadMax);
+        if (lead.magnitude < aoeRadius * 1.2f)
+        {
+            // Standing still: cover one side so the obvious escape is cut off.
+            Vector2 side = Random.insideUnitCircle.normalized;
+            lead = new Vector3(side.x, 0f, side.y) * SuperSideOffset;
+        }
+
+        Vector3 probe = aoeCenter + lead + Vector3.up * 2f;
+        if (Physics.Raycast(probe, Vector3.down, out RaycastHit hit, 4f, groundLayers, QueryTriggerInteraction.Ignore))
+        {
+            center = hit.point;
+            return true;
+        }
+
+        center = aoeCenter;
+        return false;
     }
 
     private void SpawnImpactEffect()
@@ -157,6 +203,13 @@ public class ControllerEnemy : EnemyBase
         effect.transform.localScale = impactEffect.transform.localScale * (aoeRadius / ImpactEffectNativeRadius * impactEffectSize);
 
         Destroy(effect, impactEffectLifetime);
+
+        if (hasSecond)
+        {
+            GameObject second = Instantiate(impactEffect, secondCenter, Quaternion.identity);
+            second.transform.localScale = effect.transform.localScale;
+            Destroy(second, impactEffectLifetime);
+        }
     }
 
     private void PlayAttackSound()
@@ -209,7 +262,12 @@ public class ControllerEnemy : EnemyBase
         if (activeMarker != null)
             Destroy(activeMarker.gameObject);
 
+        if (secondMarker != null)
+            Destroy(secondMarker.gameObject);
+
         activeMarker = null;
+        secondMarker = null;
+        hasSecond = false;
     }
 
     private void ResolvePlayerController()

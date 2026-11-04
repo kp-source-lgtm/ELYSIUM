@@ -374,6 +374,19 @@ public abstract class EnemyBase : MonoBehaviour
             attackGlare.Hide();
     }
 
+    // Super enemies: a stage's elite. Faster wind-up and recovery here; each enemy type adds its own trick.
+    public bool IsSuper { get; private set; }
+
+    public virtual void MakeSuper()
+    {
+        if (IsSuper)
+            return;
+
+        IsSuper = true;
+        chargeDuration *= 0.75f;
+        attackCooldown *= 0.6f;
+    }
+
     protected virtual void OnDisable()
     {
         HideAttackGlare();

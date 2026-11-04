@@ -136,7 +136,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a205350117e0c44484d28e0270ee4e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  HealingOnDeath: 20
+  HealingOnDeath: 10
   maximumHealth: 100
   corpseLifetime: 3
   deathSound: {fileID: 8300000, guid: 4e52105d160445cc89bef8ad13193169, type: 3}

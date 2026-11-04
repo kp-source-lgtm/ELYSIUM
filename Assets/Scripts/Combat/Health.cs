@@ -109,6 +109,17 @@ public class Health : MonoBehaviour
         NotifyHealthChanged();
     }
 
+    // Used by super enemies: multiplies maximum health and refills to the new maximum.
+    public void ScaleMaximumHealth(float multiplier)
+    {
+        if (isDead || multiplier <= 0f)
+            return;
+
+        maximumHealth = Mathf.Max(1, Mathf.RoundToInt(maximumHealth * multiplier));
+        currentHealth = maximumHealth;
+        NotifyHealthChanged();
+    }
+
     public void Heal(int amount)
     {
         if (isDead || currentHealth <= 0 || amount <= 0)
