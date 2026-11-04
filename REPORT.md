@@ -525,7 +525,6 @@ This particle system triggers upon killing an enemy. When an enemy dies, its mod
 <p align="center">
   <img src="Images/oneEnemyMove.gif" width="50%">
   <p align="center"><em>An enemy's energy being absorbed.</em></p>
-
 </p>
 
 As the particle effect only triggers once upon an enemy's death, it's set to non-looping, with a duration of 0.5 seconds and particle lifetime of 1.5 seconds for a quick burst of particles. Additionally, the particle's "Color over Lifetime" and "Size over Lifetime" attributes emphasise that it's being absorbed by the player instead of simply fading away, with each particle growing in size and colour while fading in, but not fading out. Each particle also has a trail behind it to contribute to it being a "ball of energy".
@@ -544,7 +543,6 @@ This equation first calculates the distance between the particle and the player,
   <img src="Images/multipleEnemies.gif" width="32%">
   <img src="Images/multipleEnemiesMove.gif" width="40%">
   <p align="center"><em>Multiple enemies spawning particles upon death.</em></p>
-
 </p>
 
 ## Summary of Contributions
@@ -556,4 +554,7 @@ This equation first calculates the distance between the particle and the player,
 
 ## References and External Resources
 
-TODO - see specification for details
+- Jack Kooaroon:
+- Felix Huang: Unity Documentation [1](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/trailrenderer) [2](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/trailrenderer/time) [3](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/audiosource/play) [4](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/particlesystem/particle) [5](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/particlesystem) [6](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/resources/load), Unity discussions [1](https://discussions.unity.com/t/solved-particle-system-move-to-player/643082) [2](https://discussions.unity.com/t/i-am-trying-to-implement-a-magnetic-field-with-particle-system/143159) [3](https://discussions.unity.com/t/optimizing-moving-particles-towards-destination-point/706497) [4](https://discussions.unity.com/t/how-can-i-play-a-particle-effect-after-my-gameobject-has-been-destroyed/765714) (used for troubleshooting)
+- Kayson Wang:
+- Aadi Jain:
