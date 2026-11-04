@@ -456,26 +456,6 @@ Environmental fixes: Added invisible walls to prevent players from accidentally 
 
 ## Shaders and Special Effects
 
-TODO - see specification for details
-
-details pasted here too for convenience. delete this later
-
-> Your shader report should include one subsection for each shader, for a total of two subsections. Each subsection should include:
->
-> - A direct link to the shader source file.
-> - A clear explanation of what the shader does.
-> - An explanation of how the shader is used in your game.
-> - GIFs demonstrating the shader effect in action during gameplay.
-> - A description of any setup required for the shader to function correctly. For example:
->   - If the shader uses uniform parameters that are set from a C# script, explain what these parameters control, how and why they are set, and provide a direct link to the relevant script.
->   - If the shader is configured through one or more materials, explain how the materials parameterise the shader, where they are applied in the project, and how they are used.
-> - Details of any external resources consulted, where applicable.
-
-> \[!IMPORTANT\]
-> You may notice that this report asks for slightly different information from the Project 1 shader report.
->
-> Even if you plan to reuse or extend a shader from Project 1, make sure you do not simply copy the previous report. Your discussion here should address the requirements of this project specifically.
-
 ### Shader Report
 
 #### Shader 1: RollingCore
