@@ -25,7 +25,7 @@ public class EnemyDeathParticleMovement : MonoBehaviour
     // LateUpdate is called after other Update
     void LateUpdate()
     {
-        if (deathParticleSystem.isPlaying)
+        if ((deathParticleSystem.isPlaying) && (player != null))
         {
             int numParticles = deathParticleSystem.GetParticles(deathParticles);
             Vector3 playerPosition = player.position;
