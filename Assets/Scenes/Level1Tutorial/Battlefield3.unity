@@ -130930,6 +130930,7 @@ MonoBehaviour:
   continueSavedProgress: 0
   fallbackScene: Assets/Scenes/Level1Tutorial/SceneElevator.unity
   finishesRun: 0
+  destroysBgm: 1
 --- !u!65 &1556204999
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -145920,6 +145921,7 @@ MonoBehaviour:
   HealingOnDeath: 0
   maximumHealth: 100
   corpseLifetime: 3
+  isBoss: 0
   deathSound: {fileID: 0}
   deathSoundVolume: 0.6
   hurtSound: {fileID: 8300000, guid: 72477f7610134847856a7ec041908df8, type: 3}

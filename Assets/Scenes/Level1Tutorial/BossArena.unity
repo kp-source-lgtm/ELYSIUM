@@ -10564,6 +10564,7 @@ MonoBehaviour:
   continueSavedProgress: 0
   fallbackScene: Assets/Scenes/Level1Tutorial/SceneElevator.unity
   finishesRun: 1
+  destroysBgm: 1
 --- !u!65 &536054338
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -24719,9 +24720,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1219614667}
   - component: {fileID: 1219614666}
+  - component: {fileID: 1219614668}
   m_Layer: 0
   m_Name: BGM
-  m_TagString: Untagged
+  m_TagString: bgm
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -24838,6 +24840,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1219614668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1219614665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f151b6e16bb37e4081af0aaead20116, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicControl
 --- !u!1 &1221982863
 GameObject:
   m_ObjectHideFlags: 0
@@ -31413,6 +31427,32 @@ MonoBehaviour:
   spiralDuration: 5
   spiralFireInterval: 0.1
   spiralTurnSpeed: 70
+  phaseTwoThreshold: 0.66
+  phaseThreeThreshold: 0.33
+  phaseTwoPause: 0.9
+  phaseThreePause: 0.55
+  phaseOneColor: {r: 1, g: 0.5, b: 0.12, a: 1}
+  phaseTwoColor: {r: 1, g: 0.3, b: 0.06, a: 1}
+  phaseThreeColor: {r: 1, g: 0.1, b: 0.12, a: 1}
+  shockwaveRadius: 24
+  shockwaveSpeed: 9
+  shockwaveDamage: 25
+  shockwaveGap: 55
+  transitionShockDamage: 15
+  meteorRadius: 2.2
+  meteorFallDelay: 1.2
+  meteorDamage: 30
+  meteorScatter: 6
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 257
+  seekerSpeed: 8.5
+  seekerTurnRate: 100
+  seekerLifetime: 6
+  seekerDamage: 15
+  novaChargeDuration: 1.6
+  novaBullets: 28
+  novaWaves: 3
 --- !u!4 &1559840185
 Transform:
   m_ObjectHideFlags: 0
