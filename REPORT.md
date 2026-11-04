@@ -492,7 +492,7 @@ The shader draws the same mesh in multiple passes. I think just for the sake of 
 
 <p align="center">
   <img src="Images/rollingCoreNoShader.gif" width="60%">
-  <p align="center"><em>The same super with Unity's Standard shader instead of RollingCore: a plain sphere with no plates, seams, core, assembly or burst.</em></p>
+  <p align="center"><em>The rolling ball with Unity's standard shader.</em></p>
 </p>
 
 **The Core:** One might notice that the plates are not part of the core but rather sit on top of it. Therefore, the core is separate to the plates. The shader draws a sphere shrunk to \~86% (randomly chosen, this seemed to work well) of its size, so it sits inside the plates. Its colour comes from three sine waves (one per axis) multiplied together, which creates moving blobs of heat. Because the pattern uses object-space position, it rolls with the ball. Surfaces facing the camera are made hotter so the core looks like as a glowing sphere. The result is then snapped into three hard colour bands (dark orange, amber and white).
@@ -509,7 +509,7 @@ To fit the game's PS1-inspired style, the shader also uses three retro (making t
 
   <img src="Images/rollingCoreOverShoulder.gif" width="60%">
 
-  <p align="center"><em>Close-up of the rolling core's plates, seams and molten core.</em></p>
+  <p align="center"><em>Close-up of the rolling core's plates.</em></p>
 
 </p>
 
@@ -683,7 +683,7 @@ By default, each particle only moves during the final 0.5 seconds of its lifetim
 - Jack Kooaroon: Level design, Environment design, UI design, Enemies, Evaluation plan (Participants, Data analysis), Data collection (Technique 3), Evaluation report (Technique 3), Gameplay video (Recordings)
 - Felix Huang: Repository setup, Environment design (Old), Evaluation plan (Evaluation techniques, Data collection, proofreading), Data collection (Technique 1), Evaluation report (Technique 1), Gameplay video (Recordings, video editing), Particle system, Particle report, Submission
 - Kayson Wang: Sound, Evaluation plan (Evaluation techniques, Data collection, Timeline), Data collection (Technique 2), Evaluation report (Technique 2), Gameplay video (Recordings), Shader (RollingCore), Shader report (RollingCore)
-- Aadi Jain: Enemy models, Evaluation plan (Responsibilities), Data collection (Technique 4), Evaluation report (Technique 4), Gameplay video (Recordings), Shader, Shader report
+- Aadi Jain: Enemy models, Evaluation plan (Responsibilities), Data collection (Technique 4), Evaluation report (Technique 4), Gameplay video (Recordings), Shader(HackedEnemy), Shader report(HackedEnemy)
 
 ## References and External Resources
 
