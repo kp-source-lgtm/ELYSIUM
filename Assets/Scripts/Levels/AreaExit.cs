@@ -8,6 +8,7 @@ public class AreaExit : MonoBehaviour
     [SerializeField] private bool continueSavedProgress;
     [SerializeField] private string fallbackScene;
     [SerializeField] private bool finishesRun;
+    [SerializeField] private bool destroysBgm;
 
     private bool leaving;
 
@@ -30,6 +31,15 @@ public class AreaExit : MonoBehaviour
             GameProgress.FinishRun();
             RunEndCard.Play(GameProgress.LastRunSeconds, Leave);
             return;
+        }
+
+        if (destroysBgm)
+        {
+            GameObject[] bgmList = GameObject.FindGameObjectsWithTag("bgm");
+            for (int i = 0; i < bgmList.Length; i++)
+            {
+                Destroy(bgmList[i]);
+            }
         }
 
         leaving = true;
