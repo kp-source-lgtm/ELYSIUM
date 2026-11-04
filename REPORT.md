@@ -574,7 +574,7 @@ Link to shader source file:
 
 ### Particle System Report
 
-Link to prefab: [https://github.com/feit-comp30019/2026s2-project-2-late-bloomers/blob/main/Assets/Prefab/Resources/EnemyDeathParticle.prefab](https://github.com/feit-comp30019/2026s2-project-2-late-bloomers/blob/main/Assets/Prefab/Resources/EnemyDeathParticle.prefab)
+Link to prefab: [Assets/Prefab/Resources/EnemyDeathParticle.prefab](https://github.com/feit-comp30019/2026s2-project-2-late-bloomers/blob/main/Assets/Prefab/Resources/EnemyDeathParticle.prefab), [Assets/Prefab/Resources/BossDeathParticle.prefab](https://github.com/feit-comp30019/2026s2-project-2-late-bloomers/blob/main/Assets/Prefab/Resources/BossDeathParticle.prefab)
 
 This particle system triggers upon killing an enemy. When an enemy dies, its model ragdolls, while some yellow particles representing balls of energy are spawned in its place. These energy balls briefly float in place before flying to and being absorbed by the player, providing a visual indicator for charging up the Rolling Core special attack. In this way, players are able to see that killing enemies charges the special attack, reminding them of it and hence encouraging them to use the special attack more often.
 
@@ -585,7 +585,14 @@ This particle system triggers upon killing an enemy. When an enemy dies, its mod
 
 As the particle effect only triggers once upon an enemy's death, it's set to non-looping, with a duration of 0.5 seconds and particle lifetime of 1.5 seconds for a quick burst of particles. Additionally, the particle's "Color over Lifetime" and "Size over Lifetime" attributes emphasise that it's being absorbed by the player instead of simply fading away, with each particle growing in size and colour while fading in, but not fading out. Each particle also has a trail behind it to contribute to it being a "ball of energy".
 
-Randomness is used to modify the number of particles spawned, as well as their position. The "Rate over Time" parameter is randomised between 10 and 20. This can be increased to drop more particles for larger and more difficult enemies, further reinforcing the feeling of absorbing the enemy's energy.
+Randomness is used to modify the number of particles spawned, as well as their position. The "Rate over Time" parameter is randomised between 10 and 20.
+
+For the boss, the particle system's colour is changed to red, and its size, duration, lifetime, and emission rate are all increased. This gave the visual effect of dropping more particles for the larger and more difficult boss enemy, further reinforcing the feeling of absorbing the enemy's energy.
+
+<p align="center">
+  <img src="Images/bossParticle.gif" width="65%">
+  <p align="center"><em>The boss's energy being absorbed.</em></p>
+</p>
 
 However, modifying the attributes alone wasn't enough to achieve the desired effects. To have the particles float in place then fly towards the player, we wrote a script, which can be found [here](https://github.com/feit-comp30019/2026s2-project-2-late-bloomers/blob/main/Assets/Scripts/Enemies/EnemyDeathParticleMovement.cs). This script moves the particles towards the player based on the particle's remaining lifetime, so that they always reach the player at the end of their lifetime and don't need to be destroyed by the script itself. For each particle, the script uses the following equation to determine where to move it to on each frame:
 
@@ -594,6 +601,8 @@ $$
 $$
 
 This equation first calculates the distance between the particle and the player, giving the remaining distance the particle must travel (as a negative value). After, it divides that by the particle's remaining lifetime to get its distance per second, then by the time since the previous frame to get its distance per frame. Finally, that distance is added to the particle's old position to get its new position for the frame.
+
+By default, each particle only moves during the final 0.5 seconds of its lifetime, resulting in them floating in place for some time, before travelling quickly to the player. For the boss's particles, this duration is increased to 0.8 seconds. This, coupled with the increased particle size and duration, make the particles feel heavier and more consequential.
 
 <p align="center">
   <img src="Images/multipleEnemies.gif" width="32%">
